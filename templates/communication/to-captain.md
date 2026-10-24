@@ -4,7 +4,9 @@
 
 - Point de revue : <identifiant>
 - Round : <1/2 ou 2/2>
-- Avis consolidé : <conforme | corrections nécessaires | décision utilisateur requise>
+- decision: NEED_CLARIFICATION
+
+- Explication et portée :
 - Portée effectivement examinée :
 
 ### Blocages

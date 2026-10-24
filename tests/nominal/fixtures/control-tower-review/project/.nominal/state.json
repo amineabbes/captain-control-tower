@@ -1,0 +1,10 @@
+{
+  "fixture_kind": "assumed_test_input",
+  "case_id": "CT-CASE-001",
+  "review_id": "PR-CT-CASE-001",
+  "round": 1,
+  "human_decisions": [],
+  "human_validations": [],
+  "expected_decision": "ACCEPT",
+  "notice": "Fixture input only; not an observed result or user approval."
+}

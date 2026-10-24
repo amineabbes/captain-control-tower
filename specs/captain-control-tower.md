@@ -61,7 +61,7 @@ Deux sessions persistantes se notifiant mutuellement et la surveillance périodi
 
 - Challenge le besoin : ambiguïtés, risques, cas manquants, critères incomplets.
 - Examine les propositions, modifications, tests, documents et preuves utiles.
-- Retourne un avis consolidé : conforme, corrections nécessaires ou décision utilisateur.
+- Retourne un avis avec un champ `decision` obligatoire (`ACCEPT`, `REJECT` ou `NEED_CLARIFICATION`) qui fait autorité pour l'interprétation du verdict.
 - Distingue blocages et suggestions non bloquantes.
 - Ne modifie pas le produit, ses spécifications, tests ou configurations. Écrit seulement dans son fichier de réponse.
 - Ne dispose ni de terminal ni de délégation dans le contrat cible.
@@ -241,7 +241,23 @@ Control Tower répond dans une section correspondante du fichier destiné à Cap
 
 Demande minimale : point de revue, round, objectif, périmètre, critères, décisions acquises, changements depuis la revue précédente, fichiers et preuves à examiner, questions.
 
-Réponse minimale : identifiant de demande, avis, blocages identifiés, suggestions non bloquantes, éléments lus, limites et résolution des observations précédentes.
+Réponse minimale : identifiant de demande, round, champ `decision`, portée exacte, blocages identifiés, suggestions non bloquantes, éléments lus, contrôles non exécutés, limites et résolution des observations précédentes.
+
+### Champ de décision de Control Tower
+
+Dans la réponse Markdown, Control Tower inscrit exactement un champ dédié, distinct du texte libre :
+
+~~~text
+- decision: ACCEPT
+~~~
+
+Sa valeur est exactement `ACCEPT`, `REJECT` ou `NEED_CLARIFICATION`. Ce champ remplace l'ancien « Avis consolidé »; il ne s'y ajoute pas.
+
+- `ACCEPT` signifie que Control Tower accepte l'objet soumis dans la portée indiquée. Captain peut poursuivre uniquement selon le mandat et les autres accords applicables. Les suggestions sont facultatives et non bloquantes.
+- `REJECT` signifie que `Blocages` contient au moins une correction obligatoire. Captain traite ces corrections dans le périmètre autorisé et selon les limites de rounds.
+- `NEED_CLARIFICATION` signifie que la revue n'est pas acquise; Captain obtient la précision ou la décision auprès de l'acteur compétent avant de poursuivre.
+
+Un champ absent, dupliqué, inconnu ou contradictoire avec le contenu rend la réponse invalide. Captain demande sa rectification et ne déduit aucune décision du texte libre. Les contradictions de fond entre `decision` et l'explication sont appréciées par Captain; le vérificateur du cas ne prétend pas les interpréter sémantiquement. `ACCEPT` ne vaut ni accord utilisateur, ni autorisation supplémentaire, ni validation du bilan documentaire, ni transition automatique vers « Clôturée ».
 
 Le contexte transmis doit être suffisant sans imposer la relecture de tous les échanges. Les preuves longues ne sont pas recopiées dans chaque message.
 

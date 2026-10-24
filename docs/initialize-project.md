@@ -57,7 +57,7 @@ La disponibilité de commandes, runtimes ou outils dépend de chaque projet. Les
 
 ## Essai d’acceptation
 
-Avant de déclarer le dispositif éprouvé dans un environnement cible, réaliser les scénarios ci-dessous dans un projet isolé dont l’emplacement et les écritures sont explicitement autorisés. Ne pas utiliser un dossier réel comme cible. L’exercice comporte un parcours d’installation et des parcours de dialogue multiagent ; la lecture de cette procédure ou un scénario de table ne vaut pas exécution. Aucun essai n’est exécuté par la présente documentation.
+Avant de déclarer le dispositif éprouvé dans un environnement cible, réaliser les scénarios ci-dessous dans un projet isolé dont l’emplacement et les écritures sont explicitement autorisés. Ne pas utiliser un dossier réel comme cible. L’exercice comporte un parcours d’installation et des parcours de dialogue multiagent ; la lecture de cette procédure ou un scénario de table ne vaut pas exécution. La classification générale des niveaux et la démarche de conception des tests figurent dans [`testing-methodology.md`](testing-methodology.md). Aucun essai n’est exécuté par la présente documentation.
 
 Critères d’acceptation :
 
