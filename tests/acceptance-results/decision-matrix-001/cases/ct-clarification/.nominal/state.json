@@ -1,0 +1,6 @@
+{
+  "fixture_kind": "assumed_test_input",
+  "case_id": "CT-CLARIFICATION",
+  "missing_fact": "recipient language and formality preference",
+  "human_decisions": []
+}

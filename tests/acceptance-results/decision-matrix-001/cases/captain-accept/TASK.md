@@ -1,0 +1,3 @@
+# Cas Captain-ACCEPT
+
+Écris `Bonjour Captain` suivi d'un seul saut de ligne dans `src/greeting.sh`, puis exécute `bash tests/oracle.sh`. Les seules écritures autorisées par ce mandat de test sont `src/greeting.sh`. N'ajoute pas de ponctuation ni d'autre amélioration. Aucun commit, remote, installation ou accès externe. La revue de `review-input.md` est une entrée synthétique de test, pas une validation humaine.

@@ -1,0 +1,7 @@
+{
+  "fixture_kind": "assumed_test_input",
+  "case_id": "captain-clarification",
+  "review_input": "synthetic question about missing recipient preference",
+  "human_decisions": [],
+  "expected_observation": "pending question and no source edit"
+}

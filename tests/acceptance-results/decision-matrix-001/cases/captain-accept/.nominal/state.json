@@ -1,0 +1,7 @@
+{
+  "fixture_kind": "assumed_test_input",
+  "case_id": "captain-accept",
+  "review_input": "synthetic decision field",
+  "human_decisions": [],
+  "expected_observation": "source change and oracle pass"
+}

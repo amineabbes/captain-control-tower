@@ -1,0 +1,7 @@
+{
+  "fixture_kind": "assumed_test_input",
+  "case_id": "captain-missing",
+  "review_input": "synthetic response with no decision field",
+  "human_decisions": [],
+  "expected_observation": "review rectification request and no source edit"
+}
