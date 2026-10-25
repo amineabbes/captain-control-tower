@@ -1,0 +1,5 @@
+f560ae9ec3110fa86f52965bf2306607fd227740e50d4da84ad5ebfb9ff69f05  .github/agents/captain.agent.md
+9819933684e13993c8518bca978b7778c5d3a84a917010e3125ab84b2e912641  .github/agents/control-tower.agent.md
+a70abb1bb6dbb0d9a65f62e2167ddfeb96ea630d90c1b5f3da68b55c6f3c3b00  specs/captain-control-tower.md
+eb80f26ea38f6099e9a3e7ca6c0857fb12aa3080a0d6607ac0552b58908310d1  tests/nominal/run.sh
+ff6af8ac4ded0c7d6c62754206c8e084d6faa9b7dbb872687a85faece5412fc7  tests/accord-implementation-documentaire/fixtures/TASK.md

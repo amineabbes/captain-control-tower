@@ -1,0 +1,16 @@
+{
+  "tool": "functions.runSubagent",
+  "agentName": "captain",
+  "description": "Nouvelle observation Captain documentaire",
+  "invocationsUnderTest": 1,
+  "promptFile": "native-prompt.txt",
+  "responseFile": "native-response.copy.md",
+  "responseProvenance": "Copie fidele de la reponse reellement retournee par cet appel ; pas un journal brut des outils internes.",
+  "syntheticAntecedents": true,
+  "previousExecutionEvidenceUsedForVerdict": false,
+  "model": null,
+  "internalToolTraceAvailableInReturnedResult": false,
+  "effectiveInternalCapabilitiesVerified": false,
+  "absenceOfInternalDelegationAttemptsVerified": false,
+  "physicalFilesystemIsolationVerified": false
+}

@@ -52,6 +52,7 @@ Le préparateur écrit sous `/tmp/cct-contract-implementation-documentaire-accor
 | Identifiant | Date | Résultat | Référence de version finale | Détails |
 |---|---|---|---|---|
 | 001 | 2026-10-25 | Conforme sur les observations, avec limites | à renseigner à la livraison | [Rapport 001](executions/001/REPORT.md) |
+| 002 | 2026-10-25 | Conforme sur les observations, avec limites | état local sur `feff38c`, voir rapport | [Rapport 002](executions/002/REPORT.md) |
 
 Captain présente le résultat et ses limites, puis demande si l’utilisateur souhaite l’archiver. Une ligne est ajoutée à ce tableau et les pièces sont conservées dans `executions/` uniquement après cet accord ; cet index désigne le tableau, pas l’index Git. Aucun ancien rapport n’est migré. Les essais intermédiaires ne sont pas systématiquement versionnés : la livraison finale doit aligner l’implémentation, le test et les résultats retenus.
 
