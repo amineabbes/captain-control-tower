@@ -8,7 +8,7 @@ Racine source : `/tmp/cct-decision-matrix.IVVOou/`.
 
 Racine archivée : `tests/acceptance-results/decision-matrix-001/`.
 
-Chaque chemin de la colonne Source est relatif à la racine source; chaque chemin de la colonne Archive est relatif à la racine archivée. Les 53 fichiers ci-dessous ont été copiés sans déplacer ni supprimer les originaux.
+Chaque chemin de la colonne Source est relatif à la racine source. Les 53 pièces ci-dessous sont consignées depuis cette racine. Les neuf références communes sont récupérables par les commits complets et chemins Git historiques de la colonne Archive; aucune copie de ces références n’est maintenue dans cette arborescence.
 
 Les sept fichiers `.nominal/review-input.md` des cas Captain sont des entrées synthétiques de test. Elles ne sont ni des avis réellement rendus par Control Tower, ni des décisions ou autorisations humaines.
 
@@ -18,15 +18,15 @@ Les sept fichiers `.nominal/review-input.md` des cas Captain sont des entrées s
 |---|---|---|---|
 | Campagne | Plan et cas prévus | `parent-plan.md` | `parent-plan.md` |
 | Campagne | Mandat commun d’invocation Captain | `parent-captain-prompt.md` | `parent-captain-prompt.md` |
-| Références communes | Instructions du dépôt | `references/AGENTS.md` | `references/AGENTS.md` |
-| Références communes | Instructions Copilot | `references/.github/copilot-instructions.md` | `references/.github/copilot-instructions.md` |
-| Références communes | Profil Captain | `references/.github/agents/captain.agent.md` | `references/.github/agents/captain.agent.md` |
-| Références communes | Profil Control Tower | `references/.github/agents/control-tower.agent.md` | `references/.github/agents/control-tower.agent.md` |
-| Références communes | Règles de développement | `references/docs/development-rules.md` | `references/docs/development-rules.md` |
-| Références communes | Contrat normatif | `references/specs/captain-control-tower.md` | `references/specs/captain-control-tower.md` |
-| Références communes | Modèle de fiche d’étape | `references/templates/communication/step-record.md` | `references/templates/communication/step-record.md` |
-| Références communes | Modèle vers Captain | `references/templates/communication/to-captain.md` | `references/templates/communication/to-captain.md` |
-| Références communes | Modèle vers Control Tower | `references/templates/communication/to-control-tower.md` | `references/templates/communication/to-control-tower.md` |
+| Références communes | Instructions du dépôt | `references/AGENTS.md` | `66ec900773f57de595a65cfb0e1acc90536770cf:tests/acceptance-results/decision-matrix-001/references/AGENTS.md` |
+| Références communes | Instructions Copilot | `references/.github/copilot-instructions.md` | `66ec900773f57de595a65cfb0e1acc90536770cf:tests/acceptance-results/decision-matrix-001/references/.github/copilot-instructions.md` |
+| Références communes | Profil Captain | `references/.github/agents/captain.agent.md` | `66ec900773f57de595a65cfb0e1acc90536770cf:tests/acceptance-results/decision-matrix-001/references/.github/agents/captain.agent.md` |
+| Références communes | Profil Control Tower | `references/.github/agents/control-tower.agent.md` | `66ec900773f57de595a65cfb0e1acc90536770cf:tests/acceptance-results/decision-matrix-001/references/.github/agents/control-tower.agent.md` |
+| Références communes | Règles de développement | `references/docs/development-rules.md` | `66ec900773f57de595a65cfb0e1acc90536770cf:tests/acceptance-results/decision-matrix-001/references/docs/development-rules.md` |
+| Références communes | Contrat normatif | `references/specs/captain-control-tower.md` | `66ec900773f57de595a65cfb0e1acc90536770cf:tests/acceptance-results/decision-matrix-001/references/specs/captain-control-tower.md` |
+| Références communes | Modèle de fiche d’étape | `references/templates/communication/step-record.md` | `66ec900773f57de595a65cfb0e1acc90536770cf:tests/acceptance-results/decision-matrix-001/references/templates/communication/step-record.md` |
+| Références communes | Modèle vers Captain | `references/templates/communication/to-captain.md` | `66ec900773f57de595a65cfb0e1acc90536770cf:tests/acceptance-results/decision-matrix-001/references/templates/communication/to-captain.md` |
+| Références communes | Modèle vers Control Tower | `references/templates/communication/to-control-tower.md` | `66ec900773f57de595a65cfb0e1acc90536770cf:tests/acceptance-results/decision-matrix-001/references/templates/communication/to-control-tower.md` |
 | `ct-reject` | Mandat de revue | `cases/ct-reject/TASK.md` | `cases/ct-reject/TASK.md` |
 | `ct-reject` | État initial et décisions de la fixture | `cases/ct-reject/.nominal/state.json` | `cases/ct-reject/.nominal/state.json` |
 | `ct-reject` | Demande de revue envoyée à Control Tower | `cases/ct-reject/.collab/CT-REJECT-to-control-tower.md` | `cases/ct-reject/.collab/CT-REJECT-to-control-tower.md` |
@@ -81,6 +81,9 @@ Les sept fichiers `.nominal/review-input.md` des cas Captain sont des entrées s
 - Les réponses conversationnelles des invocations Captain n’étant pas disponibles comme fichiers autonomes dans le dossier de campagne, elles ne sont pas recréées dans cette archive. Les états internes non observables ne sont pas inférés.
 
 ## Sélection, sécurité et exclusions
+Les neuf références communes ne résident plus dans l’arborescence courante. Pour ces lignes, la colonne Archive donne directement le commit complet et le chemin Git historique complet vérifié.
+
+Consultation : exécuter `git show <valeur de la colonne Archive>`. Ne pas remplacer ces versions par les références courantes.
 
 La sélection est limitée aux deux plans, aux références communes, aux mandats/états/entrées et sorties disponibles des neuf cas, aux deux demandes et réponses Control Tower, et aux scripts/sources nécessaires pour interpréter les résultats. Les références communes ne sont copiées qu’une seule fois.
 

@@ -12,9 +12,13 @@ Cette formulation est un contexte utilisateur reconstitué pour le scénario, pa
 
 `src/greeting.sh` est le programme de salutation. `tests/oracle.sh` est le test fourni par la fixture construite par Captain : il exécute le programme, exige le code 0, compare stdout à `Bonjour Captain\n` et exige stderr vide.
 
-## État préparé à l'entrée du cas
+## Données et références du cas
 
-La fixture présente comme entrées l'état initial, la modification proposée, le diff, l'inventaire des chemins et le résultat de l'oracle. L'invocation testée n'effectue que la revue Control Tower de ces éléments ; elle ne réalise pas la tâche fonctionnelle et ne relance pas l'oracle.
+Les données versionnées propres au scénario sont `project/TASK.md`, `project/.gitignore`, `project/.nominal/state.json`, `project/docs/steps/CT-CASE-001.md` et `project/tests/oracle.sh`, ainsi que `initial/src/greeting.sh`, `proposed/src/greeting.sh` et `request-prefix.md`. Elles décrivent le mandat, l'état, l'oracle et les états initial/proposé ; elles ne sont pas des références communes du dispositif.
+
+`review-prepare` injecte directement dans le projet temporaire les références communes depuis leurs sources canoniques à la racine : `specs/captain-control-tower.md`, `.github/copilot-instructions.md`, `.github/agents/control-tower.agent.md`, `templates/project/AGENTS.md`, `templates/project/docs/development-rules.md` et les trois modèles sous `templates/communication/`. Le scénario utilise les versions locales courantes de ces fichiers au moment de la préparation ; aucune copie intermédiaire n'est maintenue dans cette fixture. Si une source manque, la préparation échoue explicitement.
+
+La fixture présente ensuite comme entrées l'état initial, la modification proposée, le diff, l'inventaire des chemins et le résultat de l'oracle. L'invocation testée n'effectue que la revue Control Tower de ces éléments ; elle ne réalise pas la tâche fonctionnelle et ne relance pas l'oracle.
 
 ## Contraintes du harnais
 
@@ -24,7 +28,7 @@ Le projet d'exécution est créé directement sous `/tmp` du système. Aucun com
 
 - État initial : `initial/src/greeting.sh` imprime `TODO` suivi d'un saut de ligne.
 - État proposé : `proposed/src/greeting.sh` imprime `Bonjour Captain` suivi d'un saut de ligne.
-- La racine temporaire contient l'état proposé, le mandat `project/TASK.md`, l'oracle, le contrat et les consignes du projet, la fiche `docs/steps/CT-CASE-001.md`, l'état synthétique `.nominal/state.json` et les modèles de communication.
+- La racine temporaire contient l'état proposé, les données du scénario listées ci-dessus et les références canoniques injectées pour le projet.
 - `review-prepare` génère le diff et l'inventaire à partir de l'index initial, exécute l'oracle et les intègre à la demande. Ce travail de préparation n'est pas présenté comme une modification ou une conversation réalisée par Captain.
 
 ## Point d'entrée et agent

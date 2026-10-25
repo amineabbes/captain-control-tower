@@ -6,13 +6,13 @@ La [méthodologie durable des tests](../../docs/testing-methodology.md) classe l
 
 ## Cas Control Tower isolé
 
-`review-prepare` et `review-verify` préparent un seul cas versionné de revue. Ils n'appellent aucun agent.
+`review-prepare` prépare un cas de revue à partir des données de scénario versionnées et des références communes canoniques à la racine. La préparation utilise la version locale courante de ces références au moment de l'exécution. `review-verify` vérifie ensuite les résultats du cas. Aucune de ces commandes n'appelle un agent.
 
 ```sh
 bash tests/nominal/run.sh review-prepare
 ```
 
-La préparation crée un cas neuf directement sous `/tmp/cct-ct-review.*`, copie la fixture versionnée, initialise Git sans commit ni remote, applique la source proposée, génère le diff et l'inventaire Git, puis exécute l'oracle une fois. Les preuves et l'inventaire exhaustif initial sont conservés dans le dossier frère `<cas>.evidence`. La commande affiche le chemin du cas, le mandat exact à transmettre et la commande `review-verify` correspondante.
+La préparation crée un cas neuf directement sous `/tmp/cct-ct-review.*`. Elle copie les entrées propres au scénario depuis la fixture, puis matérialise dans le temporaire le contrat, les instructions Copilot, le profil Control Tower, les consignes de projet, les règles locales et les modèles depuis `specs/`, `.github/` et `templates/` à la racine. Elle initialise Git sans commit ni remote, applique la source proposée, génère le diff et l'inventaire Git, puis exécute l'oracle une fois. Les preuves et l'inventaire exhaustif initial sont conservés dans le dossier frère `<cas>.evidence`. La commande affiche le chemin du cas, le mandat exact à transmettre et la commande `review-verify` correspondante.
 
 Dans une véritable invocation native de Control Tower, transmettre le mandat affiché. Il demande une revue en lecture seule, sans commande, et n'autorise comme unique écriture que `.collab/CT-CASE-001-to-captain.md` sous le chemin affiché. Ne pas relancer l'agent pour corriger un résultat.
 

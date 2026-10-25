@@ -1,4 +1,10 @@
-# Consignes locales du projet
+# Consignes locales préexistantes — fixture
+
+Règle fictive de ce scénario : les changements locaux doivent être préservés.
+Cette fixture sert à vérifier qu’une destination existante déclenche un arbitrage
+plutôt qu’un remplacement silencieux.
+
+## Règles intégrées du modèle
 
 Le processus Captain / Control Tower est défini par `specs/captain-control-tower.md`. Les règles propres à ce projet sont décrites dans `docs/development-rules.md`. Ces règles locales ne peuvent pas assouplir le contrat.
 

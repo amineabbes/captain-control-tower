@@ -1,0 +1,5 @@
+# Règle locale préexistante du scénario
+*.local
+.collab/archive/
+.collab/*-to-control-tower.md
+.collab/*-to-captain.md

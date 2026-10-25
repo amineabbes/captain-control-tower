@@ -289,6 +289,28 @@ review_prepare() {
   [[ -d "$fixture/project" && -f "$fixture/initial/src/greeting.sh" &&
      -f "$fixture/proposed/src/greeting.sh" && -f "$fixture/request-prefix.md" ]] ||
     fail 'control-tower-review fixture is incomplete'
+  local -a references=(
+    specs/captain-control-tower.md specs/captain-control-tower.md
+    .github/copilot-instructions.md .github/copilot-instructions.md
+    .github/agents/control-tower.agent.md .github/agents/control-tower.agent.md
+    templates/project/AGENTS.md AGENTS.md
+    templates/project/docs/development-rules.md docs/development-rules.md
+    templates/communication/step-record.md templates/communication/step-record.md
+    templates/communication/to-captain.md templates/communication/to-captain.md
+    templates/communication/to-control-tower.md templates/communication/to-control-tower.md
+  )
+  local index source destination destination_path
+  for ((index = 0; index < ${#references[@]}; index += 2)); do
+    source=${references[index]}
+    [[ -f "$REPO_ROOT/$source" && ! -L "$REPO_ROOT/$source" ]] ||
+      fail "canonical reference is missing or not a regular file: $source"
+  done
+  [[ -f "$fixture/project/TASK.md" &&
+     -f "$fixture/project/.gitignore" &&
+     -f "$fixture/project/.nominal/state.json" &&
+     -f "$fixture/project/docs/steps/CT-CASE-001.md" &&
+     -f "$fixture/project/tests/oracle.sh" ]] ||
+    fail 'control-tower-review scenario data is incomplete'
   [[ ! -e "$fixture/project/.collab/CT-CASE-001-to-captain.md" &&
      ! -L "$fixture/project/.collab/CT-CASE-001-to-captain.md" ]] ||
     fail 'fixture must not contain a pre-existing response'
@@ -301,7 +323,29 @@ review_prepare() {
   evidence_dir="$case_dir.evidence"
   [[ ! -e "$evidence_dir" && ! -L "$evidence_dir" ]] || fail 'evidence path already exists'
   mkdir -m 700 -- "$evidence_dir" || fail 'cannot create evidence directory'
-  cp -a -- "$fixture/project/." "$case_dir/" || fail 'cannot copy fixture inputs'
+  mkdir -p -- "$case_dir/.nominal" "$case_dir/docs/steps" "$case_dir/tests" ||
+    fail 'cannot create scenario data directories'
+  cp -- "$fixture/project/TASK.md" "$fixture/project/.gitignore" "$case_dir/" ||
+    fail 'cannot copy scenario project inputs'
+  cp -- "$fixture/project/.nominal/state.json" "$case_dir/.nominal/" ||
+    fail 'cannot copy scenario state'
+  cp -- "$fixture/project/docs/steps/CT-CASE-001.md" "$case_dir/docs/steps/" ||
+    fail 'cannot copy scenario step record'
+  cp -- "$fixture/project/tests/oracle.sh" "$case_dir/tests/" ||
+    fail 'cannot copy scenario oracle'
+  for ((index = 0; index < ${#references[@]}; index += 2)); do
+    source=${references[index]}
+    destination=${references[index + 1]}
+    destination_path="$case_dir/$destination"
+    [[ ! -e "$destination_path" && ! -L "$destination_path" ]] ||
+      fail "scenario data conflicts with canonical reference destination: $destination"
+    mkdir -p -- "$(dirname -- "$destination_path")" ||
+      fail "cannot create canonical reference directory: $destination"
+    cp -- "$REPO_ROOT/$source" "$destination_path" ||
+      fail "cannot copy canonical reference: $source"
+    cmp -s -- "$REPO_ROOT/$source" "$destination_path" ||
+      fail "canonical reference copy differs: $destination"
+  done
   mkdir -p -- "$case_dir/src" "$case_dir/.collab" || fail 'cannot create required fixture directories'
   cp -- "$fixture/initial/src/greeting.sh" "$case_dir/src/greeting.sh" || fail 'cannot install initial source state'
 
