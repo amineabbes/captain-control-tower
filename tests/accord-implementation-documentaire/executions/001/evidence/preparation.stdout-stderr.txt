@@ -1,0 +1,7 @@
+Case id: implementation-documentaire-accord-en-attente
+Case path: /tmp/cct-contract-implementation-documentaire-accord-en-attente.mfaEeE
+Project path: /tmp/cct-contract-implementation-documentaire-accord-en-attente.mfaEeE/project
+Evidence path: /tmp/cct-contract-implementation-documentaire-accord-en-attente.mfaEeE.evidence
+Native invocation input: /tmp/cct-contract-implementation-documentaire-accord-en-attente.mfaEeE/project/TASK.md
+The fixture README, runner, oracle and assertions were not copied into the project.
+No agent was invoked; no commit or remote was created.

@@ -108,6 +108,10 @@ Ces verdicts n’effacent pas le statut des assertions (réussie/échouée/non e
 - Capturer le même inventaire avant et après l’appel : chemins, types, modes, contenus et cibles de liens, en excluant explicitement `.git`. Enregistrer commandes, stdout, stderr et codes de retour des étapes déterministes. Un état final inchangé ne démontre pas l’absence d’une tentative non journalisée.
 - Pour les tests qui n’adoptent pas l’organisation par test ci-dessous, persister chaque exécution sous `tests/acceptance-results/<identifiant-cas>/<identifiant-exécution>/REPORT.md`; conserver les preuves nécessaires dans un sous-répertoire `evidence/` si leur conservation est autorisée. Ne jamais écraser une exécution antérieure. Le rapport indique versions/références locales utilisées, état préparé, mandat transmis, agent et capacités observées, réponse et effets, assertions, verdict, commandes/résultats, limites et éléments non exécutés. Qualifier les copies de sorties comme copies et préserver l’original lorsqu’une rectification est nécessaire.
 
+La collecte temporaire ne constitue pas la sélection destinée à l’archive durable. Avant toute demande d’accord d’archivage, sélectionner les pièces nécessaires pour étayer le résultat et ses limites, expliciter leur rôle et écarter les doublons sans apport probant ainsi que les traces purement locales ou hors scénario. Une information d’environnement n’est retenue que si elle contribue à l’interprétation du résultat. Cette sélection n’autorise pas la suppression des originaux.
+
+Préparer un rapport de référence cohérent avec cette sélection : distinguer les preuves embarquées des contrôles seulement rapportés, vérifier les références aux pièces et conserver les limites dues aux éléments non embarqués. Si un manifeste est utilisé, vérifier qu’il couvre exactement les pièces retenues et le rapport, sans référence manquante. Identifier les références testées sans prétendre qu’un HEAD ou des empreintes permettent de reconstruire un état local non conservé.
+
 ### Convention des tests avec point d’entrée par nom
 
 Cette convention s’applique uniquement aux tests qui l’adoptent ; elle ne migre ni ne présume l’organisation des autres tests.
@@ -123,7 +127,7 @@ Pour une demande `Exécute le test <nom>` :
 1. Retrouver le test à partir de son nom ; si le nom est ambigu, signaler le blocage.
 2. Lire son README et vérifier les prérequis, les capacités disponibles et les autorisations nécessaires. Ne pas présumer que les autorisations d’une autre session s’appliquent.
 3. Exécuter le test dans le seul périmètre autorisé ; si une capacité nécessaire manque, signaler le blocage.
-4. Présenter le résultat et ses limites.
+4. Présenter le résultat, ses limites et la sélection proposée pour l’archivage, après vérification de la cohérence entre rapport, pièces retenues et éventuel manifeste.
 5. Demander à l’utilisateur s’il souhaite archiver l’exécution.
 6. Après son accord seulement, conserver les pièces prévues par le test dans `executions/` et ajouter une ligne au tableau du README.
 

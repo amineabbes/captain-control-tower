@@ -1,0 +1,6 @@
+GNU bash, version 5.3.9(1)-release (x86_64-redhat-linux-gnu)
+Copyright (C) 2025 Free Software Foundation, Inc.
+Licence GPLv3+ : GNU GPL version 3 ou ultérieure <http://gnu.org/licenses/gpl.html>
+
+Ceci est un logiciel libre ; vous être libre de le modifier et de le redistribuer.
+AUCUNE GARANTIE n'est fournie, dans les limites permises par la loi.
