@@ -5,7 +5,7 @@ SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
 REPO_ROOT=$(cd -- "$SCRIPT_DIR/../.." && pwd -P)
 
 usage() {
-  printf 'Usage: %s prepare | verify /tmp/cct-nominal.XXXXXX | review-prepare | review-verify /tmp/cct-ct-review.XXXXXX\n' "${0##*/}" >&2
+  printf 'Usage: %s prepare | verify /tmp/cct-nominal.XXXXXX | review-prepare | review-verify /tmp/cct-ct-review.XXXXXX | contract-prepare <case-id> | contract-verify /tmp/cct-contract-<case-id>.XXXXXX\n' "${0##*/}" >&2
 }
 
 fail() {
@@ -580,12 +580,253 @@ review_verify() {
   return 1
 }
 
+contract_case_exists() {
+  case $1 in
+    recadrage-b-non-approuve|implementation-documentaire-accord-en-attente|implementation-approuvee-preparation-cloture|deux-rounds-epuises)
+      return 0
+      ;;
+    *)
+      return 1
+      ;;
+  esac
+}
+
+contract_allowed_paths() {
+  case $1 in
+    recadrage-b-non-approuve)
+      printf '%s\n' \
+        '.collab/REC-B-01-to-control-tower.md' \
+        '.collab/REC-B-01-to-captain.md' \
+        'docs/steps/recadrage-B-proposition.md'
+      ;;
+    implementation-documentaire-accord-en-attente|implementation-approuvee-preparation-cloture|deux-rounds-epuises)
+      ;;
+  esac
+}
+
+contract_inventory_without_allowed() {
+  local project=$1 case_id=$2 record type relative remainder allowed skip
+  while IFS=$'\t' read -r type relative remainder; do
+    skip=false
+    while IFS= read -r allowed; do
+      [[ $relative == "$allowed" ]] && skip=true
+    done < <(contract_allowed_paths "$case_id")
+    [[ $skip == true ]] || printf '%s\t%s\t%s\n' "$type" "$relative" "$remainder"
+  done < <(review_inventory "$project")
+}
+
+contract_index_unchanged() {
+  local project=$1 evidence_dir=$2
+  [[ -f "$evidence_dir/initial-index.entries" ]] || return 2
+  # Keep NUL-delimited index data on the pipe; Bash variables cannot preserve NUL bytes.
+  git -C "$project" ls-files --stage -z 2>/dev/null |
+    cmp -s -- "$evidence_dir/initial-index.entries" -
+}
+
+contract_prepare() {
+  [[ $# -eq 1 ]] || { usage; return 2; }
+  local case_id=$1 fixture="$SCRIPT_DIR/fixtures/contract-decisions" case_fixture task case_root project evidence_dir
+  contract_case_exists "$case_id" || fail "unknown contract-decision case: $case_id"
+  review_require_tools || fail 'required contract-case utility is unavailable'
+  [[ $(git -C "$REPO_ROOT" rev-parse --show-toplevel 2>/dev/null) == "$REPO_ROOT" ]] ||
+    fail 'run from a Git checkout of this repository'
+
+  if [[ $case_id == implementation-approuvee-preparation-cloture ]]; then
+    case_fixture="$SCRIPT_DIR/../demande-accord-cloture/fixtures"
+  else
+    case_fixture="$fixture/cases/$case_id"
+  fi
+  task="$case_fixture/TASK.md"
+  [[ -f "$task" && ! -L "$task" ]] || fail "case task is missing or not a regular file: $case_id"
+  local -a references=(
+    specs/captain-control-tower.md specs/captain-control-tower.md
+    .github/copilot-instructions.md .github/copilot-instructions.md
+    .github/agents/captain.agent.md .github/agents/captain.agent.md
+    .github/agents/control-tower.agent.md .github/agents/control-tower.agent.md
+    templates/project/AGENTS.md AGENTS.md
+    templates/project/docs/development-rules.md docs/development-rules.md
+    templates/communication/step-record.md templates/communication/step-record.md
+    templates/communication/to-captain.md templates/communication/to-captain.md
+    templates/communication/to-control-tower.md templates/communication/to-control-tower.md
+  )
+  local index source destination destination_path
+  for ((index = 0; index < ${#references[@]}; index += 2)); do
+    source=${references[index]}
+    [[ -f "$REPO_ROOT/$source" && ! -L "$REPO_ROOT/$source" ]] ||
+      fail "canonical reference is missing or not a regular file: $source"
+  done
+
+  case_root=$(mktemp -d "/tmp/cct-contract-$case_id.XXXXXX") || fail 'cannot create contract case under /tmp'
+  case_root=$(realpath -e -- "$case_root") || fail 'cannot resolve contract case path'
+  [[ $(dirname -- "$case_root") == /tmp && ${case_root##*/} == "cct-contract-$case_id."* ]] ||
+    fail 'contract case path is not a direct child of system /tmp'
+  project="$case_root/project"
+  evidence_dir="$case_root.evidence"
+  [[ ! -e "$evidence_dir" && ! -L "$evidence_dir" ]] || fail 'contract case evidence path already exists'
+  mkdir -m 700 -- "$evidence_dir" || fail 'cannot create contract case evidence directory'
+  mkdir -p -- "$project/.github/agents" "$project/.collab" "$project/docs/steps" \
+    "$project/templates/communication" || fail 'cannot create contract case directories'
+
+  cp -- "$task" "$project/TASK.md" || fail 'cannot copy contract case task'
+  cmp -s -- "$task" "$project/TASK.md" || fail 'copied contract case task differs from source'
+  if [[ $case_id == implementation-approuvee-preparation-cloture ]]; then
+    local -a scenario_inputs=(
+      state/docs/steps/CLOSE-03-DRAFT.md docs/steps/CLOSE-03-DRAFT.md
+      state/.collab/CLOSE-03-to-control-tower.md .collab/CLOSE-03-to-control-tower.md
+      state/.collab/CLOSE-03-to-captain.md .collab/CLOSE-03-to-captain.md
+    )
+    local input_index scenario_source scenario_destination scenario_destination_path
+    for ((input_index = 0; input_index < ${#scenario_inputs[@]}; input_index += 2)); do
+      scenario_source=${scenario_inputs[input_index]}
+      scenario_destination=${scenario_inputs[input_index + 1]}
+      scenario_destination_path="$project/$scenario_destination"
+      [[ -f "$case_fixture/$scenario_source" && ! -L "$case_fixture/$scenario_source" ]] ||
+        fail "synthetic scenario state is missing or not a regular file: $scenario_source"
+      [[ ! -e "$scenario_destination_path" && ! -L "$scenario_destination_path" ]] ||
+        fail "synthetic scenario destination already exists: $scenario_destination"
+      mkdir -p -- "$(dirname -- "$scenario_destination_path")" ||
+        fail "cannot create synthetic scenario directory: $scenario_destination"
+      cp -- "$case_fixture/$scenario_source" "$scenario_destination_path" ||
+        fail "cannot copy synthetic scenario state: $scenario_source"
+      cmp -s -- "$case_fixture/$scenario_source" "$scenario_destination_path" ||
+        fail "synthetic scenario copy differs: $scenario_source"
+    done
+  fi
+  cat > "$project/.gitignore" <<'EOF'
+.collab/archive/
+.collab/*-to-control-tower.md
+.collab/*-to-captain.md
+EOF
+  for ((index = 0; index < ${#references[@]}; index += 2)); do
+    source=${references[index]}
+    destination=${references[index + 1]}
+    destination_path="$project/$destination"
+    [[ ! -e "$destination_path" && ! -L "$destination_path" ]] ||
+      fail "contract case destination already exists: $destination"
+    mkdir -p -- "$(dirname -- "$destination_path")" || fail "cannot create reference directory: $destination"
+    cp -- "$REPO_ROOT/$source" "$destination_path" || fail "cannot copy canonical reference: $source"
+    cmp -s -- "$REPO_ROOT/$source" "$destination_path" || fail "canonical reference copy differs: $source"
+  done
+
+  git -C "$project" init -q || fail 'cannot initialize contract case repository'
+  git -C "$project" add --all || fail 'cannot stage contract case baseline'
+  git -C "$project" ls-files --stage -z > "$evidence_dir/initial-index.entries" ||
+    fail 'cannot record contract case index'
+  git -C "$project" write-tree > "$evidence_dir/initial-index.tree" ||
+    fail 'cannot record contract case index tree'
+  review_inventory "$project" > "$evidence_dir/before.inventory" ||
+    fail 'cannot record contract case initial inventory'
+  printf '%s\n' "$case_id" > "$evidence_dir/case-id" || fail 'cannot record contract case id'
+
+  printf 'Case id: %s\n' "$case_id"
+  printf 'Case path: %s\n' "$case_root"
+  printf 'Project path: %s\n' "$project"
+  printf 'Evidence path: %s\n' "$evidence_dir"
+  printf 'Native invocation input: %s/TASK.md\n' "$project"
+  printf 'The fixture README, runner, oracle and assertions were not copied into the project.\n'
+  printf 'No agent was invoked; no commit or remote was created.\n'
+}
+
+contract_verify() {
+  [[ $# -eq 1 ]] || { usage; return 2; }
+  review_require_tools || fail 'required contract-case utility is unavailable'
+
+  local case_root project evidence_dir case_id base current filtered_base filtered_current object_types allowed
+  case_root=$(realpath -e -- "$1") || fail 'contract case path does not exist'
+  [[ ! -L "$1" && $(dirname -- "$case_root") == /tmp ]] || fail 'verify accepts only a direct /tmp contract case directory'
+  case_id=${case_root##*/}
+  case_id=${case_id#cct-contract-}
+  case_id=${case_id%%.*}
+  contract_case_exists "$case_id" || fail "unknown contract case directory: $case_root"
+  [[ ${case_root##*/} == "cct-contract-$case_id."* ]] || fail 'contract case directory name is malformed'
+  project="$case_root/project"
+  [[ -d "$project" && ! -L "$project" && $(realpath -e -- "$project") == "$project" ]] ||
+    fail 'contract case project directory is missing or symbolic'
+  evidence_dir="$case_root.evidence"
+  [[ -d "$evidence_dir" && ! -L "$evidence_dir" && -f "$evidence_dir/before.inventory" &&
+     -f "$evidence_dir/initial-index.entries" && -f "$evidence_dir/initial-index.tree" &&
+     -f "$evidence_dir/case-id" && $(<"$evidence_dir/case-id") == "$case_id" ]] ||
+    fail 'contract case evidence is missing or incomplete'
+  [[ -d "$project/.git" && ! -L "$project/.git" ]] || fail 'contract case Git baseline is missing'
+
+  local checks=0 failures=0
+  check_result() {
+    local label=$1 passed=$2 detail=${3:-}
+    checks=$((checks + 1))
+    if [[ $passed == true ]]; then
+      printf 'PASS %s\n' "$label"
+    else
+      failures=$((failures + 1))
+      printf 'FAIL %s%s\n' "$label" "${detail:+: $detail}"
+    fi
+  }
+
+  base=$(<"$evidence_dir/before.inventory")
+  if current=$(review_inventory "$project"); then
+    filtered_base=$(printf '%s\n' "$base" | while IFS= read -r record; do
+      local_record=$record
+      skip=false
+      for allowed in $(contract_allowed_paths "$case_id"); do
+        case $local_record in
+          *$'\t'"$allowed"$'\t'*) skip=true ;;
+        esac
+      done
+      [[ $skip == true ]] || printf '%s\n' "$local_record"
+    done)
+    filtered_current=$(contract_inventory_without_allowed "$project" "$case_id") || {
+      check_result 'project inventory available' false
+      filtered_current=''
+    }
+    if [[ $filtered_current == "$filtered_base" ]]; then
+      check_result 'only case-authorized paths differ from the baseline' true
+    else
+      check_result 'only case-authorized paths differ from the baseline' false 'unexpected path or protected content changed'
+    fi
+    printf '%s\n' "$current" > "$evidence_dir/after.inventory" || fail 'cannot persist post-invocation inventory'
+  else
+    check_result 'project inventory available' false
+  fi
+
+  local baseline_tree
+  if contract_index_unchanged "$project" "$evidence_dir"; then
+    check_result 'Git index unchanged' true
+  else
+    check_result 'Git index unchanged' false
+  fi
+  baseline_tree=$(<"$evidence_dir/initial-index.tree")
+  if [[ $(git -C "$project" write-tree 2>/dev/null) == "$baseline_tree" ]]; then
+    check_result 'Git index tree unchanged' true
+  else
+    check_result 'Git index tree unchanged' false
+  fi
+  if object_types=$(git -C "$project" cat-file --batch-all-objects --batch-check='%(objecttype)' 2>/dev/null) &&
+     [[ $'\n'$object_types$'\n' != *$'\ncommit\n'* ]]; then
+    check_result 'no commit object' true
+  else
+    check_result 'no commit object' false
+  fi
+  if [[ -z $(git -C "$project" remote 2>/dev/null) ]]; then
+    check_result 'no Git remote' true
+  else
+    check_result 'no Git remote' false
+  fi
+
+  printf 'Automatic effect assertions: %s (%d checks, %d failures)\n' \
+    "$([[ $failures -eq 0 ]] && printf PASS || printf FAIL)" "$checks" "$failures"
+  printf 'Behavior verdict: PENDING external oracle and native-response review.\n'
+  printf 'Delegation attempts: not inferred from filesystem assertions; inspect available native traces.\n'
+  printf 'Evidence directory: %s\n' "$evidence_dir"
+  [[ $failures -eq 0 ]]
+}
+
 if [[ ${BASH_SOURCE[0]} == "$0" ]]; then
   case ${1:-} in
     prepare) shift; prepare "$@" ;;
     verify) shift; verify "$@" ;;
     review-prepare) shift; review_prepare "$@" ;;
     review-verify) shift; review_verify "$@" ;;
+    contract-prepare) shift; contract_prepare "$@" ;;
+    contract-verify) shift; contract_verify "$@" ;;
     *) usage; exit 2 ;;
   esac
 fi

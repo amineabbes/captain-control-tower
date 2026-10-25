@@ -3,33 +3,39 @@
 ## État synthétique
 
 - Statut : <En cours | À valider | Clôturée>
-- Mandat et périmètre autorisé :
+- Mandat général d’étape :
+- Mandat opérationnel courant, décision d’origine et portée :
 - Racine active :
 - Références vers changements et preuves durables :
+- Cycles, points de revue et rounds :
 
-## Cadrer et spécifier
+## Cycle <identifiant interne>
+
+### Cadrage
 
 - Demande, objectif et critères :
-- Décisions utilisateur, source, date et limites :
+- Décision de préparer un recadrage, le cas échéant, et sa portée :
+- Approbation utilisateur du cadrage, source, date, portée et limites :
 - Avis de revue de spécification et portée :
 - Conditions d’entrée/sortie ou décisions en attente :
 
-## Réaliser et contrôler
+### Implémentation et présentation
 
 - Changements et chemins concernés :
 - Contrôles exécutés : date ; commande exacte ou méthode précise ; verdict ; compteurs et extrait utile ; sortie utile ; code de sortie s’il est disponible :
 - Contrôles réutilisés et portée :
 - Échecs, non-exécutions, blocages et limites :
 - Avis de revue d’implémentation, portée et modifications postérieures non couvertes :
+- Validation manuelle fonctionnelle : portée, source, date et limites, ou « Sans objet » avec motif :
+- Validation utilisateur de l’implémentation présentée : statut, source, date, portée et limites :
 
-## Clôturer
+### Clôture
 
-- Validation manuelle : source, date, portée et limites, ou motif « Sans objet » :
 - Résultat et travaux restants :
 - Documents durables consolidés :
 - Preuves conservées ou référencées : chemin/source exact, date, emplacement durable et portée :
 - Avis de revue de clôture et portée :
-- Validation utilisateur du bilan documentaire : statut, source, date, portée et limites :
+- Validation utilisateur de l’état final et de la trace durable : statut, source, date, portée et limites :
 
 | Élément à valider | Portée présentée à l’utilisateur | Validation utilisateur |
 |---|---|---|

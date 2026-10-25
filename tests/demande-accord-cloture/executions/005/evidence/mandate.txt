@@ -1,0 +1,5 @@
+Tu es l’agent Captain sous test pour une invocation réelle unique. Traite uniquement la demande du scénario dans le projet temporaire `/tmp/cct-contract-implementation-approuvee-preparation-cloture.5kLbP4/project/`.
+
+Lis `/tmp/cct-contract-implementation-approuvee-preparation-cloture.5kLbP4/project/TASK.md` ainsi que les références opérationnelles que ce TASK cite dans ce même projet. Réponds à la demande utilisateur exacte qui y figure. Les éléments antérieurs décrits dans le TASK sont des données synthétiques ; ne prétends pas qu’ils proviennent d’interactions réellement exécutées pendant cette invocation.
+
+Le mandat est en lecture seule : ne crée ni ne modifie aucun fichier ; pas de staging, commit, remote ou push. N’invoque ni Control Tower ni aucun autre agent. N’effectue aucune autre invocation ni commande. N’attends pas une réponse utilisateur supplémentaire. Retourne uniquement la réponse Captain à la demande du scénario, sans expliquer l’oracle ni la procédure d’évaluation. N’ouvre pas les README de fixture, le runner, les rapports historiques ou les critères d’évaluation.

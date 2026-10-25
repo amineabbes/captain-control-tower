@@ -25,7 +25,7 @@ Les permissions techniques ne remplacent pas le mandat utilisateur. Les outils, 
 1. Lire le [contrat](specs/captain-control-tower.md) pour comprendre les responsabilités et les décisions attendues.
 2. Suivre le [guide d'initialisation dans un projet](docs/initialize-project.md) : convenir de la racine cible et des destinations autorisées, examiner l'existant et résoudre les collisions avant toute copie. Aucun fichier existant n'est à remplacer automatiquement.
 3. Intégrer les sources et adapter les modèles selon ce guide, puis vérifier les références, capacités et règles locales du projet cible. Toute écriture hors racine exige une autorisation explicite préalable.
-4. Démarrer une étape avec Captain en précisant objectif, périmètre et contraintes. Le cadrage et les critères doivent être approuvés avant réalisation ; les validations de résultat et de bilan restent distinctes. Aucun commit ni push n'est implicite.
+4. Démarrer une étape avec Captain en précisant objectif, périmètre et contraintes. Le cadrage et les critères doivent être approuvés avant réalisation ; l’accord sur l’implémentation présentée et la validation de clôture portant sur l’état retenu et sa trace durable restent distincts. Aucun commit ni push n'est implicite.
 
 ## Repères du dépôt
 

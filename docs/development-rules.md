@@ -17,3 +17,9 @@ Adapter les contrôles à la portée du changement. Une recherche sans résultat
 Avant d’utiliser un outil, vérifier sa disponibilité dans l’environnement d’exécution selon le contrat (§9). Ne pas installer d’outil ou dépendance pour effectuer ces contrôles sans autorisation.
 
 Consigner les commandes réellement exécutées, verdict, sortie utile, code de sortie lorsqu’il est disponible, contrôles non exécutés et limites. Ne pas annoncer comme réussi un contrôle non exécuté.
+
+## Maintenance des tests internes
+
+Pour créer ou adapter, exécuter et évaluer un test interne du dispositif, consulter et appliquer la [méthodologie de tests](testing-methodology.md), notamment son parcours agent à invocation unique. Elle est la source de vérité des contextes d’agent, oracles, prompts, verdicts, preuves et persistance ; ne pas dupliquer ces consignes dans les agents distribués ou les amorces de projets cibles.
+
+Pour une demande `Exécute le test <nom>`, consulter la méthodologie et le README correspondant sous `tests/<nom>/README.md`. Si le nom ou une capacité disponible ne permet pas de poursuivre sans ambiguïté, signaler le blocage.

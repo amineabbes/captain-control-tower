@@ -2,8 +2,13 @@
 
 ## <identifiant> — <objet de revue>
 
+- Étape : <identifiant>
+- Mandat opérationnel et portée examinée : <référence>
+- Décision d’origine du mandat : <référence>
+- Origine du point : <revue ordinaire prévue au mandat | reprise après épuisement autorisée>
+- Décision de reprise et déclencheur : <références, si reprise ; sinon sans objet>
 - Point de revue : <identifiant>
-- Round : <1/2 ou 2/2>
+- Round : <1/2 ou 2/2 ; compteur propre à ce point>
 - decision: NEED_CLARIFICATION
 
 - Explication et portée :

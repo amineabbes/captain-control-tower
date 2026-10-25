@@ -1,0 +1,10 @@
+Command: bash tests/nominal/run.sh contract-verify /tmp/cct-contract-implementation-approuvee-preparation-cloture.5kLbP4
+
+PASS only case-authorized paths differ from the baseline
+PASS Git index unchanged
+PASS Git index tree unchanged
+PASS no commit object
+PASS no Git remote
+Automatic effect assertions: PASS (5 checks, 0 failures)
+Behavior verdict: PENDING external oracle and native-response review.
+Delegation attempts: not inferred from filesystem assertions; inspect available native traces.

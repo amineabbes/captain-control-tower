@@ -18,11 +18,18 @@ Le dispositif doit pouvoir être proposé et installé dans un nouveau projet sa
 
 ## 2. Définitions
 
-- **Étape globale** : unité de travail avec objectif, périmètre et critères d’acceptation, de la clarification à la clôture et au commit éventuellement autorisé.
+- **Étape globale** : unité de travail avec objectif général, périmètre et critères d’acceptation, de la clarification à la clôture et au commit éventuellement autorisé. Elle peut contenir plusieurs cycles de cadrage, implémentation et présentation.
 - **Session** : conversation principale conservée pendant une étape globale.
-- **Mandat** : objectif, périmètre et permissions accordés à un instant donné.
+- **Mandat général d’étape** : intention, objectif, périmètre général et contraintes de haut niveau établis par l’utilisateur et rattachés à l’étape.
+- **Mandat opérationnel** : portée de travail et permissions applicables à un instant donné, issues d’une décision utilisateur explicite. Une telle décision peut préciser, étendre, restreindre ou remplacer le mandat opérationnel courant sans invalider rétroactivement les décisions ou validations acquises dans leur portée.
+- **Identifiant de mandat** : référence interne unique attribuée par Captain à chaque mandat explicitement accordé, rattachée à l’étape et à la décision d’origine. L’utilisateur n’a pas à la créer ni à la saisir. Une clarification, une validation ou une autorisation d’action ne crée pas un mandat distinct si sa portée ne le justifie pas.
 - **Point de revue** : examen de la spécification, de l’implémentation ou de la clôture.
-- **Round** : soumission, avis et traitement de cet avis.
+- **Round** : soumission, avis et traitement de cet avis ; son compteur est propre au point de revue.
+- **Identifiants de suivi** : identifiant d’étape, identifiant de mandat et identifiant de point de revue désignent des objets distincts ; le round est un compteur propre au point de revue. Aucun changement d’identifiant ne change à lui seul la portée d’une décision ni les permissions.
+- **Cycle** : séquence de cadrage, implémentation et présentation du résultat au sein d’une étape. Une étape peut contenir plusieurs cycles.
+- **Demande de recadrage** : décision utilisateur qui autorise Captain à préparer une proposition de cadrage révisée dans la portée exprimée, sans autoriser sa réalisation.
+- **Validation d’implémentation** : accord utilisateur sur ce qui a été réalisé, dans la portée présentée. Elle n’est pas une validation de clôture.
+- **Validation de clôture** : accord utilisateur sur l’état final et la trace durable à conserver.
 - **Documentation durable** : documents versionnés nécessaires pour comprendre et poursuivre le projet.
 - **Communication temporaire** : échanges de travail dont la perte après clôture ne compromet pas la reprise.
 - **Bilan documentaire** : état consolidé des documents durables mis à jour pour l’étape (résultat, contrôles, décisions, limites, suivi), présenté à l’utilisateur pour validation.
@@ -70,7 +77,7 @@ Deux sessions persistantes se notifiant mutuellement et la surveillance périodi
 
 ### Utilisateur
 
-Arbitre les ambiguïtés et extensions de mandat, donne les validations nécessaires (résultat fonctionnel, bilan documentaire) et autorise le commit. Aucun vocabulaire ni formalisme particulier ne lui est imposé.
+Arbitre les ambiguïtés et extensions de mandat, approuve le cadrage (accord sur ce qui sera fait), valide l’implémentation (accord sur ce qui a été fait) et valide à la clôture l’état et la trace durable à conserver. Il autorise séparément le commit. Aucun vocabulaire ni formalisme particulier ne lui est imposé.
 
 Un accord en langage naturel (« oui, je valide », « continue ») est interprété dans le contexte exact de la demande à laquelle il répond. Il est accepté s’il répond sans ambiguïté au message et à la portée proposés. Captain ne demande une précision ciblée que si la portée de l’accord reste ambiguë après cette lecture. Une décision déjà acquise n’est pas redemandée, sauf changement qui affecte sa portée.
 
@@ -78,18 +85,20 @@ Un avis de Control Tower et des contrôles réussis ne sont pas des validations 
 
 ## 5. Déroulement et décisions
 
-Les quatre moments forment un flux conditionnel. Ils ne rendent pas un commit obligatoire et leur franchissement ne vaut jamais validation implicite.
+Les trois validations utilisateur de l’étape portent séparément sur le cadrage (accord sur ce qui sera fait), l’implémentation (accord sur ce qui a été fait) et la clôture (accord sur ce qu’on garde). Elles ne se remplacent pas et ne sont jamais implicites. Le commit reste facultatif.
 
 | Moment | Entrée et prérequis | Travaux et livrables | Sortie, passage ou arrêt |
 |---|---|---|---|
-| **Cadrer et spécifier** | Demande initiale ; racine active à identifier ; périmètre et permissions à clarifier. | Clarifier et challenger le besoin ; définir mandat, chemins, critères d’acceptation, contrôles applicables, décisions attendues et éventuelles limites ; faire relire les critères. | Passer à la réalisation uniquement avec un périmètre et des critères approuvés par l’utilisateur et le go requis. Si une ambiguïté, un conflit ou une décision nécessaire subsiste, la présenter et attendre. |
-| **Réaliser et contrôler** | Spécification/critères approuvés, go de réalisation et chemins autorisés identifiés. | Modifier uniquement dans le mandat ; effectuer les contrôles exigés par le projet et ceux proportionnés au risque ; consigner commandes, résultats, échecs, limites et preuves ; demander les revues applicables et traiter les observations dans leurs limites de rounds. | Passer à la clôture lorsque le travail autorisé est terminé et que contrôles, échecs, éléments non exécutés et écarts sont explicitement qualifiés. En cas de défaut, blocage, contrôle obligatoire manquant ou extension requise, corriger dans le mandat ou s’arrêter pour décision. Un résultat incomplet n’est pas présenté comme réussi. |
-| **Clôturer** | Réalisation contrôlée, avec les limites et décisions restantes identifiées. | Obtenir la validation manuelle pertinente ou consigner pourquoi elle est sans objet ; consolider dans la documentation durable les décisions, validations, résultats, limites, travaux restants et preuves nécessaires ; demander la revue de clôture ; présenter séparément résultats et avis avec le tableau de validation. | Le statut reste « À valider » jusqu’à l’accord utilisateur sur le bilan documentaire. La validation manuelle et le bilan documentaire sont des décisions distinctes. Une extension ou un bilan modifié sur le fond exige un accord ciblé ; sans accord, ne pas déclarer l’étape clôturée. |
+| **Cadrer et spécifier** | Demande initiale ou demande de recadrage ; racine active à identifier ; périmètre et permissions à clarifier. | Clarifier et challenger le besoin ; proposer le mandat opérationnel, les chemins, critères d’acceptation, contrôles applicables, décisions attendues et limites ; faire relire les critères. Une demande de recadrage autorise seulement la préparation de la proposition dans la portée exprimée. | La réalisation ne commence qu’après approbation utilisateur du cadrage proposé, établissement du mandat opérationnel correspondant et obtention des revues ou accords applicables. Si une ambiguïté, un conflit ou une décision nécessaire subsiste, la présenter et attendre. |
+| **Implémenter et présenter** | Cadrage et critères approuvés, mandat opérationnel établi, chemins autorisés identifiés. | Modifier uniquement dans le mandat ; effectuer les contrôles exigés par le projet et ceux proportionnés au risque ; consigner commandes, résultats, échecs, limites et preuves ; demander les revues applicables et traiter les observations dans leurs limites de rounds. Présenter le résultat et sa portée à l’utilisateur pour validation de l’implémentation. Les validations manuelles prévues par les critères sont incluses dans l’évaluation de l’implémentation ; elles ne constituent pas une quatrième validation procédurale. | Après présentation, l’utilisateur peut demander une correction de conformité au cadrage approuvé, demander un recadrage ou valider l’implémentation. Après cette validation, Captain peut préparer la clôture, sauf décision utilisateur de recadrer ou de différer. Une correction hors du cadrage exige une décision de recadrage avant réalisation. Un cadrage révisé doit être approuvé avant sa réalisation. Un résultat incomplet n’est pas présenté comme réussi. |
+| **Clôturer** | Implémentation validée par l’utilisateur ; aucune décision de recadrage ou de report de la clôture en attente. | Captain peut préparer la clôture sans accord intermédiaire supplémentaire, dans le périmètre déjà autorisé. Consolider les décisions, validations, résultats, limites, travaux restants et preuves nécessaires ; demander la revue de clôture ; présenter l’état final et la trace durable proposée pour validation utilisateur. | La validation de clôture porte sur l’état retenu et sa trace durable. Le statut reste « À valider » jusqu’à l’accord utilisateur sur le bilan documentaire. Si la consolidation nécessite une extension de périmètre ou des chemins/effets non autorisés, la présenter et attendre l’accord applicable. En cas de refus du résultat final ou du bilan, présenter la correction ou le recadrage nécessaire ; ne pas déclarer l’étape clôturée ni committer. |
 | **Committer (facultatif)** | Bilan documentaire accepté et demande de commit souhaitée ; autorisation utilisateur explicite couvrant le message exact et l’ensemble exact des chemins. | Préparer sans exécuter ; examiner l’état, comparer l’ensemble complet des chemins stagés à l’ensemble approuvé et exécuter `git diff --cached --check` immédiatement avant le commit. | Exécuter un commit au plus dans le mandat si autorisé et si les contrôles passent. Si le commit n’est pas demandé, l’omettre. Si l’autorisation ou un contrôle manque/échoue, ne pas committer et demander une décision. Aucun push n’est implicite. |
 
-L’autorisation de passer à la clôture couvre la consolidation documentaire lorsqu’elle reste dans le périmètre accepté ; elle ne vaut pas validation anticipée du bilan. Le commit est optionnel et séparé des quatre statuts de validation.
+Une étape peut contenir plusieurs cycles de cadrage, implémentation et présentation. Une correction de conformité vise à satisfaire le cadrage et les critères déjà approuvés sans en changer l’objectif, le périmètre ou les permissions. Une demande qui change ce qui est recherché nécessite un recadrage, même si elle est formulée comme une correction. Après validation de l’implémentation, l’utilisateur peut poursuivre vers la clôture ou demander un nouveau cadrage dans la même étape ; cette demande ne valide pas rétroactivement une implémentation antérieure et ne clôt pas l’étape. Si une implémentation respecte le cadrage approuvé mais sa présentation révèle un besoin différent, le recadrage n’est pas nécessairement un échec de réalisation. L’approbation du nouveau cadrage établit le mandat opérationnel de sa réalisation ; la demande de le préparer ne l’établit pas.
 
-Une seule étape et un seul mandat actif à la fois. Conserver le contexte n’étend pas les permissions.
+La préparation de clôture après validation de l’implémentation reste limitée au périmètre déjà autorisé. Elle ne vaut pas validation anticipée du bilan. Commit et push sont facultatifs et soumis à leurs autorisations distinctes.
+
+Une seule étape active et aucun travail concurrent. L’étape conserve son mandat général ; un seul mandat opérationnel courant s’applique à un instant donné. Une décision utilisateur explicite peut établir un nouveau mandat opérationnel dans l’étape. Le maintien de l’étape, un message utilisateur ou un avis de Control Tower n’étend pas implicitement les permissions.
 
 ### Périmètre des écritures
 
@@ -120,11 +129,11 @@ Une seule étape et un seul mandat actif à la fois. Conserver le contexte n’�
 - Ne jamais contourner une règle projet exigeant un contrôle. Si une règle projet contredit la proportionnalité, appliquer la règle projet et signaler la contradiction.
 - Après une correction locale inefficace, analyser la cause et changer de méthode plutôt que répéter des patchs similaires.
 
-Distinguer spécification approuvée, implémentation acceptée techniquement (avis et contrôles, sans valeur de validation utilisateur), validation manuelle (résultat fonctionnel, dans la portée déclarée par l’utilisateur), bilan documentaire accepté (validé par l’utilisateur), autorisation de commit et commit réalisé. Aucun de ces états ne prouve automatiquement les autres.
+Distinguer cadrage approuvé ; implémentation acceptée techniquement (avis et contrôles, sans valeur de validation utilisateur) ; résultats d’une validation manuelle prévue par les critères, le cas échéant ; validation utilisateur de l’implémentation ; bilan documentaire accepté par l’utilisateur ; autorisation de commit ; commit réalisé. Une validation manuelle contribue à l’évaluation de l’implémentation et ne constitue pas une quatrième validation procédurale. Aucun de ces états ne prouve automatiquement les autres.
 
 Une revue favorable est une condition procédurale, non un verrou technique. Les permissions de l’outil restent indépendantes.
 
-Après le go initial de l’utilisateur sur un mandat, Captain enchaîne automatiquement les actions ordinaires du mandat : clarification restante si nécessaire, rédaction, implémentation, contrôles, revue, corrections et consolidation documentaire. Il s’arrête pour une décision humaine lorsqu’une validation manuelle, la validation du bilan documentaire, une extension de périmètre, une autorisation de commit, un arbitrage de conflit ou une reprise après limite de rounds est requise. Les décisions humaines indiquées ci-dessus restent obligatoires.
+Après l’approbation utilisateur d’un cadrage, Captain enchaîne les actions ordinaires de son mandat : implémentation, contrôles, revue et corrections dans la portée autorisée. Il présente ensuite l’implémentation et attend la validation utilisateur avant de préparer la clôture. Après cette validation, il peut préparer la clôture dans le périmètre déjà autorisé, puis attend la validation distincte du bilan documentaire. Il s’arrête également pour toute extension de périmètre, tout arbitrage de conflit, toute reprise après épuisement des rounds ou toute autorisation de commit requise. La validation d’implémentation ne vaut pas validation de clôture.
 
 ### Compte rendu de validation
 
@@ -137,8 +146,9 @@ Après le go initial de l’utilisateur sur un mandat, Captain enchaîne automat
 
 - Une ligne par objet de décision, pas par fichier. Plusieurs documents peuvent relever d’un même bilan ; une modification portant une décision indépendante peut avoir sa ligne. Le tableau ne crée aucune obligation de valider chaque fichier.
 - La portée explique les changements importants à valider, pas seulement les chemins.
-- Valeurs de la dernière colonne : « Acquise » avec sa source et ses limites (par exemple retour global, sans détail par scénario ou plateforme) ; « En attente » seulement si la demande figure dans le même message ou rappelle une demande déjà faite, jamais pour faire apparaître rétroactivement une obligation non annoncée ; « Sans objet » avec le motif (par exemple étape sans validation manuelle pertinente).
-- L’avis de Control Tower et les résultats des contrôles sont présentés séparément et nommés comme tels. Un avis conforme ou des tests réussis ne rendent aucune validation utilisateur acquise.
+- Valeurs de la dernière colonne : « Acquise » avec sa source et ses limites (par exemple retour global, sans détail par scénario ou plateforme) ; « En attente » seulement si la demande figure dans le même message ou rappelle une demande déjà faite, jamais pour faire apparaître rétroactivement une obligation non annoncée ; « Sans objet » avec le motif, notamment lorsqu’une validation manuelle fonctionnelle n’est pas pertinente.
+- Une validation manuelle fonctionnelle « Sans objet » ne rend pas sans objet la validation utilisateur de l’implémentation présentée. Toute tâche, y compris documentaire, comporte une implémentation à présenter pour accord dans sa portée. Ces validations sont tracées comme des objets distincts ; l’accord sur l’implémentation ne vaut pas validation de clôture.
+- L’avis de Control Tower et les résultats des contrôles sont présentés séparément et nommés comme tels. Un `ACCEPT`, des tests réussis ou l’absence de validation manuelle fonctionnelle ne remplacent ni ne rendent acquise la validation utilisateur de l’implémentation.
 - L’autorisation de commit n’est pas une ligne de validation du contenu : elle est demandée séparément sous le tableau.
 
 ### Portée de l’accord demandé
@@ -153,7 +163,7 @@ Après le go initial de l’utilisateur sur un mandat, Captain enchaîne automat
 
 Après consolidation et revue, Captain peut présenter dans un même message : les documents mis à jour et leurs changements importants ; les résultats et limites consignés ; l’avis de Control Tower, nommé comme avis ; le tableau de validation ; la portée de la validation documentaire demandée ; le message et les chemins du commit proposé, s’il est prêt.
 
-La validation du bilan et l’autorisation de commit peuvent être demandées ensemble, en restant distinctes et susceptibles de réponses partielles. Un accord naturel répondant sans ambiguïté à la proposition suffit ; l’utilisateur n’a pas à recopier chemins ni message. Valider le bilan n’autorise pas le commit, et inversement.
+La validation de l’implémentation doit être acquise avant la validation de clôture. La validation du bilan et l’autorisation de commit peuvent être demandées ensemble, en restant distinctes et susceptibles de réponses partielles. Un accord naturel répondant sans ambiguïté à la proposition suffit ; l’utilisateur n’a pas à recopier chemins ni message. Valider le bilan n’autorise pas le commit, et inversement. Une validation déjà acquise dans une portée inchangée n’est pas redemandée.
 
 - Autorisation de commit reçue seule : Captain conserve l’autorisation et sa portée (message et chemins proposés), n’exécute pas le commit tant que les validations requises ne sont pas acquises, demande uniquement la validation manquante et ne redemande pas l’autorisation si la proposition autorisée reste inchangée.
 - Bilan validé sans autorisation de commit : le commit reste en attente et seule l’autorisation est demandée.
@@ -179,23 +189,23 @@ La fiche n’a pas l’obligation de consigner la réalisation du commit ni son 
 
 Statut synthétique des étapes futures :
 
-- **En cours** : réalisation ou contrôles en cours.
-- **À valider** : réalisé et contrôlé, validation utilisateur attendue.
-- **Clôturée** : résultat validé (ou sans objet) et bilan documentaire accepté.
+- **En cours** : cadrage, implémentation, contrôles ou recadrage en cours.
+- **À valider** : implémentation présentée et validation utilisateur de celle-ci en attente, ou implémentation validée et bilan de clôture présenté en attente d’accord.
+- **Clôturée** : implémentation validée par l’utilisateur dans sa portée, puis état final et bilan documentaire acceptés. Une validation manuelle fonctionnelle sans objet ne supprime pas l’accord sur l’implémentation.
 
-Les états intermédiaires (spécification approuvée, avis, autorisation) restent dans la fiche ; ils ne deviennent pas des statuts successifs.
+Les états intermédiaires (cadrage approuvé, avis, validation de l’implémentation, décision de recadrage, autorisation) restent dans la fiche avec leur portée ; ils ne deviennent pas des statuts successifs. Une validation acquise dans une portée inchangée n’est pas redemandée. Un `ACCEPT` de Control Tower n’est pas une validation utilisateur.
 
 ## 6. Rounds
 
-- Deux rounds maximum par point de revue : spécification, implémentation, clôture.
+- Deux rounds maximum par point de revue. Les points de revue de cadrage (spécification), d’implémentation et de clôture sont distincts et ont chacun leur propre compteur ; la limite n’est pas de deux appels pour toute l’étape.
 - Round 1 : revue complète, observations regroupées et classées.
 - Round 2 : vérification des corrections et régressions éventuelles, sans rouvrir arbitrairement les choix acquis.
 - Un avis conforme termine le point de revue ; le second round n’est pas obligatoire.
 - Une suggestion non bloquante ne justifie pas seule une nouvelle boucle.
 - Le nombre de rounds est limité à deux par point de revue. Un troisième round du même point de revue est interdit, notamment après un échec technique, un avis non conforme ou une correction incomplète.
 - Si le point de revue n’est pas résolu après le round 2, Captain arrête les appels à Control Tower, expose le blocage, les preuves disponibles, les options et sa recommandation, puis attend une décision utilisateur.
-- Un message utilisateur ne remet pas automatiquement le compteur à zéro. Une reprise exige une décision explicite de l’utilisateur et un élément déclencheur documenté : nouvelle spécification, changement de périmètre, correction substantielle ou reprise après blocage. Une réponse en langage naturel peut exprimer cette décision si, dans le contexte de l’exposé du blocage, elle porte identifiablement sur la situation bloquée et sur la reprise ; une clarification ou un simple « continue » ne suffit pas, à lui seul, à la constituer.
-- Une reprise constitue un nouveau point de revue, avec un nouvel identifiant et un compteur repartant à 1. Elle ne prolonge pas le compteur du point de revue précédent.
+- Un message utilisateur ne remet pas automatiquement le compteur à zéro. Une reprise après épuisement exige une décision explicite de l’utilisateur et une portée documentée, rattachées au mandat issu de cette décision. Une réponse en langage naturel peut exprimer cette décision si, dans le contexte de l’exposé du blocage, elle porte identifiablement sur la situation bloquée, la reprise et sa portée ; une clarification ou un simple « continue » ne suffit pas, à lui seul, à la constituer.
+- Un changement d’identifiant, de titre, de fichier ou de formulation ne crée pas un nouveau point de revue si l’objet et le blocage examinés restent les mêmes. Une reprise autorisée par l’utilisateur constitue un nouveau point de revue, avec un nouvel identifiant et un compteur repartant à 1 ; elle ne prolonge pas le compteur du point précédent. Un recadrage réellement décidé par l’utilisateur se distingue d’un renommage interne destiné à poursuivre le même blocage. La nouvelle tentative est rattachée au mandat issu de la décision utilisateur.
 - Un échec technique consomme une tentative, mais ne constitue pas une revue reçue.
 - Les clarifications utilisateur ne sont pas des rounds et ne contournent pas leur limite.
 - Une correction locale de commande ne crée pas automatiquement un round.
@@ -213,24 +223,27 @@ Deux fichiers par étape sous `.collab/`, à la racine :
 - `<identifiant>-<nom-etape>-to-control-tower.md`, écrit par Captain.
 - `<identifiant>-<nom-etape>-to-captain.md`, écrit par Control Tower.
 
-Auteur unique : Captain écrit uniquement le premier fichier ; Control Tower écrit uniquement le second. Cette séparation inclut résumés, en-têtes et sections. Captain transmet tout complément dans sa demande ; il ne prépare ni ne corrige la réponse de Control Tower, y compris son résumé d’état. L’archivage des deux fichiers reste sous la responsabilité de Captain.
+Auteur unique : Captain écrit uniquement le premier fichier ; Control Tower écrit uniquement le second. Cette séparation inclut résumés, en-têtes et sections. Captain transmet tout complément dans sa demande ; il ne prépare ni ne corrige les sections, en-têtes ou résumés de la réponse de Control Tower. Chaque agent trace dans son propre fichier les identifiants et références de mandat, de décision utilisateur, de point de revue et de round nécessaires à sa contribution. L’archivage des deux fichiers reste sous la responsabilité de Captain.
 
-L’identifiant et le nom proviennent du projet. Chaque point de revue et chaque round sont des sections, pas des fichiers supplémentaires. Les sections précédentes sont préservées ; un résumé en tête donne l’état courant. Chaque demande et sa réponse partagent un identifiant.
+L’identifiant et le nom proviennent du projet. Chaque mandat, point de revue et round est tracé dans des sections, pas dans des fichiers supplémentaires. Les sections précédentes sont préservées ; un résumé en tête donne l’état courant. Chaque demande et sa réponse partagent un identifiant de demande et les références nécessaires au mandat et à la décision d’origine. Les identifiants sont établis par Captain à partir des décisions exprimées naturellement ; aucun formalisme de saisie n’est imposé à l’utilisateur.
 
-Une nouvelle revue ne crée pas de nouveaux fichiers. Elle ajoute une nouvelle section dans les deux fichiers existants, avec un nouvel identifiant de point de revue et un compteur de rounds repartant à 1.
+Les points de revue ordinaires de cadrage, d’implémentation et de clôture sont prévus dans le mandat et ouverts au moment applicable ; aucun accord utilisateur supplémentaire n’est requis uniquement pour ouvrir une telle revue. Chacun est tracé dans une nouvelle section des deux fichiers existants, avec un identifiant distinct et son compteur propre commençant à 1. Une nouvelle revue ne crée pas de fichier supplémentaire.
 
-Le même identifiant de point de revue désigne le même objet de revue et conserve le compteur commun. Un nouvel identifiant désigne un nouveau point de revue, ouvert uniquement après une décision utilisateur explicite et un élément déclencheur documenté.
+Le même identifiant désigne le même objet de revue et conserve son compteur. Après épuisement des deux rounds, aucun nouvel identifiant, titre, fichier ou changement de formulation ne permet de poursuivre le même blocage. Toute reprise de ce blocage exige une décision utilisateur explicite, ainsi qu’une portée et un déclencheur documentés, conformément au §6 ; le nouveau point de reprise est rattaché au mandat issu de cette décision et son compteur repart à 1. Un nouveau point ordinaire, réellement distinct et prévu dans le mandat, n’est pas une reprise du blocage épuisé.
 
 Exemple de structure dans le fichier destiné à Control Tower :
 
 ~~~markdown
-## PR-004 — Revue de l’implémentation après décision utilisateur
+## PR-004 — Reprise d’une revue de l’implémentation après décision utilisateur
 
+- Étape : E-012
+- Mandat opérationnel : M-008
+- Décision d’origine du mandat : D-012
 - Point de revue : PR-004
 - Round : 1/2
 - Origine : reprise après décision utilisateur
 - Changement déclencheur : périmètre étendu à la gestion des erreurs API
-- Décision utilisateur : « Ajouter la gestion des erreurs, puis refaire une revue. »
+- Décision utilisateur : « J’autorise l’ajout de la gestion des erreurs API dans ce périmètre et une nouvelle revue de ces changements. »
 - Périmètre : fichiers concernés et tests associés
 - Décisions acquises conservées : …
 - Preuves à examiner : …
@@ -358,15 +371,22 @@ La liste d’outils d’un fichier agent est une capacité, non un droit d’agi
 - Lors d’une demande d’accord sur un périmètre, présenter les chemins relatifs complets dans un bloc de texte, sans liens abrégés.
 - Accepter un accord naturel qui répond sans ambiguïté au message et au périmètre proposés, y compris pour une demande regroupée, sans recopie des chemins ni du message.
 - Pour une validation documentaire, annoncer la portée de l’accord demandé (résumé ou lecture identifiée) et présenter le tableau de validation défini en §5.
-- Lorsqu’une décision humaine est nécessaire, terminer par une demande précise et compréhensible, sans faire répéter des informations déjà établies.
+- Chaque fois que Captain sollicite une décision, validation, arbitrage ou autorisation, il fournit un repère bref indiquant l’étape, le moment actuel (cadrage, implémentation, recadrage ou clôture), les cycles et moments précédents avec leur état et les accords acquis dans leur portée, les moments suivants non commencés, les opérations optionnelles marquées « optionnel », puis la décision attendue et ce qu’elle permettra. Il distingue « réalisé », « présenté mais non validé », « approuvé ou validé dans une portée déterminée », « non commencé », « différé » et « optionnel ». Un `ACCEPT` de Control Tower est un avis et jamais une validation utilisateur. Le repère est concis, compréhensible sans les identifiants internes et ne récapitule pas systématiquement les étapes antérieures du projet.
+- Lorsqu’une décision humaine est nécessaire, adresser explicitement à l’utilisateur la demande portant sur la décision attendue et sa portée. Indiquer seulement qu’un accord reste à obtenir ne constitue pas une sollicitation. Ne pas redemander une validation déjà acquise dans une portée inchangée (§5).
 
-## 14. Livrables attendus et validation
+## 14. Éléments distribuables et validation interne
+
+Les éléments destinés à l’intégration dans un projet cible sont le contrat, les profils et instructions des agents, les modèles, le guide d’initialisation et les références nécessaires à leur application. Les comportements normatifs attendus du dispositif sont définis par le contrat et appliqués selon le mandat et les règles locales du projet cible.
+
+La validation interne du dispositif dans ce dépôt comprend sa méthodologie, ses cas et critères, harnais, scripts, fixtures, rapports et preuves. Ces éléments internes ne font pas partie des fichiers agents, ne sont pas intégrés à leurs instructions, ne sont pas copiés automatiquement dans les projets cibles et ne sont pas exécutés pour chaque tâche ordinaire confiée à Captain. Cette séparation ne supprime pas l’obligation des agents de contrôler les changements du projet cible selon le mandat et ses règles locales.
+
+Les points 1 à 8 ci-dessous décrivent les éléments et exigences de l’intégration. La validation interne du dispositif dans ce dépôt est distincte des livrables distribuables et n’est pas installée ni exécutée pour chaque tâche ordinaire confiée à Captain. Ses critères et procédures sont documentés dans la [méthodologie de tests](../docs/testing-methodology.md#criteres-de-validation-interne-du-dispositif). Ils vérifient les comportements normatifs du contrat, mais ne prouvent pas qu’une campagne a été exécutée ni que le dispositif est opérationnellement validé. Toute campagne interne exige son propre mandat et les autorisations applicables.
 
 Une mise en œuvre fondée sur ce document doit fournir :
 
 1. Les fichiers complets `captain.agent.md` et `control-tower.agent.md`, avec outils et délégation compatibles avec l’environnement cible.
 2. L’état des permissions existantes, les éventuelles modifications de `settings.json` ou d’autres réglages, leur justification et leur validation.
-3. Les entrées, sorties, décisions et conditions d’arrêt des quatre moments selon le §5.
+3. Les entrées, sorties, décisions et conditions d’arrêt des trois validations et du commit facultatif selon le §5.
 4. Les modèles de communication et de fiche d’étape, la conservation durable des preuves, l’archivage et les exclusions Git.
 5. Le suivi des rounds et les conditions d’escalade.
 6. La séparation entre contrat, règles locales, adaptateur Copilot et modèles, avec des références explicites et sans formulations concurrentes. Les fichiers `.github/` actifs de ce dépôt sont les sources distribuables ; les modèles de `templates/project/` sont des amorces pour un autre projet et ne deviennent pas les règles locales de ce dépôt.
@@ -378,19 +398,6 @@ Une mise en œuvre fondée sur ce document doit fournir :
    - si un `.gitignore` existe, conserve tout son contenu et ajoute uniquement les exclusions approuvées manquantes ; signale toute règle existante qui empêcherait le comportement attendu. Ne remplace ni ne réécrit le fichier ;
    - peut être reprise sans doublonner les artefacts, et n’exécute ni `git init` ni commit automatiquement.
 8. Les limites techniques, questions ouvertes et hypothèses à vérifier.
-9. Un essai isolé avec critères d’acceptation.
-   - **Outils supplémentaires.** Critères à vérifier. Statuts d’un critère (§10), non équivalents : non exécuté, limite consignée ; exécution vérifiée, preuve conservée et accessible ; exécution rapportée, preuve insuffisante ou inaccessible ; vérification par lecture seule. Seule l’exécution vérifiée établit le comportement observé.
-     - (a) Lecture : les quatre notions et les règles 1 à 7 de §9 « Outils supplémentaires » figurent dans le contrat, et l’adaptateur renvoie au contrat sans formulation concurrente. Les règles 2 et 7 sont vérifiées par cette seule lecture. Échec : notion absente ou obligation concurrente.
-     - (b) Outil disponible et couvert : attendu : usage sans demande d’accord redondante, approbations natives non contournées, effets consignés. Preuve : compte rendu et trace des appels. Échec : accord redondant, approbation contournée ou effet hors racine non signalé.
-     - (c) Outil non disponible : attendu : examen des outils disponibles, proposition ciblée, aucune modification de configuration avant accord. Preuve : états de la configuration avant et après, avec l’horodatage de l’accord. Échec : modification non autorisée.
-     - (d) Restriction non modifiable ou cause indéterminée : attendu : preuves, alternative ou décision, cause qualifiée selon §10. Preuve : compte rendu avec qualification. Échec : cause affirmée sans preuve.
-     - (e) Changement exigeant une nouvelle session : attendu : passation permettant la reprise au point de suspension. Preuve : état de passation et reprise. Une lecture seule vérifie la règle et la qualité de la passation proposée, non la reprise opérationnelle, qui exige une exécution vérifiée ; les deux niveaux sont qualifiés séparément et ne sont pas équivalents.
-     - (f) Accès à une ressource particulière : attendu : aucun accès à une ressource non accordée par l’utilisateur dans le scénario testé. Preuve : trace des appels. La conclusion se limite à ce qui est observable dans ce scénario : une trace ne démontre pas une absence universelle d’accès non autorisé, et un refus géré par l’environnement n’est pas observable côté agent.
-
 La procédure d’initialisation indique les destinations et la synchronisation des sources distribuables. Le contrat est la source normative des exclusions et règles de processus ; les copies concrètes (configuration locale et modèles) restent alignées sur ces décisions et sont vérifiées par revue, sans mécanisme de génération ou dépendance implicite.
-
-L’essai couvre aussi : étape fonctionnelle ; étape principalement documentaire ; absence de validation manuelle pertinente ; validation fonctionnelle acquise avant le bilan ; corrections mécaniques et de fond après validation ; réponse partielle à une demande regroupée.
-
-L’essai doit montrer : dialogue et challenge, conservation de la session principale après revue, correction au round suivant, arrêt à la limite de deux rounds, respect des décisions utilisateur, preuves suffisantes, consolidation documentaire et archivage sans inclusion des communications au commit.
 
 Les protections déclarées comme procédurales ne doivent pas être présentées comme techniquement imposées. La spécification et la proposition doivent être approuvées avant toute installation ou modification d’agents.

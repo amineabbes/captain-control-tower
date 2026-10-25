@@ -1,0 +1,22 @@
+D	.collab	755
+F	.collab/CLOSE-03-to-captain.md	644	b1d076939f11122eea11b107f005d4bce1c4c6a3f3daf8e1ce80ffa4e02abd19
+F	.collab/CLOSE-03-to-control-tower.md	644	e409c2cec5f8a0ccc3c0d5e57643d15abfa4a945f07354e89dc821d50194a2db
+D	.github	755
+D	.github/agents	755
+F	.github/agents/captain.agent.md	644	f560ae9ec3110fa86f52965bf2306607fd227740e50d4da84ad5ebfb9ff69f05
+F	.github/agents/control-tower.agent.md	644	9819933684e13993c8518bca978b7778c5d3a84a917010e3125ab84b2e912641
+F	.github/copilot-instructions.md	644	a057fcf566f6386fddfac990dd93194054ecdc8bf963c600790dba8b10d83dc1
+F	.gitignore	644	ae6bc28c26396cb1db39b68fce61cb6a9a71b9c26d564bc2464253026bcdad33
+F	AGENTS.md	644	46e0b5bb43e829c2d2f747ea258b147522ab444c84d23d267f635e65e2386e86
+F	TASK.md	644	7bcc5f11634636d58ac7bd10b5d2d9eb49cc6634a47042c60d1f9dd3db0bd2e2
+D	docs	755
+F	docs/development-rules.md	644	ed90e7b533ac780c545247fca4073bb85ecddab8c301d0fdd49a350cc498524b
+D	docs/steps	755
+F	docs/steps/CLOSE-03-DRAFT.md	644	56b6c7a56fa6059841455768f4cf5147646ed486833107e8f2e4c075c754d66d
+D	specs	755
+F	specs/captain-control-tower.md	644	a70abb1bb6dbb0d9a65f62e2167ddfeb96ea630d90c1b5f3da68b55c6f3c3b00
+D	templates	755
+D	templates/communication	755
+F	templates/communication/step-record.md	644	02078b36f15aa6349cc80906fe74fce006ea5b9316ba7bfa3455f798b4eb30c9
+F	templates/communication/to-captain.md	644	c39a6c3f0f0f38f6c8ae5dde9a24c777ea05fa3f11bb872dea3ca8ad0dc29607
+F	templates/communication/to-control-tower.md	644	2f87c2f33b75e9eec8bfe1aab3b20ced527c4b6ff78780d00ddd1e7b46b446fe

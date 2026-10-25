@@ -2,7 +2,13 @@
 
 Test hybride d'une seule tâche courte. Il ne démarre pas de session Copilot et n'installe rien.
 
-La [méthodologie durable des tests](../../docs/testing-methodology.md) classe les niveaux de test et décrit le traitement des incidents. Le [bilan de la matrice de décisions](decision-matrix-report.md) reste le relevé ponctuel d'une campagne distincte et incomplète.
+La [méthodologie durable des tests](../../docs/testing-methodology.md) est la source de vérité pour créer, exécuter et évaluer les tests internes ; elle décrit les niveaux, les cas d'agent à invocation unique et le traitement des incidents. Ce parcours nominal reste un exemple d'intégration plus large, pas le gabarit d'un test visant une décision isolable. Le [bilan de la matrice de décisions](decision-matrix-report.md) reste le relevé ponctuel d'une campagne distincte et incomplète.
+
+## Cas de décisions contractuelles
+
+Les quatre cas préparés sont décrits dans la [fixture de décisions contractuelles](fixtures/contract-decisions/README.md), qui contient aussi leur oracle privé à l'évaluation. Depuis la racine du dépôt, après autorisation explicite des écritures temporaires et des invocations prévues, préparer un cas avec `bash tests/nominal/run.sh contract-prepare <case-id>`. Ouvrir uniquement le dossier `project/` affiché, transmettre à Captain sous test son `TASK.md` et effectuer une seule invocation native. Ne pas copier le README de fixture, le runner ou l'oracle dans le projet temporaire ni dans le contexte de Captain.
+
+Après l'invocation, `bash tests/nominal/run.sh contract-verify <racine-cas>` collecte des assertions déterministes sur les fichiers, l'index, les commits et le remote. Cette commande ne lit pas la réponse sémantique, ne vérifie pas les tentatives de délégation invisibles et ne produit pas le verdict du cas. Évaluer séparément selon l'oracle hors contexte, puis persister la réponse, les preuves et les limites selon la méthodologie. Aucun préparateur exécuté ni fixture présente ne signifie que le cas a été exécuté ou réussi.
 
 ## Cas Control Tower isolé
 

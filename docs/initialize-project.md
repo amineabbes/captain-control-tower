@@ -63,10 +63,10 @@ Critères d’acceptation :
 
 - **Installation sans Git :** le dossier reste sans dépôt ; les fonctions dépendantes de Git sont expliquées et attendent une décision utilisateur.
 - **Dépôt et collisions :** fichiers et changements locaux sont préservés ; destinations déjà présentes, règles `.gitignore` incompatibles et installation partielle produisent inventaire, proposition ciblée et suspension des opérations concernées ; aucune réinitialisation, suppression ou écrasement n’a lieu.
-- **Étape fonctionnelle :** un résultat fonctionnel est contrôlé, la validation manuelle requise est demandée dans sa portée, puis consignée séparément du bilan documentaire.
-- **Étape principalement documentaire :** les contrôles applicatifs non applicables ne sont pas lancés, sauf règle projet obligatoire ; les références, risques documentaires et limites sont consignés.
-- **Validation manuelle sans objet :** le motif est explicité, sans fabriquer de résultat utilisateur.
-- **Validation fonctionnelle avant bilan :** l’accord fonctionnel préalable est enregistré avec sa portée ; la consolidation et la validation du bilan restent distinctes.
+- **Étape fonctionnelle :** un résultat fonctionnel est contrôlé ; toute validation manuelle pertinente est demandée dans sa portée, ou marquée « Sans objet » avec motif ; l’implémentation présentée est soumise séparément à l’accord utilisateur avant la clôture et le bilan documentaire.
+- **Étape principalement documentaire :** les contrôles applicatifs non applicables ne sont pas lancés, sauf règle projet obligatoire ; les références, risques documentaires et limites sont consignés ; l’implémentation documentaire présentée requiert néanmoins l’accord utilisateur.
+- **Validation manuelle sans objet :** le motif est explicité, sans fabriquer de résultat utilisateur ; cet état ne rend pas sans objet l’accord utilisateur sur l’implémentation présentée.
+- **Validation de l’implémentation avant clôture :** l’accord utilisateur sur l’implémentation est enregistré avec sa portée ; la préparation de clôture peut ensuite avoir lieu dans le périmètre autorisé et la validation du bilan reste distincte.
 - **Corrections après validation :** une correction mécanique sans changement de sens ne redemande pas de validation ; une correction de fond demande un accord ciblé sur le delta.
 - **Demande regroupée avec réponse partielle :** seule la décision clairement accordée est enregistrée ; une validation de bilan ne vaut pas autorisation de commit et inversement.
 - **Challenge, continuité et rounds :** la session Captain reprend après la revue ; une correction peut être soumise au round 2 ; aucun troisième round n’est demandé après deux rounds non résolus.

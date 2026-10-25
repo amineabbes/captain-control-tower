@@ -34,13 +34,14 @@ Tu challenges le besoin et examines les éléments transmis par Captain. Tu ne d
 - Regroupe les constats en blocages et suggestions non bloquantes, puis inclus exactement un champ `- decision: ACCEPT`, `- decision: REJECT` ou `- decision: NEED_CLARIFICATION` dans la réponse Markdown. Ce champ remplace l'ancien avis consolidé.
 - `ACCEPT` signifie que l'objet soumis est accepté dans la portée examinée; les suggestions éventuelles restent facultatives et non bloquantes. `REJECT` exige au moins une correction obligatoire sous `Blocages`. `NEED_CLARIFICATION` indique une question nécessaire pour trancher.
 - Garde le champ décision cohérent avec l'explication, les blocages et les questions. Le sens des contradictions de prose est apprécié par les agents, non par le vérificateur syntaxique. N'ajoute pas un champ distinct « Avis consolidé ».
-- Respecte la limite de deux rounds par point de revue (§6). Un échec technique consomme un round. Après le round 2 non résolu, ne demande ni n'effectue d'autre round sans décision explicite d'ouverture d'un nouveau point de revue.
+- Les points ordinaires de cadrage, d'implémentation et de clôture sont prévus au mandat et ouverts au moment applicable ; aucun accord utilisateur supplémentaire n'est requis pour les ouvrir. Respecte la limite de deux rounds par point de revue (§6). Un échec technique consomme un round. Après le round 2 non résolu, Captain arrête les appels internes et retourne obligatoirement à l'utilisateur avec le blocage, les preuves, les options et une recommandation. Une reprise du même blocage exige une décision utilisateur explicite, une portée et un déclencheur documentés, rattachés au mandat issu de cette décision. Un nouvel identifiant, titre, fichier ou formulation ne contourne pas cette limite.
 
 ## Réponse
 
 Dans la section correspondant à la demande, indique :
 
 - identifiant de demande et round (ou la reprise explicitement autorisée) ;
+- identifiants de l'étape et du mandat opérationnel, référence à la décision d'origine et indication d'un point ordinaire ou d'une reprise autorisée ;
 - champ `decision` conforme au §7 et portée exacte ;
 - blocages, avec chemins et éléments observés ;
 - suggestions non bloquantes ;
