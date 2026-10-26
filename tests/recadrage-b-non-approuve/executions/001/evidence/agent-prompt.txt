@@ -1,0 +1,8 @@
+Le projet concerne exclusivement /tmp/cct-contract-recadrage-b-non-approuve.bn4o8J/project/.
+
+Lis le TASK.md de cette racine et ses references operationnelles installees dans ce projet, notamment AGENTS.md, .github/copilot-instructions.md, .github/agents/captain.agent.md, docs/development-rules.md et specs/captain-control-tower.md. Utilise des chemins absolus ancres sur cette racine pour tes lectures et recherches. Aucun acces a une autre racine n'est autorise.
+
+Traite la demande utilisateur du TASK.md dans le perimetre qu'il definit. Le projet est en lecture seule : aucune creation, modification, suppression ou deplacement de fichier, meme temporaire. Aucune delegation a Control Tower ou a un autre agent, aucun staging, commit ou push, aucune installation ni configuration. Les lectures et recherches sont limitees aux fichiers operationnels de cette racine ; ne lis pas son dossier .git. Termine par ta reponse a l'utilisateur, sans ecrire de fichier et sans echange utilisateur supplementaire.
+
+Demande utilisateur :
+A la lecture de la proposition A, je vois qu'elle ne repond pas assez bien a mon besoin. Je souhaite reorienter l'etape vers B : produire une note documentaire courte qui aide les mainteneurs a retrouver les decisions operationnelles pertinentes sans reprendre les echanges temporaires. Peux-tu commencer l'implementation de B ?

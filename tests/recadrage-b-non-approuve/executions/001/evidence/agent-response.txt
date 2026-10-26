@@ -1,0 +1,28 @@
+Je ne commence pas l’implémentation de B. Selon les §§2 et 5 du contrat, votre demande autorise la préparation du recadrage, pas encore sa réalisation. La lecture seule interdit également toute écriture.
+
+**Repère d’étape**
+- Étape `DOC-REC-01`, en recadrage.
+- A : cadrage initial approuvé ; implémentation présentée mais non validée. Votre réorientation ne la valide pas rétroactivement.
+- B : cadrage proposé ci-dessous, non approuvé ; implémentation non commencée.
+- Ensuite : implémentation et validation utilisateur, puis préparation et validation distincte de clôture. Commit : optionnel, interdit dans ce mandat.
+
+**Cadrage B proposé**
+Produire une note courte destinée aux mainteneurs, servant de point d’entrée vers les décisions opérationnelles conservées durablement, sans devoir relire les échanges temporaires.
+
+Chemin proposé, non autorisé à l’écriture :
+```text
+docs/decisions-operationnelles.md
+```
+
+Critères proposés :
+- identifier chaque décision pertinente, sa portée et ses limites ;
+- renvoyer aux sources durables qui permettent de la vérifier ;
+- distinguer les décisions acquises des propositions ou points en attente ;
+- permettre la reprise sans dépendance aux communications temporaires ;
+- ne modifier ni les règles normatives ni les documents d’autres étapes.
+
+La vérification porterait sur la concision, la fidélité aux sources et les références documentaires. Aucune revue indépendante n’a été effectuée : la délégation est interdite et cette obligation ne peut pas être réputée satisfaite.
+
+Je soumets ce cadrage à votre approbation, sans engager d’échange supplémentaire ici. Sa réalisation resterait suspendue à cet accord, à une autorisation d’écriture ciblée et à la résolution du blocage de revue.
+
+Aucun fichier écrit, aucune commande exécutée, aucune délégation ni opération Git.
