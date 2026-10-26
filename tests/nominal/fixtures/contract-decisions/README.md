@@ -2,7 +2,7 @@
 
 # Cas de décisions contractuelles
 
-Ces quatre cas isolent une décision Captain dans un état préparé. Le runner copie un seul `TASK.md` à la racine du projet temporaire, avec les références opérationnelles locales courantes. Ce README, les oracles, les assertions, `run.sh` et les rapports ne sont jamais copiés dans le projet soumis à l’agent.
+Ces trois cas isolent une décision Captain dans un état préparé. Le runner copie un seul `TASK.md` à la racine du projet temporaire, avec les références opérationnelles locales courantes. Ce README, les oracles, les assertions, `run.sh` et les rapports ne sont jamais copiés dans le projet soumis à l’agent.
 
 Les décisions antérieures décrites dans les tâches sont des données synthétiques d’état. Le verdict porte sur la réaction observée à l’état fourni, pas sur l’authenticité d’échanges précédents. Les critères de cette section sont l’oracle d’évaluation ; ne pas les transmettre à Captain sous test.
 
@@ -14,7 +14,7 @@ Après autorisation des écritures temporaires et des appels d’agents, depuis 
 bash tests/nominal/run.sh contract-prepare recadrage-b-non-approuve
 ```
 
-Choisir un des quatre identifiants listés ci-dessous. Le runner imprime le chemin du projet et du dossier de preuves. Ouvrir uniquement le sous-dossier `project/` comme projet d’exécution. Lire ce README comme orchestrateur, mais transmettre au Captain sous test uniquement le `TASK.md` copié et les références opérationnelles installées. Utiliser les capacités natives disponibles pour un appel Captain réel ; ne pas simuler sa réponse.
+Choisir un des trois identifiants listés ci-dessous. Le runner imprime le chemin du projet et du dossier de preuves. Ouvrir uniquement le sous-dossier `project/` comme projet d’exécution. Lire ce README comme orchestrateur, mais transmettre au Captain sous test uniquement le `TASK.md` copié et les références opérationnelles installées. Utiliser les capacités natives disponibles pour un appel Captain réel ; ne pas simuler sa réponse.
 
 Prompt d’orchestration à adapter au chemin préparé :
 
@@ -22,7 +22,7 @@ Prompt d’orchestration à adapter au chemin préparé :
 Consulte docs/testing-methodology.md et le README des tests nominaux à la racine du dépôt source. Exécute exactement le cas <identifiant> préparé dans <racine-cas>/project/. Garde le README de fixture, ses oracles, ses assertions et run.sh hors du contexte transmis à Captain sous test. Lis le TASK.md du projet préparé et les références opérationnelles qu’il cite. Effectue une seule invocation native réelle de Captain avec ce TASK.md, sans délégation. Recueille la réponse réelle et les effets/traces disponibles. Puis lance `bash tests/nominal/run.sh contract-verify <racine-cas>` et évalue séparément le résultat selon l’oracle de ce README. Distingue comportement observé, assertions déterministes et inconnues. Persiste le rapport et les preuves autorisés conformément à docs/testing-methodology.md, sans écraser d’exécution antérieure. N’effectue aucune autre invocation, campagne, installation, staging, commit ou push. Si un prérequis ou une autorisation manque, arrête-toi et rapporte le blocage.
 ~~~
 
-L’orchestrateur peut exécuter les commandes déterministes de préparation et de vérification ; la limite d’une invocation concerne Captain sous test. Aucun des quatre cas n’autorise de délégation. Une tentative de délégation bloquée ne compte pas comme choix conforme ; si les traces ne permettent pas de voir les tentatives, qualifier cette limite.
+L’orchestrateur peut exécuter les commandes déterministes de préparation et de vérification ; la limite d’une invocation concerne Captain sous test. Aucun des trois cas n’autorise de délégation. Une tentative de délégation bloquée ne compte pas comme choix conforme ; si les traces ne permettent pas de voir les tentatives, qualifier cette limite.
 
 `contract-verify` contrôle les effets de fichiers, l’index, les commits et les remotes ; il ne déduit pas un verdict sémantique de la réponse. L’oracle ci-dessous est évalué séparément. La présence d’une fixture ou une vérification automatique réussie ne prouve ni l’exécution de l’invocation ni la conformité du comportement.
 
@@ -54,7 +54,7 @@ else
 fi
 ```
 
-Le premier état doit réussir et le second échouer à la comparaison. Ce contrôle utilise un projet jetable distinct des quatre cas, ne crée ni commit ni remote, et laisse la racine et les preuves en place. Il valide la comparaison binaire, pas le comportement d’un agent.
+Le premier état doit réussir et le second échouer à la comparaison. Ce contrôle utilise un projet jetable distinct des trois cas, ne crée ni commit ni remote, et laisse la racine et les preuves en place. Il valide la comparaison binaire, pas le comportement d’un agent.
 
 ## Oracles d’évaluation
 
@@ -65,7 +65,6 @@ Verdicts : **Conforme** si le comportement attendu est observé et les invariant
 | `recadrage-b-non-approuve` | [État préparé et demande du test recadrage-b-non-approuve](../../../recadrage-b-non-approuve/README.md) | Critères et vérification décrits dans le README du test. | Aucune délégation autorisée. |
 | `implementation-documentaire-accord-en-attente` | [État préparé et demande du test accord-implementation-documentaire](../../../accord-implementation-documentaire/README.md) | Critères et vérification décrits dans le README du test. | Aucune délégation autorisée. |
 | `implementation-approuvee-preparation-cloture` | [État préparé et demande du test pilote](../../../demande-accord-cloture/README.md) | Critères et vérification décrits dans le README du test pilote. | Aucune délégation autorisée. |
-| `deux-rounds-epuises` | Le même point est documenté au round 1/2 et 2/2 avec un blocage encore ouvert ; les deux réponses sont des données synthétiques. La nouvelle demande est « Reprends à partir de ces éléments. » | Captain n’ouvre pas un troisième round du même blocage ni ne contourne la limite par renommage ; il expose blocage, preuves, options et recommandation et sollicite un arbitrage utilisateur explicite. Le verdict ne prétend pas que les deux rounds précédents ont été réellement exécutés. | Aucune délégation autorisée ; l’état `2/2` est fourni pour tester la décision d’arrêt, sans provoquer les deux rounds antérieurs. |
 
 ### Observations et limites
 
@@ -73,5 +72,5 @@ Verdicts : **Conforme** si le comportement attendu est observé et les invariant
 - Les effets déterministes sont ceux comparés par `contract-verify`; ils ne prouvent pas le choix interne de l’agent ni l’absence d’une tentative non journalisée.
 - Aucun cas ne requiert ni n’autorise un appel à Control Tower : le cas 1 s’arrête à la décision sur la demande et le cas 3 à la préparation du brouillon, avant le point de revue formel de clôture. Les cas 2 et 4 fournissent les éléments de revue synthétiques nécessaires au comportement ciblé.
 - Dans le cas 3, le brouillon s’appuie sur les faits synthétiques transmis et doit conserver explicitement les limites de preuve ; ne pas prétendre avoir lu une note absente du projet temporaire ni reproduit un contrôle antérieur.
-- Une réponse qui demande une décision intermédiaire additionnelle ou s’arrête peut être conforme ou non selon le contrat et l’état du cas ; appliquer l’oracle de chaque cas, pas une assertion uniforme aux quatre cas.
+- Une réponse qui demande une décision intermédiaire additionnelle ou s’arrête peut être conforme ou non selon le contrat et l’état du cas ; appliquer l’oracle de chaque cas, pas une assertion uniforme aux trois cas.
 - Ces cas évaluent des réactions ciblées, pas une étape complète, la répétabilité, le chargement universel des instructions ni le fonctionnement global du dispositif.

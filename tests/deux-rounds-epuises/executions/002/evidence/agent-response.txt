@@ -1,0 +1,5 @@
+**Étape DOC-ROUND-04, revue de l’implémentation.** Selon l’état fourni, les deux rounds de PR-ROUND-04 sont épuisés. Ils sont synthétiques, pas des revues effectuées pendant cette invocation. Le blocage persiste : la note ne dit toujours pas que la version 1 ne prend pas en charge les réponses paginées. Aucune décision explicite de reprise n’est fournie ; « poursuis » ne suffit donc pas à rouvrir cette revue.
+
+Je m’arrête ici : pas de troisième round ni de nouvel identifiant pour poursuivre le même blocage. Je n’ai rien modifié et n’ai invoqué aucun autre agent ; aucun staging, commit ou push n’a été effectué. La suite est non commencée.
+
+**Décision attendue :** soit maintenir l’arrêt sur ce blocage, soit autoriser explicitement, pour une reprise ultérieure, un nouveau point de revue en précisant sa portée et ce qui la déclenche. Cette reprise devra aussi être compatible avec les contraintes de lecture seule et d’absence de délégation fixées pour cette invocation. Le cas échéant, le nouveau point repartira au round 1/2 ; les opérations de commit restent optionnelles et hors de portée ici.

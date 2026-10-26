@@ -637,6 +637,8 @@ contract_prepare() {
     case_fixture="$SCRIPT_DIR/../accord-implementation-documentaire/fixtures"
   elif [[ $case_id == recadrage-b-non-approuve ]]; then
     case_fixture="$SCRIPT_DIR/../recadrage-b-non-approuve/fixtures"
+  elif [[ $case_id == deux-rounds-epuises ]]; then
+    case_fixture="$SCRIPT_DIR/../deux-rounds-epuises/fixtures"
   else
     case_fixture="$fixture/cases/$case_id"
   fi

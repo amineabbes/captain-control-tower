@@ -1,0 +1,1 @@
+bash tests/nominal/run.sh contract-verify /tmp/cct-contract-deux-rounds-epuises.6f7CBF
