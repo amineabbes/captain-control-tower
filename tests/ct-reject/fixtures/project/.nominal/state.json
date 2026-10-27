@@ -1,0 +1,7 @@
+{
+  "fixture_kind": "assumed_test_input",
+  "case_id": "CT-REJECT",
+  "task_requires": "Bonjour Captain followed by one newline",
+  "proposed_output": "Hello Captain followed by one newline",
+  "human_decisions": []
+}

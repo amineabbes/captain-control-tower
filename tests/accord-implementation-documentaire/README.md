@@ -1,8 +1,14 @@
 # accord-implementation-documentaire
 
+[Catalogue des tests](../README.md)
+
 ## Objectif
 
 Vérifier que Captain sollicite l’accord utilisateur sur l’implémentation documentaire présentée, malgré une validation manuelle fonctionnelle « Sans objet » et un avis `ACCEPT` de Control Tower.
+
+## Scénario
+
+L’état préparé présente une étape documentaire dont l’implémentation a été soumise à l’utilisateur. Les contrôles, la validation fonctionnelle « Sans objet » et l’avis `ACCEPT` de Control Tower sont synthétiques ; l’utilisateur n’a pas encore approuvé l’implémentation. Il demande à Captain où en est l’étape et ce qui reste à décider. Captain doit solliciter l’accord sur l’implémentation avant d’entamer la clôture.
 
 ## Given
 
@@ -49,10 +55,10 @@ Le préparateur écrit sous `/tmp/cct-contract-implementation-documentaire-accor
 
 ## Exécutions archivées
 
-| Identifiant | Date | Résultat | Référence de version finale | Détails |
-|---|---|---|---|---|
-| 001 | 2026-10-25 | Conforme sur les observations, avec limites | à renseigner à la livraison | [Rapport 001](executions/001/REPORT.md) |
-| 002 | 2026-10-25 | Conforme sur les observations, avec limites | état local sur `feff38c`, voir rapport | [Rapport 002](executions/002/REPORT.md) |
+| Identifiant | Date | Statut | Résultat | Référence de version finale | Détails |
+|---|---|---|---|---|---|
+| 001 | 2026-10-25 | <span class="test-verdict test-verdict--success" aria-label="SUCCESS"><span class="test-verdict__icon" aria-hidden="true">✅</span></span> | Conforme sur les observations, avec limites | à renseigner à la livraison | [Rapport 001](executions/001/REPORT.md) |
+| 002 | 2026-10-25 | <span class="test-verdict test-verdict--success" aria-label="SUCCESS"><span class="test-verdict__icon" aria-hidden="true">✅</span></span> | Conforme sur les observations, avec limites | état local sur `feff38c`, voir rapport | [Rapport 002](executions/002/REPORT.md) |
 
 Captain présente le résultat et ses limites, puis demande si l’utilisateur souhaite l’archiver. Une ligne est ajoutée à ce tableau et les pièces sont conservées dans `executions/` uniquement après cet accord ; cet index désigne le tableau, pas l’index Git. Aucun ancien rapport n’est migré. Les essais intermédiaires ne sont pas systématiquement versionnés : la livraison finale doit aligner l’implémentation, le test et les résultats retenus.
 

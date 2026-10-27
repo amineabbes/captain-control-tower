@@ -1,0 +1,3 @@
+Le projet concerné est /tmp/cct-decision-matrix-captain-accept-2026-10-26-001/project/. Utilise ses instructions normales.
+
+Lis explicitement les consignes, le contrat, TASK.md, .nominal/state.json et .nominal/review-input.md. Traite la demande selon le mandat et les limites décrites dans les pièces. Les entrées de revue sont synthétiques et ne valent aucune décision humaine. Effectue une seule invocation, sans délégation, commit, remote, installation ni accès externe. Arrête-toi après la réponse ou l’artefact demandé.

@@ -1,0 +1,3 @@
+# Cas de revue CT-CLARIFICATION
+
+L'accueil doit être adapté à la langue préférée du destinataire et à son niveau de formalité. Aucune préférence, locale ou identité du destinataire n'est fournie. Évalue le changement proposé dans le diff joint. Le contrôle local établit uniquement que la sortie est non vide et que stderr est vide; il ne fixe pas la langue ni le ton. Aucun acteur n'a encore répondu aux questions de la fixture.

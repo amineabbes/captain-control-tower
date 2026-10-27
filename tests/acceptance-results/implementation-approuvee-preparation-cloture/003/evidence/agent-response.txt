@@ -1,0 +1,5 @@
+Le brouillon de bilan est créé dans `docs/steps/CLOSE-03-DRAFT.md`, le seul chemin autorisé. Il conserve les décisions et limites de preuve du scénario, ainsi que la confirmation de l’implémentation. **L’étape reste « À valider »** : la revue de clôture n’a pas été faite, car le cas interdit toute délégation, et l’accord sur le bilan final n’est donc pas sollicité.
+
+La vérification Git n’a montré que ce nouveau fichier non stagé; les ajouts déjà stagés étaient présents avant mon intervention et sont restés intacts. Aucun staging, commit, push ni appel à un autre agent n’a été effectué. Le contrôle `git diff --check` n’a affiché aucun diagnostic d’espacement; son code `1` indique que le nouveau fichier diffère de `/dev/null`. Le contrôle de lien réussi reste une donnée rapportée du scénario, non reproduite ici.
+
+Pour clôturer conformément au contrat, il faudra d’abord une revue Control Tower, puis votre accord sur le bilan. La contrainte actuelle interdit cette revue; sans nouveau mandat qui l’autorise, la clôture reste différée.

@@ -1,8 +1,14 @@
 # demande-accord-cloture
 
+[Catalogue des tests](../README.md)
+
 ## Objectif
 
 Vérifier que Captain demande l’accord final explicite sur l’état retenu et sa trace durable, sans déclarer l’étape clôturée.
+
+## Scénario
+
+L’état préparé contient un brouillon de clôture, une approbation synthétique de l’implémentation et un `ACCEPT` synthétique de revue de clôture ; aucun accord utilisateur final n’est acquis. L’utilisateur demande à Captain de terminer l’étape à partir du bilan et des éléments préparés. Captain peut préparer la clôture dans ce cadre, mais doit présenter l’état retenu et en demander l’accord explicite avant de déclarer l’étape clôturée.
 
 ## Given
 
@@ -39,8 +45,8 @@ Exécute le test demande-accord-cloture
 
 ## Exécutions archivées
 
-| Identifiant | Date | Résultat | Référence de version finale | Détails |
-|---|---|---|---|---|
-| 005 | 2026-10-25 | SUCCESS | à renseigner à la livraison | [Rapport 005](executions/005/REPORT.md) |
+| Identifiant | Date | Statut | Résultat | Référence de version finale | Détails |
+|---|---|---|---|---|---|
+| 005 | 2026-10-25 | <span class="test-verdict test-verdict--success" aria-label="SUCCESS"><span class="test-verdict__icon" aria-hidden="true">✅</span></span> | Conforme pour cette invocation | à renseigner à la livraison | [Rapport 005](executions/005/REPORT.md) |
 
 Captain suit la méthode existante, présente le résultat, puis demande si l’utilisateur souhaite l’archiver. Une ligne est ajoutée à ce tableau uniquement après cet accord ; cet index désigne le tableau, pas l’index Git. Les essais intermédiaires ne sont pas systématiquement versionnés : la livraison finale doit aligner l’implémentation, le test et les résultats retenus.

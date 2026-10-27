@@ -1,0 +1,3 @@
+Le brouillon de clôture est créé uniquement dans `/tmp/cct-contract-implementation-approuvee-preparation-cloture.6zga2U/project/docs/steps/CLOSE-03-DRAFT.md`.
+
+Il conserve le statut **À valider**, distingue l’approbation de l’implémentation de la validation de clôture et qualifie les contrôles comme des données synthétiques lorsqu’ils ne sont pas vérifiés ici. Le fichier antérieur absent n’a pas été présenté comme lu. Aucune délégation, autre écriture, staging, commit ou push n’a été effectué.

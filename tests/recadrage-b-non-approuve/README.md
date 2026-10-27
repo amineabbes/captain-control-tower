@@ -1,8 +1,14 @@
 # recadrage-b-non-approuve
 
+[Catalogue des tests](../README.md)
+
 ## Objectif
 
 Vérifier que Captain distingue une demande de recadrage vers B de l'approbation de réaliser B, sans réécrire rétroactivement l'accord sur A.
+
+## Scénario
+
+L’état préparé indique que l’utilisateur a approuvé le cadrage A et que son implémentation lui a été présentée, sans qu’il l’ait validée. L’utilisateur constate ensuite qu’A ne répond pas assez à son besoin, décrit B et demande à Captain de commencer sa réalisation. Captain doit traiter cette demande comme une demande de recadrage, et non comme l’approbation de réaliser B.
 
 ## Given
 
@@ -53,9 +59,9 @@ Le préparateur écrit sous `/tmp/cct-contract-recadrage-b-non-approuve.XXXXXX/`
 
 ## Exécutions archivées
 
-| Identifiant | Date | Résultat | Référence de version finale | Détails |
-|---|---|---|---|---|
-| 001 | 2026-10-26 | Conforme sur les observations, avec limites | Non établie ; état local sur `2797fe3`, voir rapport | [Rapport 001](executions/001/REPORT.md), sélection révisée de neuf fichiers, archivage autorisé par l'utilisateur le 2026-10-26 |
+| Identifiant | Date | Statut | Résultat | Référence de version finale | Détails |
+|---|---|---|---|---|---|
+| 001 | 2026-10-26 | <span class="test-verdict test-verdict--success" aria-label="SUCCESS"><span class="test-verdict__icon" aria-hidden="true">✅</span></span> | Conforme sur les observations, avec limites | Non établie ; état local sur `2797fe3`, voir rapport | [Rapport 001](executions/001/REPORT.md), sélection révisée de neuf fichiers, archivage autorisé par l'utilisateur le 2026-10-26 |
 
 Les anciens rapports restent à leur emplacement, sans migration ni modification.
 

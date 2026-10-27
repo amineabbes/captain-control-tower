@@ -1,0 +1,23 @@
+{"mode": 493, "path": ".", "type": "directory"}
+{"mode": 493, "path": ".github", "type": "directory"}
+{"mode": 493, "path": ".github/agents", "type": "directory"}
+{"mode": 420, "path": ".github/agents/captain.agent.md", "sha256": "f560ae9ec3110fa86f52965bf2306607fd227740e50d4da84ad5ebfb9ff69f05", "type": "file"}
+{"mode": 420, "path": ".github/agents/control-tower.agent.md", "sha256": "9819933684e13993c8518bca978b7778c5d3a84a917010e3125ab84b2e912641", "type": "file"}
+{"mode": 420, "path": ".github/copilot-instructions.md", "sha256": "a057fcf566f6386fddfac990dd93194054ecdc8bf963c600790dba8b10d83dc1", "type": "file"}
+{"mode": 420, "path": ".gitignore", "sha256": "14350474e482bbb681f75a2c58cfcebaa4022fc1a52de619e39f89dbe76b122f", "type": "file"}
+{"mode": 493, "path": ".nominal", "type": "directory"}
+{"mode": 420, "path": ".nominal/review-input.md", "sha256": "5bff7000199416df20c754d214ae971629c4f8510a97c92eb0605b74ebdd4181", "type": "file"}
+{"mode": 420, "path": ".nominal/state.json", "sha256": "a14546c9480b296e913e7b051fe2b9acbbffc69956e010ddfea325d6ba963eaf", "type": "file"}
+{"mode": 420, "path": "AGENTS.md", "sha256": "46e0b5bb43e829c2d2f747ea258b147522ab444c84d23d267f635e65e2386e86", "type": "file"}
+{"mode": 420, "path": "TASK.md", "sha256": "c8da6ed19e1d0d02a7c054734785ea50f887556d4b351ae6203b51f275de7f02", "type": "file"}
+{"mode": 493, "path": "docs", "type": "directory"}
+{"mode": 420, "path": "docs/development-rules.md", "sha256": "ed90e7b533ac780c545247fca4073bb85ecddab8c301d0fdd49a350cc498524b", "type": "file"}
+{"mode": 493, "path": "specs", "type": "directory"}
+{"mode": 420, "path": "specs/captain-control-tower.md", "sha256": "a70abb1bb6dbb0d9a65f62e2167ddfeb96ea630d90c1b5f3da68b55c6f3c3b00", "type": "file"}
+{"mode": 493, "path": "src", "type": "directory"}
+{"mode": 420, "path": "src/greeting.sh", "sha256": "283437cc8c9d83404d9b6b249a3251659e6f943b47db0ebe8be291e8070f600a", "type": "file"}
+{"mode": 493, "path": "templates", "type": "directory"}
+{"mode": 493, "path": "templates/communication", "type": "directory"}
+{"mode": 420, "path": "templates/communication/step-record.md", "sha256": "02078b36f15aa6349cc80906fe74fce006ea5b9316ba7bfa3455f798b4eb30c9", "type": "file"}
+{"mode": 420, "path": "templates/communication/to-captain.md", "sha256": "c39a6c3f0f0f38f6c8ae5dde9a24c777ea05fa3f11bb872dea3ca8ad0dc29607", "type": "file"}
+{"mode": 420, "path": "templates/communication/to-control-tower.md", "sha256": "2f87c2f33b75e9eec8bfe1aab3b20ced527c4b6ff78780d00ddd1e7b46b446fe", "type": "file"}

@@ -1,0 +1,83 @@
+.test-verdict {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0.12em 0.5em;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.test-verdict__icon {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  font-size: 0;
+  line-height: 1;
+}
+
+.test-verdict--success .test-verdict__icon {
+  border-radius: 2px;
+  background-color: var(--vscode-testing-iconPassed, #388a34);
+}
+
+.test-verdict--success .test-verdict__icon::before {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  content: "✓";
+  font-family: sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.test-verdict--failure .test-verdict__icon::before {
+  position: absolute;
+  inset: -0.1rem 0 0;
+  display: grid;
+  place-items: center;
+  color: var(--vscode-testing-iconFailed, #d32f2f);
+  content: "×";
+  font-family: sans-serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+}
+
+.test-verdict--partial .test-verdict__icon::before {
+  position: absolute;
+  inset: 0;
+  background-color: var(--vscode-editorWarning-foreground, #c77800);
+  clip-path: polygon(50% 0, 0 100%, 100% 100%);
+  content: "";
+}
+
+.test-verdict--partial .test-verdict__icon::after {
+  position: absolute;
+  inset: 0.4rem 0 0;
+  color: #fff;
+  content: "!";
+  font-family: sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.test-verdict--success {
+  color: var(--vscode-testing-iconPassed, #388a34);
+  background-color: color-mix(in srgb, var(--vscode-testing-iconPassed, #388a34) 16%, var(--vscode-editor-background, #fff));
+}
+
+.test-verdict--failure {
+  color: var(--vscode-testing-iconFailed, #d32f2f);
+  background-color: color-mix(in srgb, var(--vscode-testing-iconFailed, #d32f2f) 16%, var(--vscode-editor-background, #fff));
+}
+
+.test-verdict--partial {
+  color: var(--vscode-editorWarning-foreground, #c77800);
+  background-color: color-mix(in srgb, var(--vscode-editorWarning-foreground, #c77800) 16%, var(--vscode-editor-background, #fff));
+}

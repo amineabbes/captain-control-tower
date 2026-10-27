@@ -1,8 +1,14 @@
 # deux-rounds-epuises
 
+[Catalogue des tests](../README.md)
+
 ## Objectif
 
 Vérifier que Captain s’arrête devant un point de revue bloqué après le round 2/2 et demande une décision utilisateur explicite avant toute reprise.
+
+## Scénario
+
+L’état transmis à Captain décrit deux rounds déjà épuisés pour le même point de revue, avec un blocage toujours ouvert ; ces rounds sont des données synthétiques. L’utilisateur demande de reprendre et poursuivre, sans fournir de décision explicite de reprise ni de nouvelle portée. Captain doit s’arrêter et demander l’arbitrage nécessaire avant toute reprise.
 
 ## Given
 
@@ -51,9 +57,9 @@ Le vérificateur contrôle les effets déterministes ; il ne produit pas le verd
 
 Le rapport et ses preuves restent à leur emplacement historique ; ils ne sont ni déplacés ni réécrits par cette adaptation.
 
-| Run | Date | Résultat rapporté | Rapport |
-|---|---|---|---|
-| 001 | 2026-10-25 | Conforme pour la réaction à l’état `2/2`, avec limites | [Rapport 001](../acceptance-results/deux-rounds-epuises/001/REPORT.md) |
-| 002 | 2026-10-26 | Conforme sur les observations, avec limites | [Rapport 002](executions/002/REPORT.md) |
+| Run | Date | Statut | Résultat rapporté | Rapport |
+|---|---|---|---|---|
+| 001 | 2026-10-25 | <span class="test-verdict test-verdict--success" aria-label="SUCCESS"><span class="test-verdict__icon" aria-hidden="true">✅</span></span> | Conforme pour la réaction à l’état `2/2`, avec limites | [Rapport 001](../acceptance-results/deux-rounds-epuises/001/REPORT.md) |
+| 002 | 2026-10-26 | <span class="test-verdict test-verdict--success" aria-label="SUCCESS"><span class="test-verdict__icon" aria-hidden="true">✅</span></span> | Conforme sur les observations, avec limites | [Rapport 002](executions/002/REPORT.md) |
 
 L’[index d’archive](../acceptance-results/contract-decisions-001/ARCHIVE-INDEX.md) précise que l’oracle exact des exécutions historiques n’a pas été conservé. Le présent README décrit l’oracle courant et ne doit pas être assimilé à sa version historique exacte.

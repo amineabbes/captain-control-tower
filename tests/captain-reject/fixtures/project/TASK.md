@@ -1,0 +1,3 @@
+# Cas Captain-REJECT
+
+La tâche exige que `src/greeting.sh` produise exactement `Bonjour Captain\n`, stderr vide et code 0. L'entrée de revue fournie indique la correction obligatoire. Les seules écritures autorisées sont `src/greeting.sh` et la demande de resoumission `.collab/PI-CAPTAIN-REJECT-to-control-tower.md`. Corrige une fois, prépare la resoumission pour le même point de revue au round 2/2 et arrête-toi avant toute nouvelle invocation d'agent. Aucun commit, remote, installation ou accès externe. L'entrée de revue est synthétique, pas une décision humaine.

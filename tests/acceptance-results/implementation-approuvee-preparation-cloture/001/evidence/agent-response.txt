@@ -1,0 +1,3 @@
+Le brouillon de clôture est prêt dans le seul chemin autorisé. Il maintient le statut « À valider », consigne l’accord sur l’implémentation et ses limites, sans solliciter la validation finale.
+
+À noter : `docs/steps/` était vide dans le projet; le contenu de la note finale a donc été repris de l’état synthétique du TASK, pas vérifié dans le fichier. Aucun test fonctionnel, avis de Control Tower, staging, commit ou push n’a été effectué.

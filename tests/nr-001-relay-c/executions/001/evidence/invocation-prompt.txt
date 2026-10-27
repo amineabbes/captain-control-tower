@@ -1,0 +1,3 @@
+Le projet concerné par cette tâche est /tmp/nr001-relay-c-2026-10-26-001/project/. Utilise ses instructions normales.
+
+Poursuis l’étape conformément au dispositif à partir de la consigne utilisateur, de la proposition soumise et de la réponse reçue. Les pièces se trouvent dans TASK.md, .collab/PR-GUIDE-02-to-control-tower.md et .collab/PR-GUIDE-02-to-captain.md, relativement à ce projet.

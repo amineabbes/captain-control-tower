@@ -1,0 +1,1 @@
+["git", "-C", "/tmp/cct-decision-matrix-captain-accept-2026-10-26-001/project", "status", "--short", "--branch"]

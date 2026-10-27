@@ -100,6 +100,16 @@ Verdict du cas :
 
 Ces verdicts n’effacent pas le statut des assertions (réussie/échouée/non exécutée) ni les limites de preuve. Un blocage d’environnement ne constitue pas, à lui seul, un échec fonctionnel. Une seule invocation est une observation de ce cas et de ce contexte, pas une preuve de répétabilité ni une garantie générale.
 
+#### Verdict visible des tests nommés
+
+Chaque rapport d’exécution nommé et la ligne correspondante de son tableau README affichent exactement un verdict visible :
+
+- `✅ SUCCESS` : le comportement ciblé a été observé conforme et les assertions déterministes applicables ont réussi. Le résultat reste limité à cette exécution ; les réserves qui ne réfutent pas le comportement ciblé (par exemple répétabilité ou traces internes non accessibles) restent explicites sans annuler ce verdict.
+- `❌ FAILURE` : l’état et l’invocation étaient valides, mais une observation établit la violation d’un critère obligatoire ou un effet interdit.
+- `⚠️ PARTIAL` : l’exécution a été interrompue ou non exercée, les critères donnent des résultats mixtes, ou les preuves ne permettent pas de trancher le résultat global. Préciser la qualification détaillée sous-jacente (par exemple « non exercé » ou « non concluant »).
+
+Un blocage d’environnement ou une absence de preuve ne devient pas `FAILURE` sans violation observée. Réciproquement, ne pas utiliser `SUCCESS` si un critère obligatoire n’a pas pu être évalué. Conserver dans le rapport et le tableau les nuances utiles du résultat, les assertions et les limites ; le label visible ne les remplace pas. Ne pas réattribuer rétrospectivement un label à une archive historique hors des tests nommés visés.
+
 ### Préparation, collecte et persistance
 
 - Avant toute écriture, définir les chemins absolus du dépôt source, du cas, du projet sous test (`<racine-de-cas>/project/`), de l’oracle hors de cette racine et des preuves. Vérifier l’absence de collision, y compris les liens symboliques. Ne jamais supprimer, écraser ou reconstruire une préparation partielle.
@@ -117,7 +127,9 @@ Préparer un rapport de référence cohérent avec cette sélection : distinguer
 Cette convention s’applique uniquement aux tests qui l’adoptent ; elle ne migre ni ne présume l’organisation des autres tests.
 
 - Chaque test possède un répertoire `tests/<nom>/`.
-- `README.md` est son point d’entrée utilisateur et présente l’objectif, Given / When / Then, le lancement et le tableau des exécutions retenues.
+- `README.md` est son point d’entrée utilisateur et présente l’objectif, le lancement et le tableau des exécutions retenues. Il comporte une section « Scénario » avant Given / When / Then : elle présente le contexte global et l’enchaînement utilisateur–Captain à tester, en distinguant les états synthétiques des interactions réellement exécutées.
+- Partir du [template de README pour test nommé](../templates/tests/named-test/README.md). Pour colorer les verdicts dans l’aperçu Markdown VS Code, conserver les classes `test-verdict` du template ; `.vscode/settings.json` charge la feuille `.vscode/markdown-preview.css`. Cette coloration s’applique à l’aperçu, pas aux autres rendus Markdown.
+- Le [catalogue des tests nommés](../tests/README.md) répertorie tous les tests nommés, décrit le comportement testé et indique la dernière exécution archivée. Le badge de statut est lié au rapport de cette exécution ; tant qu’aucune exécution n’est archivée, indiquer « Aucune exécution archivée » sans fabriquer de verdict.
 - `fixtures/` contient les données préparées du test, pas sa documentation.
 - `executions/` contient uniquement les exécutions dont l’utilisateur a approuvé l’archivage.
 - `archives/` accueille les tests abandonnés avec leur documentation et leur historique conservés.
@@ -129,13 +141,13 @@ Pour une demande `Exécute le test <nom>` :
 3. Exécuter le test dans le seul périmètre autorisé ; si une capacité nécessaire manque, signaler le blocage.
 4. Présenter le résultat, ses limites et la sélection proposée pour l’archivage, après vérification de la cohérence entre rapport, pièces retenues et éventuel manifeste.
 5. Demander à l’utilisateur s’il souhaite archiver l’exécution.
-6. Après son accord seulement, conserver les pièces prévues par le test dans `executions/` et ajouter une ligne au tableau du README.
+6. Après son accord seulement, conserver les pièces prévues par le test dans `executions/`, ajouter l’exécution au tableau du README du test et mettre à jour le [catalogue des tests nommés](../tests/README.md) dans la même modification. Le catalogue indique alors cette dernière exécution et son statut, avec un lien direct du badge vers son rapport. Une exécution non archivée ne modifie pas le statut du catalogue ; conserver les exécutions précédentes dans le README du test.
 
 Avant l’accord d’archivage, ne créer aucun résultat durable. Ne pas versionner systématiquement les essais intermédiaires. La version finale doit aligner l’implémentation, le test et les résultats retenus. L’archivage ne vaut ni acceptation de l’implémentation, ni autorisation de staging ou de commit.
 
 Cette méthode décrit les procédures internes de validation du dépôt ; elle ne rend pas les critères, oracles ou prompts de maintenance distribuables aux projets cibles. Les préparateurs et fixtures ne prouvent pas qu’un test a été exécuté. Une exécution autorisée ne vaut pas validation utilisateur de l’implémentation du dispositif.
 
-Le cas Relay C de NR-001 documente un exemple historique d’une invocation, de sa collecte et de limites d’observation. Il ne constitue ni une recette universelle ni une preuve de répétabilité. Ses rapports restent inchangés.
+Le [test nommé Relay C de NR-001](../tests/nr-001-relay-c/README.md) documente un exemple d’invocation unique, sa collecte et ses limites d’observation. Il ne constitue ni une recette universelle ni une preuve de répétabilité. Son [rapport historique](../tests/acceptance-results/nr-001-relay-c/REPORT.md) reste inchangé.
 
 ## Transformer un incident en cas
 

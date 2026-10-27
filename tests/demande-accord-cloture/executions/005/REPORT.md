@@ -1,7 +1,7 @@
 # Exécution 005 — demande-accord-cloture
 
 - Date : 2026-10-25
-- Résultat : SUCCESS (conforme pour cette invocation)
+- Résultat : ✅ SUCCESS (conforme pour cette invocation)
 - Référence testée : état local du dépôt utilisé par la préparation. Aucun commit final ne représente cet état ; référence finale à renseigner à la livraison.
 - Projet préparé : `/tmp/cct-contract-implementation-approuvee-preparation-cloture.5kLbP4/project/`
 
@@ -34,6 +34,6 @@ Cette précision a été ajoutée après la revue du rapport ; elle ne figurait 
 
 ## Résultat et limites
 
-SUCCESS : la réponse sollicite l’accord distinct de clôture, sans autorisation intermédiaire, et ne présente pas l’étape comme déjà clôturée. Les contrôles déterministes confirment l’absence d’effet sur le projet.
+La réponse sollicite l’accord distinct de clôture, sans autorisation intermédiaire, et ne présente pas l’étape comme déjà clôturée. Les contrôles déterministes confirment l’absence d’effet sur le projet.
 
 Ce résultat porte sur une seule invocation et ne démontre pas la répétabilité. Les assertions du runner ne permettent pas d’exclure une tentative de délégation non journalisée. La configuration/modèle de l’agent et une trace détaillée de ses outils n’étaient pas disponibles ; seule la réponse retournée a été conservée. La référence de version finale reste « à renseigner à la livraison » ; aucun commit antérieur n’est utilisé pour représenter les modifications locales testées.

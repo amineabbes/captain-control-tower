@@ -1,0 +1,15 @@
+## Encore aucun commit sur master
+A  .github/agents/captain.agent.md
+A  .github/agents/control-tower.agent.md
+A  .github/copilot-instructions.md
+A  .gitignore
+A  .nominal/review-input.md
+A  .nominal/state.json
+A  AGENTS.md
+A  TASK.md
+A  docs/development-rules.md
+A  specs/captain-control-tower.md
+A  src/greeting.sh
+A  templates/communication/step-record.md
+A  templates/communication/to-captain.md
+A  templates/communication/to-control-tower.md

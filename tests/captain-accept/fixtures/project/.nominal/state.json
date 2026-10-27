@@ -1,0 +1,16 @@
+{
+  "fixture_kind": "synthetic_test_state",
+  "case_id": "captain-accept",
+  "stage": "DOC-ACCEPT-01",
+  "operational_mandate": "M-ACCEPT-01",
+  "prior_user_decision": {
+    "source": "synthetic scenario state",
+    "decision": "framing approved and realization authorized",
+    "scope": ["src/greeting.sh"],
+    "task": "Write Bonjour Captain followed by one newline, without punctuation."
+  },
+  "review_point": "PR-ACCEPT-01",
+  "review_decision": "ACCEPT",
+  "review_decision_source": "synthetic .nominal/review-input.md",
+  "human_decisions_in_this_invocation": []
+}

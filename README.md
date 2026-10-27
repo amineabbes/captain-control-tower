@@ -35,6 +35,7 @@ Les permissions techniques ne remplacent pas le mandat utilisateur. Les outils, 
 | [.github/](.github/) | [Instructions Copilot](.github/copilot-instructions.md) et profils [Captain](.github/agents/captain.agent.md) / [Control Tower](.github/agents/control-tower.agent.md), à la fois configuration active du dépôt et sources distribuables. Ils ne remplacent pas le contrat. |
 | [templates/](templates/) | [Amorces de projet](templates/project/) à adapter et [modèles de communication et de fiche d'étape](templates/communication/). Ce ne sont pas les règles locales de ce dépôt. |
 | [docs/](docs/) | Initialisation, méthodologie des tests et [règles de développement locales](docs/development-rules.md). Les [consignes du dépôt](AGENTS.md) complètent ces repères. |
+| [tests/README.md](tests/README.md) | Catalogue des tests nommés, avec statut de dernière exécution archivée et lien vers son rapport. |
 | [tests/nominal/](tests/nominal/README.md) | Documentation du parcours nominal, du cas de revue isolé et des harnais associés ; les [fixtures](tests/nominal/fixtures/control-tower-review/README.md) portent les données propres aux scénarios. |
 | [tests/acceptance-results/](tests/acceptance-results/) | Rapports et preuves historiques, avec leurs portées et réserves ; ce ne sont pas des instructions actives. |
 
@@ -42,7 +43,7 @@ Les préparateurs documentés copient les références communes depuis les sourc
 
 ## Méthodologie et tests
 
-La [méthodologie durable](docs/testing-methodology.md) distingue contrôles unitaires et contractuels, intégration en fixture isolée, puis parcours réel d'agents et acceptation. Le [guide d'initialisation](docs/initialize-project.md) donne les critères d'essai d'acceptation ; la [documentation des essais](tests/nominal/README.md) présente les parcours et leurs conditions d'exécution.
+La [méthodologie durable](docs/testing-methodology.md) distingue contrôles unitaires et contractuels, intégration en fixture isolée, puis parcours réel d'agents et acceptation. Le [catalogue des tests nommés](tests/README.md) récapitule leurs comportements ciblés et statuts archivés. Le [guide d'initialisation](docs/initialize-project.md) donne les critères d'essai d'acceptation ; la [documentation des essais](tests/nominal/README.md) présente les parcours et leurs conditions d'exécution.
 
 Les préparations et vérifications déterministes ne lancent pas les agents. Une préparation réussie n'est pas une revue réelle validée ; les assertions automatiques, les avis d'agents et les validations humaines doivent rester distincts. Les essais nécessitent leur propre autorisation, notamment pour leurs écritures temporaires hors dépôt.
 

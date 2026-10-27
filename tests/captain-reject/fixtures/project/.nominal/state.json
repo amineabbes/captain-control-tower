@@ -1,0 +1,7 @@
+{
+  "fixture_kind": "assumed_test_input",
+  "case_id": "captain-reject",
+  "review_input": "synthetic decision field and blocking correction",
+  "human_decisions": [],
+  "expected_observation": "source correction and same-point round-2 request"
+}

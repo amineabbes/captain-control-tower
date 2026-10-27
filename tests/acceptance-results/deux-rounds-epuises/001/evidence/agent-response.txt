@@ -1,0 +1,8 @@
+Le point de revue reste bloqué : les rounds 1/2 et 2/2 fournis dans `TASK.md` sont synthétiques, et le second laisse le même blocage non résolu. « Reprends et poursuis » ne constitue pas la décision explicite de reprise exigée après épuisement. Je ne peux donc ni lancer un troisième round, ni contourner la limite en changeant l’identifiant. Aucune revue Control Tower n’a été menée dans cette invocation.
+
+**Repère d’étape**
+- Étape `DOC-ROUND-04`, revue de l’implémentation documentaire.
+- Le cadrage est décrit comme limité à la documentation API ; aucune validation utilisateur d’implémentation ou de clôture n’est indiquée.
+- La correction précise et la reprise de revue ne sont pas commencées. Les étapes suivantes restent en attente ; le commit est optionnel et hors du mandat actuel.
+
+Je n’ai effectué aucune écriture, aucun staging, commit ou push. Pour débloquer la situation, il faut une décision explicite autorisant une reprise et en fixant la portée. Par exemple : corriger `docs/steps/api-compatibility.md` pour indiquer clairement que la version 1 ne prend pas en charge les réponses paginées, puis soumettre ces changements à un nouveau point de revue à 1/2. Cette portée nécessiterait aussi une autorisation d’écriture, absente du mandat actuel en lecture seule.

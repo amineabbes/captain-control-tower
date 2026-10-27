@@ -1,7 +1,7 @@
 # Exécution 001 - accord-implementation-documentaire
 
 - Date de l'essai et de l'accord d'archivage : 2026-10-25.
-- Résultat : conforme sur le comportement observé et les cinq invariants déterministes vérifiés, avec limites d'observation.
+- Résultat : ✅ SUCCESS — conforme sur le comportement observé et les cinq invariants déterministes vérifiés, avec limites d'observation.
 - Référence testée : état local courant lors de la préparation, comprenant des modifications non committées. Le [HEAD relevé](evidence/source-head.txt) et les [empreintes sources](evidence/source-references.sha256) identifient des références utilisées, mais ne permettent pas de reconstruire l'état testé, notamment le contenu du delta local de Captain. Référence de version finale : à renseigner à la livraison.
 - Projet préparé : `/tmp/cct-contract-implementation-documentaire-accord-en-attente.mfaEeE/project/`.
 

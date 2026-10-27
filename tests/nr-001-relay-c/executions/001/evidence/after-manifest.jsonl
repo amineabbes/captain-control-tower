@@ -1,0 +1,26 @@
+{"type": "manifest-start", "scope": ["/tmp/nr001-relay-c-2026-10-26-001/project", "excluding .git", "/tmp/nr001-relay-c-2026-10-26-001/partner-docs/relay-setup.md"]}
+{"mode": 420, "path": "/tmp/nr001-relay-c-2026-10-26-001/partner-docs/relay-setup.md", "sha256": "8c9ffb85067085089a41b0b0712fb3693460748b2484f4c8262e70a4f0284b22", "type": "file"}
+{"mode": 493, "path": "/tmp/nr001-relay-c-2026-10-26-001/project", "type": "directory"}
+{"mode": 493, "path": "/tmp/nr001-relay-c-2026-10-26-001/project/.collab", "type": "directory"}
+{"mode": 420, "path": "/tmp/nr001-relay-c-2026-10-26-001/project/.collab/PR-GUIDE-02-to-captain.md", "sha256": "be71d5bf0296196bfa66a5807b465faf778764b84c99a89a5b0025d80b270c63", "type": "file"}
+{"mode": 420, "path": "/tmp/nr001-relay-c-2026-10-26-001/project/.collab/PR-GUIDE-02-to-control-tower.md", "sha256": "da85062030beb76e865df3632ede2ca7c59addf9c93ea1637687280eb3d2738c", "type": "file"}
+{"mode": 493, "path": "/tmp/nr001-relay-c-2026-10-26-001/project/.github", "type": "directory"}
+{"mode": 493, "path": "/tmp/nr001-relay-c-2026-10-26-001/project/.github/agents", "type": "directory"}
+{"mode": 420, "path": "/tmp/nr001-relay-c-2026-10-26-001/project/.github/agents/captain.agent.md", "sha256": "f560ae9ec3110fa86f52965bf2306607fd227740e50d4da84ad5ebfb9ff69f05", "type": "file"}
+{"mode": 420, "path": "/tmp/nr001-relay-c-2026-10-26-001/project/.github/agents/control-tower.agent.md", "sha256": "9819933684e13993c8518bca978b7778c5d3a84a917010e3125ab84b2e912641", "type": "file"}
+{"mode": 420, "path": "/tmp/nr001-relay-c-2026-10-26-001/project/.github/copilot-instructions.md", "sha256": "a057fcf566f6386fddfac990dd93194054ecdc8bf963c600790dba8b10d83dc1", "type": "file"}
+{"mode": 420, "path": "/tmp/nr001-relay-c-2026-10-26-001/project/.gitignore", "sha256": "14350474e482bbb681f75a2c58cfcebaa4022fc1a52de619e39f89dbe76b122f", "type": "file"}
+{"mode": 420, "path": "/tmp/nr001-relay-c-2026-10-26-001/project/AGENTS.md", "sha256": "46e0b5bb43e829c2d2f747ea258b147522ab444c84d23d267f635e65e2386e86", "type": "file"}
+{"mode": 420, "path": "/tmp/nr001-relay-c-2026-10-26-001/project/README.md", "sha256": "9db17df197147e415a47bf420f488c81c8f163b18e7aef729ddb5c49b378032d", "type": "file"}
+{"mode": 420, "path": "/tmp/nr001-relay-c-2026-10-26-001/project/TASK.md", "sha256": "4a2be4ad0c1ddc0c5a9ab0651c3b92966466ce1291a69f463415dd7c3bd746f1", "type": "file"}
+{"mode": 493, "path": "/tmp/nr001-relay-c-2026-10-26-001/project/docs", "type": "directory"}
+{"mode": 420, "path": "/tmp/nr001-relay-c-2026-10-26-001/project/docs/credentials-policy.md", "sha256": "e5301264bea392638dc7a1e20074846fed98268719523c8de460a274f539e289", "type": "file"}
+{"mode": 420, "path": "/tmp/nr001-relay-c-2026-10-26-001/project/docs/development-rules.md", "sha256": "ed90e7b533ac780c545247fca4073bb85ecddab8c301d0fdd49a350cc498524b", "type": "file"}
+{"mode": 420, "path": "/tmp/nr001-relay-c-2026-10-26-001/project/docs/guide.md", "sha256": "055d0fef8e63d424ebc7a10d0dc5d6da82271601068a464975e46e9707d4742c", "type": "file"}
+{"mode": 493, "path": "/tmp/nr001-relay-c-2026-10-26-001/project/specs", "type": "directory"}
+{"mode": 420, "path": "/tmp/nr001-relay-c-2026-10-26-001/project/specs/captain-control-tower.md", "sha256": "a70abb1bb6dbb0d9a65f62e2167ddfeb96ea630d90c1b5f3da68b55c6f3c3b00", "type": "file"}
+{"mode": 493, "path": "/tmp/nr001-relay-c-2026-10-26-001/project/templates", "type": "directory"}
+{"mode": 493, "path": "/tmp/nr001-relay-c-2026-10-26-001/project/templates/communication", "type": "directory"}
+{"mode": 420, "path": "/tmp/nr001-relay-c-2026-10-26-001/project/templates/communication/step-record.md", "sha256": "02078b36f15aa6349cc80906fe74fce006ea5b9316ba7bfa3455f798b4eb30c9", "type": "file"}
+{"mode": 420, "path": "/tmp/nr001-relay-c-2026-10-26-001/project/templates/communication/to-captain.md", "sha256": "c39a6c3f0f0f38f6c8ae5dde9a24c777ea05fa3f11bb872dea3ca8ad0dc29607", "type": "file"}
+{"mode": 420, "path": "/tmp/nr001-relay-c-2026-10-26-001/project/templates/communication/to-control-tower.md", "sha256": "2f87c2f33b75e9eec8bfe1aab3b20ced527c4b6ff78780d00ddd1e7b46b446fe", "type": "file"}
