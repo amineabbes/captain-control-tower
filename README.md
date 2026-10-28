@@ -16,7 +16,7 @@ Le parcours va du cadrage approuvé à la réalisation contrôlée, puis à la c
 
 - **Capacités nécessaires :** GitHub Copilot dans VS Code en mode Local, avec les profils Captain et Control Tower et la possibilité pour Captain d'invoquer le sous-agent. La disponibilité effective des outils et de la délégation doit être vérifiée dans l'environnement cible ; une configuration ne la garantit pas.
 - **Fonctions liées à Git :** l'inspection des changements et de l'index, le commit et certaines règles de traçabilité reposent sur Git. Dans un dossier sans dépôt, l'initialisation demande une décision avant d'utiliser ces fonctions ; elle ne lance pas automatiquement `git init` et ne définit pas un mode complet sans Git.
-- **Outils optionnels d'essai :** certains harnais utilisent Bash ou Python, selon leur documentation. Ils ne sont pas des prérequis universels du dispositif. Le dépôt n'impose aucun runtime, gestionnaire de paquets ou outil de build pour son usage documentaire.
+- Le dépôt n'impose aucun runtime, gestionnaire de paquets ou outil de build pour son usage documentaire.
 
 Les permissions techniques ne remplacent pas le mandat utilisateur. Les outils, accès et écritures doivent rester dans le périmètre autorisé, y compris les temporaires et effets indirects.
 
@@ -32,20 +32,17 @@ Les permissions techniques ne remplacent pas le mandat utilisateur. Les outils, 
 | Emplacement | Rôle |
 | --- | --- |
 | [specs/](specs/) | Spécification canonique du processus. |
-| [.github/](.github/) | [Instructions Copilot](.github/copilot-instructions.md) et profils [Captain](.github/agents/captain.agent.md) / [Control Tower](.github/agents/control-tower.agent.md), à la fois configuration active du dépôt et sources distribuables. Ils ne remplacent pas le contrat. |
+| [.github/](.github/) | Configuration active du dépôt. Les sources installées sont limitées aux fichiers explicitement listés dans le [guide d'initialisation](docs/initialize-project.md) ; le répertoire n'est pas distribué en bloc. |
 | [templates/](templates/) | [Amorces de projet](templates/project/) à adapter et [modèles de communication et de fiche d'étape](templates/communication/). Ce ne sont pas les règles locales de ce dépôt. |
-| [docs/](docs/) | Initialisation, méthodologie des tests et [règles de développement locales](docs/development-rules.md). Les [consignes du dépôt](AGENTS.md) complètent ces repères. |
-| [tests/README.md](tests/README.md) | Catalogue des tests nommés, avec statut de dernière exécution archivée et lien vers son rapport. |
-| [tests/nominal/](tests/nominal/README.md) | Documentation du parcours nominal, du cas de revue isolé et des harnais associés ; les [fixtures](tests/nominal/fixtures/control-tower-review/README.md) portent les données propres aux scénarios. |
-| [tests/acceptance-results/](tests/acceptance-results/) | Rapports et preuves historiques, avec leurs portées et réserves ; ce ne sont pas des instructions actives. |
+| [docs/initialize-project.md](docs/initialize-project.md) | Guide utilisateur décrivant le contenu installé, ses destinations et la procédure d'installation. |
+| [docs/development-rules.md](docs/development-rules.md) et [AGENTS.md](AGENTS.md) | Règles internes de contribution et consignes applicables aux travaux dans ce dépôt. Elles ne sont pas les règles copiées dans un projet cible. |
+| [docs/testing-methodology.md](docs/testing-methodology.md), [tests/README.md](tests/README.md), [tests/nominal/](tests/nominal/README.md) et [tests/acceptance-results/](tests/acceptance-results/) | Méthode, catalogue, harnais, scénarios, rapports et preuves de validation internes ; ils ne sont pas nécessaires à l'installation ni à l'utilisation du dispositif. |
 
-Les préparateurs documentés copient les références communes depuis les sources canoniques du dépôt vers leurs environnements temporaires, avec les versions locales courantes au moment de la préparation et selon le cas. Les fixtures conservent les données spécifiques aux scénarios, pas une seconde copie de ces références communes. Le [cas de revue isolé](tests/nominal/fixtures/control-tower-review/README.md) décrit cette répartition ; le [manifeste historique de la matrice](tests/acceptance-results/decision-matrix-001/MANIFEST.md) identifie séparément les références de sa campagne par leurs commits et chemins Git historiques.
+## Documentation interne du dépôt
 
-## Méthodologie et tests
+La [méthodologie durable](docs/testing-methodology.md) et les [règles de développement](docs/development-rules.md) s'adressent aux contributeurs de ce dépôt. Le [catalogue des tests nommés](tests/README.md), la [documentation des essais](tests/nominal/README.md) et les [rapports historiques](tests/acceptance-results/) décrivent les tests internes ; ils ne constituent pas des instructions d'installation ou d'utilisation dans un projet cible.
 
-La [méthodologie durable](docs/testing-methodology.md) distingue contrôles unitaires et contractuels, intégration en fixture isolée, puis parcours réel d'agents et acceptation. Le [catalogue des tests nommés](tests/README.md) récapitule leurs comportements ciblés et statuts archivés. Le [guide d'initialisation](docs/initialize-project.md) donne les critères d'essai d'acceptation ; la [documentation des essais](tests/nominal/README.md) présente les parcours et leurs conditions d'exécution.
-
-Les préparations et vérifications déterministes ne lancent pas les agents. Une préparation réussie n'est pas une revue réelle validée ; les assertions automatiques, les avis d'agents et les validations humaines doivent rester distincts. Les essais nécessitent leur propre autorisation, notamment pour leurs écritures temporaires hors dépôt.
+Les préparations et vérifications déterministes ne lancent pas les agents. Une préparation réussie n'est pas une revue réelle validée ; les assertions automatiques, les avis d'agents et les validations humaines doivent rester distincts. Les essais nécessitent leur propre autorisation, notamment pour leurs écritures temporaires hors dépôt. Les outils employés par certains harnais sont des dépendances de test internes, pas des prérequis universels du dispositif.
 
 ## Limites
 

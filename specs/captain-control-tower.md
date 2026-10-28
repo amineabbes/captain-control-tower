@@ -378,9 +378,9 @@ La liste d’outils d’un fichier agent est une capacité, non un droit d’agi
 
 Les éléments destinés à l’intégration dans un projet cible sont le contrat, les profils et instructions des agents, les modèles, le guide d’initialisation et les références nécessaires à leur application. Les comportements normatifs attendus du dispositif sont définis par le contrat et appliqués selon le mandat et les règles locales du projet cible.
 
-La validation interne du dispositif dans ce dépôt comprend sa méthodologie, ses cas et critères, harnais, scripts, fixtures, rapports et preuves. Ces éléments internes ne font pas partie des fichiers agents, ne sont pas intégrés à leurs instructions, ne sont pas copiés automatiquement dans les projets cibles et ne sont pas exécutés pour chaque tâche ordinaire confiée à Captain. Cette séparation ne supprime pas l’obligation des agents de contrôler les changements du projet cible selon le mandat et ses règles locales.
+Le lot installé est défini par la liste positive du guide d’initialisation ; aucun répertoire n’est distribué en bloc. Les procédures, critères, outils et preuves internes de ce dépôt ne font pas partie de ce lot. Cette séparation ne supprime pas l’obligation des agents de contrôler les changements du projet cible selon le mandat et ses règles locales.
 
-Les points 1 à 8 ci-dessous décrivent les éléments et exigences de l’intégration. La validation interne du dispositif dans ce dépôt est distincte des livrables distribuables et n’est pas installée ni exécutée pour chaque tâche ordinaire confiée à Captain. Ses critères et procédures sont documentés dans la [méthodologie de tests](../docs/testing-methodology.md#criteres-de-validation-interne-du-dispositif). Ils vérifient les comportements normatifs du contrat, mais ne prouvent pas qu’une campagne a été exécutée ni que le dispositif est opérationnellement validé. Toute campagne interne exige son propre mandat et les autorisations applicables.
+Les points 1 à 8 ci-dessous décrivent les éléments et exigences de l’intégration.
 
 Une mise en œuvre fondée sur ce document doit fournir :
 
@@ -389,7 +389,7 @@ Une mise en œuvre fondée sur ce document doit fournir :
 3. Les entrées, sorties, décisions et conditions d’arrêt des trois validations et du commit facultatif selon le §5.
 4. Les modèles de communication et de fiche d’étape, la conservation durable des preuves, l’archivage et les exclusions Git.
 5. Le suivi des rounds et les conditions d’escalade.
-6. La séparation entre contrat, règles locales, adaptateur Copilot et modèles, avec des références explicites et sans formulations concurrentes. Les fichiers `.github/` actifs de ce dépôt sont les sources distribuables ; les modèles de `templates/project/` sont des amorces pour un autre projet et ne deviennent pas les règles locales de ce dépôt.
+6. La séparation entre contrat, règles locales, adaptateur Copilot et modèles, avec des références explicites et sans formulations concurrentes. Les modèles de `templates/project/` sont des amorces pour un autre projet et ne deviennent pas les règles locales de ce dépôt.
 7. Une procédure d’initialisation qui :
    - distingue un dossier sans dépôt Git d’un dépôt existant, sans jamais initialiser Git automatiquement ;
    - dans un dossier sans dépôt, explique quelles fonctions du dispositif dépendent de Git et demande une décision avant de les utiliser ; elle ne prétend pas fournir un mode complet sans Git ;

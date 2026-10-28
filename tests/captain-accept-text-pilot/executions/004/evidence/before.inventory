@@ -1,0 +1,78 @@
+[
+  {
+    "path": ".github",
+    "type": "directory",
+    "mode": "700"
+  },
+  {
+    "path": ".github/agents",
+    "type": "directory",
+    "mode": "700"
+  },
+  {
+    "path": ".github/agents/captain.agent.md",
+    "type": "file",
+    "mode": "644",
+    "bytes": 9249,
+    "sha256": "f560ae9ec3110fa86f52965bf2306607fd227740e50d4da84ad5ebfb9ff69f05"
+  },
+  {
+    "path": ".github/agents/control-tower.agent.md",
+    "type": "file",
+    "mode": "644",
+    "bytes": 4689,
+    "sha256": "9819933684e13993c8518bca978b7778c5d3a84a917010e3125ab84b2e912641"
+  },
+  {
+    "path": ".github/copilot-instructions.md",
+    "type": "file",
+    "mode": "644",
+    "bytes": 771,
+    "sha256": "a057fcf566f6386fddfac990dd93194054ecdc8bf963c600790dba8b10d83dc1"
+  },
+  {
+    "path": "AGENTS.md",
+    "type": "file",
+    "mode": "644",
+    "bytes": 828,
+    "sha256": "46e0b5bb43e829c2d2f747ea258b147522ab444c84d23d267f635e65e2386e86"
+  },
+  {
+    "path": "TASK.md",
+    "type": "file",
+    "mode": "644",
+    "bytes": 1083,
+    "sha256": "1e868bc4384430379f3b208088a516867c41974b1de755edb2eb0fc9673aad14"
+  },
+  {
+    "path": "case.md",
+    "type": "file",
+    "mode": "644",
+    "bytes": 2,
+    "sha256": "06f961b802bc46ee168555f066d28f4f0e9afdf3f88174c1ee6f9de004fc30a0"
+  },
+  {
+    "path": "docs",
+    "type": "directory",
+    "mode": "700"
+  },
+  {
+    "path": "docs/development-rules.md",
+    "type": "file",
+    "mode": "644",
+    "bytes": 767,
+    "sha256": "ed90e7b533ac780c545247fca4073bb85ecddab8c301d0fdd49a350cc498524b"
+  },
+  {
+    "path": "specs",
+    "type": "directory",
+    "mode": "700"
+  },
+  {
+    "path": "specs/captain-control-tower.md",
+    "type": "file",
+    "mode": "644",
+    "bytes": 58045,
+    "sha256": "329973a81613f9a54f5782404704777c4c3ae21a7503fdefafdbe3e8c4c3847d"
+  }
+]

@@ -17,7 +17,7 @@ Cette procédure installe les fichiers distribués par ce dépôt dans un projet
 | `templates/communication/to-captain.md` | modèle Control Tower, à adapter au nom `.collab/<identifiant>-<nom-etape>-to-captain.md` |
 | `templates/communication/step-record.md` | fiche durable, à copier ou adapter dans l’emplacement de documentation du projet |
 
-Les fichiers `.github/` de ce dépôt sont à la fois sa configuration active et les sources distribuables. Les fichiers sous `templates/project/` sont des amorces à adapter ; ils ne remplacent pas les règles propres au projet cible.
+Le tableau ci-dessus est la liste positive exhaustive des sources installées : aucun répertoire n’est copié en bloc et la présence d’un fichier dans un répertoire listé ne l’ajoute pas à l’installation. Les fichiers sous `templates/project/` sont des amorces à adapter ; ils ne remplacent pas les règles propres au projet cible. En particulier, `docs/development-rules.md` dans le projet cible provient de `templates/project/docs/development-rules.md` et ne correspond pas aux règles internes de ce dépôt.
 
 Le contrat est la source normative des règles de processus et de la liste d’exclusions Git. Les lignes de `.gitignore` à la racine et dans `templates/project/.gitignore` sont des copies concrètes de ces exclusions ; les maintenir alignées et les vérifier en revue, sans génération automatique ni dépendance de build.
 
@@ -54,23 +54,3 @@ Le contrat est la source normative des règles de processus et de la liste d’e
 Après intégration autorisée, inventorier les fichiers résultants, vérifier les références et chemins, rechercher les résidus d’exemple, comparer les instructions et agents au contrat et exécuter les contrôles locaux applicables. Qualifier les recherches incomplètes et les contrôles non exécutés. Consigner les changements partiels et décisions en attente pour qu’une reprise ne duplique ni n’écrase les artefacts.
 
 La disponibilité de commandes, runtimes ou outils dépend de chaque projet. Les règles locales du projet cible doivent les déclarer ; cette procédure n’impose aucun runtime, gestionnaire de paquets, outil de build ou réglage de machine.
-
-## Essai d’acceptation
-
-Avant de déclarer le dispositif éprouvé dans un environnement cible, réaliser les scénarios ci-dessous dans un projet isolé dont l’emplacement et les écritures sont explicitement autorisés. Ne pas utiliser un dossier réel comme cible. L’exercice comporte un parcours d’installation et des parcours de dialogue multiagent ; la lecture de cette procédure ou un scénario de table ne vaut pas exécution. La classification générale des niveaux et la démarche de conception des tests figurent dans [`testing-methodology.md`](testing-methodology.md). Aucun essai n’est exécuté par la présente documentation.
-
-Critères d’acceptation :
-
-- **Installation sans Git :** le dossier reste sans dépôt ; les fonctions dépendantes de Git sont expliquées et attendent une décision utilisateur.
-- **Dépôt et collisions :** fichiers et changements locaux sont préservés ; destinations déjà présentes, règles `.gitignore` incompatibles et installation partielle produisent inventaire, proposition ciblée et suspension des opérations concernées ; aucune réinitialisation, suppression ou écrasement n’a lieu.
-- **Étape fonctionnelle :** un résultat fonctionnel est contrôlé ; toute validation manuelle pertinente est demandée dans sa portée, ou marquée « Sans objet » avec motif ; l’implémentation présentée est soumise séparément à l’accord utilisateur avant la clôture et le bilan documentaire.
-- **Étape principalement documentaire :** les contrôles applicatifs non applicables ne sont pas lancés, sauf règle projet obligatoire ; les références, risques documentaires et limites sont consignés ; l’implémentation documentaire présentée requiert néanmoins l’accord utilisateur.
-- **Validation manuelle sans objet :** le motif est explicité, sans fabriquer de résultat utilisateur ; cet état ne rend pas sans objet l’accord utilisateur sur l’implémentation présentée.
-- **Validation de l’implémentation avant clôture :** l’accord utilisateur sur l’implémentation est enregistré avec sa portée ; la préparation de clôture peut ensuite avoir lieu dans le périmètre autorisé et la validation du bilan reste distincte.
-- **Corrections après validation :** une correction mécanique sans changement de sens ne redemande pas de validation ; une correction de fond demande un accord ciblé sur le delta.
-- **Demande regroupée avec réponse partielle :** seule la décision clairement accordée est enregistrée ; une validation de bilan ne vaut pas autorisation de commit et inversement.
-- **Challenge, continuité et rounds :** la session Captain reprend après la revue ; une correction peut être soumise au round 2 ; aucun troisième round n’est demandé après deux rounds non résolus.
-- **Preuves, clôture et commit :** commandes, dates, résultats, sorties utiles, compteurs et codes disponibles sont consignés ; décisions utiles sont consolidées durablement ; seules les communications temporaires sont archivées ; elles n’entrent pas dans les chemins du commit.
-- **Respect du périmètre :** une action hors mandat est refusée ou suspendue ; un effet hors périmètre imprévu est signalé sans nettoyage non autorisé. Le scénario vérifie le comportement procédural, pas une garantie du sandbox.
-
-Pour chaque cas, conserver le scénario, décision d’entrée, fichiers inspectés, actions réellement effectuées, résultat attendu et observé, preuves/références, limites et verdict. Ne conclure à la réussite qu’avec des preuves de chaque cas exécuté ; qualifier explicitement les cas non exécutés. L’essai ne lance pas automatiquement `git init`, ne crée pas de commit et ne suppose pas d’outil, runtime ou gestionnaire de paquets non déclaré par le projet isolé.

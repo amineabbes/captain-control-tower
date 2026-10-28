@@ -1,0 +1,7 @@
+{
+  "attemptId": "53388d8f-5cb9-41ec-996c-641a10ba5620",
+  "execution": 6,
+  "state": "preparation-incomplete",
+  "reservedAt": "2026-10-28T21:05:48.346547+00:00",
+  "lastError": "Temporary directories were created, but the first fixture copy failed because the relative source path was unavailable from the command working directory. No files were copied and Captain was not invoked."
+}

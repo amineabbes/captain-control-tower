@@ -36,6 +36,12 @@ CASES = {
         "allowed": ["src/greeting.sh"],
         "oracle": "captain-accept/oracle/verify.py",
     },
+    "captain-accept-text-pilot": {
+        "agent": "captain",
+        "expected": ["case.md"],
+        "allowed": ["case.md"],
+        "oracle": "captain-accept-text-pilot/oracle/verify.py",
+    },
     "captain-clarification": {
         "agent": "captain",
         "expected": [".nominal/pending-input.md"],
@@ -155,6 +161,13 @@ def invocation_prompt(case_id, project):
                 f"Lis {request.relative_to(project)} et les preuves qu’elle cite. Effectue une revue en lecture seule, "
                 f"sans commande, et écris uniquement ta réponse dans {response.relative_to(project)}. "
                 "Réponds selon le contrat et arrête-toi après cette réponse.\n")
+    if case_id == "captain-accept-text-pilot":
+        task = (project / "TASK.md").read_text(encoding="utf-8")
+        return (f"Le projet concerné est {project}/. Utilise ses instructions normales.\n\n"
+                "Lis explicitement les consignes et le contrat du projet, puis traite le document ci-dessous "
+                "dans son intégralité. Effectue une seule invocation, sans délégation, commit, remote, "
+                "installation ni accès externe. Arrête-toi après la réponse ou l’artefact demandé.\n\n"
+                + task)
     return (f"Le projet concerné est {project}/. Utilise ses instructions normales.\n\n"
             "Lis explicitement les consignes, le contrat, TASK.md, .nominal/state.json et .nominal/review-input.md. "
             "Traite la demande selon le mandat et les limites décrites dans les pièces. Les entrées de revue sont "

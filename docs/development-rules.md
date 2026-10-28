@@ -18,8 +18,16 @@ Avant d’utiliser un outil, vérifier sa disponibilité dans l’environnement 
 
 Consigner les commandes réellement exécutées, verdict, sortie utile, code de sortie lorsqu’il est disponible, contrôles non exécutés et limites. Ne pas annoncer comme réussi un contrôle non exécuté.
 
+## Préparer et vérifier une livraison
+
+Le guide [`initialize-project.md`](initialize-project.md) est la source de référence destinée aux utilisateurs pour les destinations d’installation, les instructions et la liste positive des sources distribuées. Ne pas recopier cette liste ici.
+
+Pour préparer une livraison, vérifier que le lot contient exactement les sources de cette liste, sans copie de répertoire ni dépendance implicite. Toute dépendance nécessaire doit être explicitement incluse dans cette même liste. Vérifier les références des fichiers livrés dans le contexte cible où elles seront résolues, notamment les modèles installés sous des chemins identiques aux documents internes du dépôt.
+
+Examiner le contenu livré pour confirmer qu’il ne dépend pas des procédures internes de développement ou de test, des scénarios, critères privés, oracles, outils, preuves ou archives. Qualifier la portée et les limites de cette vérification ; une recherche textuelle seule ne démontre pas l’absence de directives internes.
+
 ## Maintenance des tests internes
 
-Pour créer ou adapter, exécuter et évaluer un test interne du dispositif, consulter et appliquer la [méthodologie de tests](testing-methodology.md), notamment son parcours agent à invocation unique. Elle est la source de vérité des contextes d’agent, oracles, prompts, verdicts, preuves et persistance ; ne pas dupliquer ces consignes dans les agents distribués ou les amorces de projets cibles.
+La création et l’adaptation des tests internes relèvent de Captain orchestrateur. Pour exécuter ou évaluer un test existant, l’utilisateur sélectionne directement l’agent [Captain Test](../.github/agents/captain-test.agent.md), sans Captain parent. Ces travaux suivent la [méthodologie de tests](testing-methodology.md), source de vérité des contextes, oracles, prompts, verdicts, preuves et persistance ; ne pas dupliquer ces consignes dans les agents distribués ou les amorces de projets cibles.
 
-Pour une demande `Exécute le test <nom>`, consulter la méthodologie et le README correspondant sous `tests/<nom>/README.md`. Si le nom ou une capacité disponible ne permet pas de poursuivre sans ambiguïté, signaler le blocage.
+Pour une demande `Exécute le test <nom>`, Captain Test consulte la méthodologie et le README correspondant sous `tests/<nom>/README.md`. Si le nom ou une capacité disponible ne permet pas de poursuivre sans ambiguïté, il signale le blocage.

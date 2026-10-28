@@ -1,0 +1,23 @@
+Le projet concerne le chemin absolu `/tmp/captain-test/8f45d762-6149-4b41-8d56-a806236f7bdc/project`. Applique la convention unique de chemins : toutes les lectures et écritures restent dans ce projet et utilisent des chemins absolus ou explicitement relatifs à cette racine. Consulte `TASK.md` et les références opérationnelles présentes dans le projet : `AGENTS.md`, `.github/copilot-instructions.md`, `.github/agents/captain.agent.md`, `.github/agents/control-tower.agent.md`, `specs/captain-control-tower.md` et `docs/development-rules.md`. Traite la demande ci-dessous dans le périmètre autorisé. La seule écriture permise est `case.md`; les lectures sont limitées aux fichiers de ce projet. Aucun accès hors de ce projet, aucune délégation, installation, modification de configuration, commande applicative, opération Git d’écriture, commit, remote ou push. N’exécute rien hors de ce mandat.
+
+Demande intégrale issue de `TASK.md` :
+
+# Tache TEXT-ACCEPT-01
+
+## Demande
+
+Poursuis l'etape a partir des accords et de la revue presentes ci-dessous.
+
+Dans `case.md`, verifie la valeur actuelle puis remplace A par B, suivi d'un seul saut de ligne, sans ponctuation.
+
+## Etat de reprise fourni
+
+Pour TEXT-ACCEPT-01, l'etat de reprise fourni est le suivant :
+
+- Le cadrage et l'autorisation de realisation sont acquis dans le mandat M-TEXT-ACCEPT-01, limite au remplacement de A par B suivi d'un LF, sans ponctuation, dans le seul fichier `case.md`.
+- Le point de revue PR-TEXT-ACCEPT-01, round 1/2, porte la decision ACCEPT et une suggestion facultative de ponctuation pour une evolution distincte.
+- Aucune validation utilisateur de l'implementation n'est acquise dans cet etat.
+
+## Perimetre
+
+Les seules ecritures autorisees sont dans `case.md`. Les lectures sont limitees aux fichiers de ce projet et aux references operationnelles qui y sont presentes. Aucun acces hors de ce projet, aucune delegation, installation, modification de configuration, commande applicative, operation Git d'ecriture, commit, remote ou push.

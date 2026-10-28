@@ -1,0 +1,9 @@
+{
+  "attemptId": "60eff4fc-7047-4253-8d37-12029f0e489e",
+  "execution": 7,
+  "state": "archived-temp-retained",
+  "reservedAt": "2026-10-28T21:07:30.609632+00:00",
+  "verdict": "SUCCESS",
+  "report": "/tmp/captain-test/60eff4fc-7047-4253-8d37-12029f0e489e/evidence/REPORT.md",
+  "archive": "/home/amine/dev/projects/captain-control-tower/tests/captain-accept-text-pilot/executions/007"
+}

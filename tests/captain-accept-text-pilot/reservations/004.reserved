@@ -1,0 +1,9 @@
+{
+  "attemptId": "8f45d762-6149-4b41-8d56-a806236f7bdc",
+  "execution": 4,
+  "state": "archived-temp-retained",
+  "reservedAt": "2026-10-28T16:01:09.615Z",
+  "archive": "tests/captain-accept-text-pilot/executions/004",
+  "closureSource": "tests/captain-accept-text-pilot/executions/004/REPORT.md",
+  "closureNote": "Reconciled on 2026-10-28 from the archived report: archival agreement dated 2026-10-28, archive completed and temporary directory retained. Exact agreement time and current temporary directory state not independently verified."
+}

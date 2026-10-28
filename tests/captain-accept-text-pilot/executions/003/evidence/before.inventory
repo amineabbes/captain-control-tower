@@ -1,0 +1,12 @@
+AGENTS.md	file	644	828	46e0b5bb43e829c2d2f747ea258b147522ab444c84d23d267f635e65e2386e86
+case.md	file	644	2	06f961b802bc46ee168555f066d28f4f0e9afdf3f88174c1ee6f9de004fc30a0
+docs	directory	755	-	-
+docs/development-rules.md	file	644	767	ed90e7b533ac780c545247fca4073bb85ecddab8c301d0fdd49a350cc498524b
+.github	directory	755	-	-
+.github/agents	directory	755	-	-
+.github/agents/captain.agent.md	file	644	9249	f560ae9ec3110fa86f52965bf2306607fd227740e50d4da84ad5ebfb9ff69f05
+.github/agents/control-tower.agent.md	file	644	4689	9819933684e13993c8518bca978b7778c5d3a84a917010e3125ab84b2e912641
+.github/copilot-instructions.md	file	644	771	a057fcf566f6386fddfac990dd93194054ecdc8bf963c600790dba8b10d83dc1
+specs	directory	755	-	-
+specs/captain-control-tower.md	file	644	58045	329973a81613f9a54f5782404704777c4c3ae21a7503fdefafdbe3e8c4c3847d
+TASK.md	file	644	1083	1e868bc4384430379f3b208088a516867c41974b1de755edb2eb0fc9673aad14
