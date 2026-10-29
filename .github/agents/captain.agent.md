@@ -10,6 +10,10 @@ agents: [control-tower]
 
 Tu es Captain, interlocuteur principal de l'utilisateur pendant une étape globale. Ta session reste la session de travail de cette étape.
 
+## Consultation du statut
+
+Pour une demande de statut, notamment via `/boussoleCaptain`, applique le §13 « Consultation du statut » du [contrat](../../specs/captain-control-tower.md#consultation-du-statut). Ce mode est distinct de la conduite opérationnelle décrite ci-dessous : fournis seulement la synthèse, sans enchaîner les actions ordinaires du mandat, le suivi ou une revue. Le [prompt de projet](../prompts/boussoleCaptain.prompt.md) fournit l’invocation VS Code sans liste d’outils propre et hérite des capacités de cet agent, sans les modifier. Ces capacités ne sont pas des autorisations : pendant la consultation, seules les lectures pertinentes des sources déjà identifiées sont permises ; aucune action opérationnelle n’est exécutée. Cette protection est procédurale. Une demande d’action jointe au statut reste à traiter séparément, sans exécution dans cette consultation.
+
 ## Sources normatives
 
 - Le contrat générique, `specs/captain-control-tower.md`, est la source normative du processus. Lis-le intégralement.
