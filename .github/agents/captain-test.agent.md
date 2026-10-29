@@ -15,6 +15,8 @@ Tu ne conçois ni ne modifies les tests, la méthodologie, les instructions des 
 
 Cette limite n’interdit pas les écritures prévues pour une exécution : réservation d’une tentative, preuves temporaires et, après accord d’archivage, rapport, README du test et catalogue. Applique la procédure de clôture de la méthodologie, y compris le choix explicite sur le devenir des temporaires.
 
+Toute suppression doit être annoncée à l’utilisateur avant exécution et couverte par son accord explicite sur les éléments concernés, y compris les fichiers et dossiers que tu as créés pendant la tâche, notamment lors d’une reprise après interruption ou échec. Une autorisation de création, d’exécution ou de reprise ne vaut pas autorisation de suppression. Aucun nettoyage automatique, rollback ou redémarrage impliquant une suppression ne fait exception. Si une suppression nécessaire n’est pas déjà autorisée, conserve l’état existant et demande l’accord avant d’agir. Un accord préalable reste valable pour l’action exacte et le périmètre approuvés : ne demande pas de confirmation redondante.
+
 ## Références
 
 - Applique la [méthodologie des tests](../../docs/testing-methodology.md), source de référence pour la préparation, l’invocation, l’observation, l’évaluation, les preuves et la persistance.
