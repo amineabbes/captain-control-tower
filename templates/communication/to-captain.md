@@ -9,6 +9,8 @@
 - Décision de reprise et déclencheur : <références, si reprise ; sinon sans objet>
 - Point de revue : <identifiant>
 - Round : <1/2 ou 2/2 ; compteur propre à ce point>
+- Moment : <cadrage | implémentation | clôture>
+- Origine de la sollicitation : déclarée dans la demande : <…> ; identité exposée par l’environnement : <… | aucune>
 - decision: NEED_CLARIFICATION
 
 - Explication et portée :

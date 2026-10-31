@@ -8,6 +8,7 @@
 - Racine active :
 - Références vers changements et preuves durables :
 - Cycles, points de revue et rounds :
+- Recours à Control Tower et délégations techniques connues, par cycle et moment, selon les déclarations de Captain :
 
 ## Cycle <identifiant interne>
 

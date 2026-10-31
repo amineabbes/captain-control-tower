@@ -42,6 +42,7 @@ Dans la section correspondant à la demande, indique :
 
 - identifiant de demande et round (ou la reprise explicitement autorisée) ;
 - identifiants de l'étape et du mandat opérationnel, référence à la décision d'origine et indication d'un point ordinaire ou d'une reprise autorisée ;
+- moment (cadrage, implémentation ou clôture) et origine de la sollicitation : origine déclarée dans la demande, et identité de l'appelant seulement si l'environnement te l'expose hors du contenu de la demande. Ne prétends pas authentifier l'appelant (§7) ;
 - champ `decision` conforme au §7 et portée exacte ;
 - blocages, avec chemins et éléments observés ;
 - suggestions non bloquantes ;

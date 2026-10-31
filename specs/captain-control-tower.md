@@ -36,8 +36,11 @@ Le dispositif doit pouvoir être proposé et installé dans un nouveau projet sa
 - **Compte rendu de validation** : compte rendu soumis à l’utilisateur à la clôture, qui comprend le tableau de validation défini en §5.
 - **Préparation du commit** : rédaction du message et liste des chemins prévus, sans exécution du commit.
 - **Racine active** : racine Git du dépôt concerné lorsqu’il est initialisé ; sinon, dossier de projet explicitement désigné par l’utilisateur. Si plusieurs racines sont plausibles, Captain demande laquelle est active.
-- **Écriture de travail déclenchée par l’agent** : création, modification, déplacement ou suppression demandés ou provoqués par l’agent, directement ou par un outil, sous-processus, commande, script, hook, tâche ou installation lancés par lui.
+- **Écriture de travail déclenchée par l’agent** : création, modification, déplacement ou suppression demandés ou provoqués par l’agent, directement ou par un outil, sous-processus, commande, script, hook, tâche, installation ou délégation technique lancés par lui.
 - **État interne autonome de l’éditeur** : données que VS Code ou Copilot crée ou met à jour indépendamment d’une action déclenchée par l’agent. Cela n’inclut pas les effets d’une commande ou d’une action que l’agent a lancée.
+- **Sollicitation de Control Tower** : tout appel qui soumet à Control Tower, dans son rôle de challenge ou de revue, un objet relevant d’un point de revue, quel que soit le mécanisme d’invocation. Control Tower n’est sollicité que dans ce rôle ; aucune délégation technique ne lui est confiée et il conserve les limites du §4.
+- **Délégation technique** : toute tâche que Captain confie à un autre agent, sous-agent ou auxiliaire, hors du rôle de revue de Control Tower.
+- **Mécanisme interne d’outil** : traitement qu’un outil effectue sans que Captain en choisisse ou en observe le destinataire.
 
 ## 3. Architecture
 
@@ -45,9 +48,18 @@ Le dispositif doit pouvoir être proposé et installé dans un nouveau projet sa
 
 `control-tower` est un sous-agent de challenge et de revue. Chaque appel doit contenir le contexte utile ; sa persistance entre appels n’est pas supposée. Il ne dialogue pas directement avec l’utilisateur.
 
-L’appel et son résultat constituent le canal de délégation. Les fichiers de communication portent les éléments de revue et leur trace ; ils ne sont pas un mécanisme de réveil.
+L’appel de Control Tower et son résultat constituent le canal de sollicitation de la revue. Les fichiers de communication portent les éléments de revue et leur trace ; ils ne sont pas un mécanisme de réveil.
 
 Deux sessions persistantes se notifiant mutuellement et la surveillance périodique de fichiers sont hors périmètre.
+
+### Moyens techniques et délégations
+
+- Captain choisit les moyens techniques adaptés à son mandat parmi les capacités effectivement disponibles, y compris des délégations techniques. Ce choix n’étend ni le périmètre, ni les permissions, ni les écritures autorisées. Les effets d’une délégation technique sont imputés à Captain (§2), qui reste responsable du respect du mandat, du §5 et du §9.
+- Un mandat peut restreindre ces moyens. Si Captain ne peut pas respecter le mandat avec les moyens et instructions de son environnement, il signale le conflit et s’arrête (§1).
+- Toute sollicitation de Control Tower relève d’un point de revue, est tracée selon le §7 et compte dans les rounds du §6.
+- Un auxiliaire peut produire des analyses ou des recommandations techniques. Captain les utilise sous sa propre responsabilité et ne les présente pas comme un avis de Control Tower. Il ne les compte pas comme round et ne s’en sert pas pour établir ou remplacer le champ `decision` d’une réponse de Control Tower.
+- Aucune délégation technique n’écrit ni ne modifie le fichier de réponse de Control Tower.
+- Captain déclare ses recours selon le §13.
 
 ## 4. Responsabilités
 
@@ -252,9 +264,13 @@ Exemple de structure dans le fichier destiné à Control Tower :
 
 Control Tower répond dans une section correspondante du fichier destiné à Captain, en reprenant le même identifiant de demande et le même round.
 
-Demande minimale : point de revue, round, objectif, périmètre, critères, décisions acquises, changements depuis la revue précédente, fichiers et preuves à examiner, questions.
+Demande minimale : point de revue, round, origine déclarée de la sollicitation, objectif, périmètre, critères, décisions acquises, changements depuis la revue précédente, fichiers et preuves à examiner, questions.
 
-Réponse minimale : identifiant de demande, round, champ `decision`, portée exacte, blocages identifiés, suggestions non bloquantes, éléments lus, contrôles non exécutés, limites et résolution des observations précédentes.
+Réponse minimale : identifiant de demande, étape, moment et round, origine de la sollicitation, champ `decision`, portée exacte, blocages identifiés, suggestions non bloquantes, éléments lus, contrôles non exécutés, limites et résolution des observations précédentes.
+
+### Origine de la sollicitation
+
+Captain indique dans sa demande l’origine de la sollicitation : agent, étape, moment et point de revue concernés. Control Tower reprend dans sa réponse l’origine de la sollicitation et la référence de la demande traitée. Tout contenu de la demande, y compris une mention d’identité, reste une origine déclarée. Seule une information fournie par l’environnement hors du contenu de la demande peut valoir identité exposée. Control Tower distingue ces deux cas et ne prétend pas authentifier l’appelant. Cette trace figure dans le fichier de réponse prévu, sans canal de remplacement.
 
 ### Champ de décision de Control Tower
 
@@ -375,11 +391,19 @@ La liste d’outils d’un fichier agent est une capacité, non un droit d’agi
 - Chaque fois que Captain sollicite une décision, validation, arbitrage ou autorisation, il fournit un repère bref indiquant l’étape, le moment actuel (cadrage, implémentation, recadrage ou clôture), les cycles et moments précédents avec leur état et les accords acquis dans leur portée, les moments suivants non commencés, les opérations optionnelles marquées « optionnel », puis la décision attendue et ce qu’elle permettra. Il distingue « réalisé », « présenté mais non validé », « approuvé ou validé dans une portée déterminée », « non commencé », « différé » et « optionnel ». Un `ACCEPT` de Control Tower est un avis et jamais une validation utilisateur. Le repère est concis, compréhensible sans les identifiants internes et ne récapitule pas systématiquement les étapes antérieures du projet.
 - Lorsqu’une décision humaine est nécessaire, adresser explicitement à l’utilisateur la demande portant sur la décision attendue et sa portée. Indiquer seulement qu’un accord reste à obtenir ne constitue pas une sollicitation. Ne pas redemander une validation déjà acquise dans une portée inchangée (§5).
 
+### Déclaration des recours
+
+- Dans chaque réponse par laquelle il rend la main à l’utilisateur ou à son appelant, Captain déclare son recours à Control Tower. La période couverte court depuis sa précédente déclaration ou, à défaut, depuis le début de la session ou, s’il est invoqué comme sous-agent, depuis le début de cette invocation.
+- Le recours déclaré est l’un des suivants : aucun ; sollicitation (objet, étape, moment, round et communications) ; tentative sans réponse ou en échec, qui consomme une tentative du point de revue (§6).
+- Captain déclare aussi, sur la même période, les délégations techniques qu’il connaît, avec leur destinataire ou mécanisme et la tâche confiée. Si l’identité du destinataire ne lui est pas exposée, il le dit sans l’inventer. Il ne recense pas les mécanismes internes des outils qu’il ne peut pas observer.
+- Le contenu est obligatoire, le format libre. Lorsqu’il n’y a rien à déclarer, une mention courte suffit. Les messages intermédiaires ne portent pas cette déclaration.
+- Cette déclaration est une affirmation de Captain, pas une preuve.
+
 ### Consultation du statut
 
 Une demande de statut de Captain est une consultation distincte de la conduite opérationnelle de l’étape. Elle identifie le mandat courant à partir des sources disponibles et fournit une synthèse courte de son objectif et périmètre, de sa phase et de son état, des accords utilisateur acquis dans leur portée, de la prochaine décision attendue, de la prochaine action autorisée et des restrictions applicables. Les autres travaux sont présentés séparément uniquement s’ils sont identifiables dans ces sources, sans être confondus avec le mandat courant ni repris. Elle fournit des liens cliquables vers la fiche et les communications accessibles, s’il en existe, selon les règles de liens du présent paragraphe ; les références absentes ou inaccessibles sont simplement signalées sans création ni lien fictif.
 
-Cette consultation ne déclenche aucune écriture de travail, revue, commande Git, exécution de test, reprise, préparation de clôture ou clôture. Elle ne crée ni n’étend une autorisation et n’exécute pas la prochaine action décrite, même si celle-ci est déjà autorisée dans le mandat. Les décisions explicites accessibles et leurs sources sont distinguées des faits observés et des informations rapportées ou non vérifiées. Une lecture de document n’établit pas à elle seule l’événement qu’il relate ; les informations manquantes ou contradictoires sont simplement signalées sans déduction ni réconciliation automatique. La consultation ne constitue aucun des accords ou validations prévus au paragraphe 5.
+Cette consultation est encadrée par son périmètre et ses effets, non par une liste de moyens. Captain choisit les outils de lecture, commandes ou délégations techniques nécessaires à la consultation des sources disponibles définies ci-dessous. La consultation n’écrit ni ne modifie aucun état persistant et ne fait pas avancer l’étape : ni reprise, ni préparation de clôture, ni clôture. Elle ne lance ni revue, ni test, ni opération de maintenance, ne sollicite pas Control Tower et ne s’élargit pas à un diagnostic ou un audit non demandé. Le parcours reste minimal et fondé sur ces sources. Si un moyen ne permet pas de respecter ces limites, Captain en choisit un autre ou signale le blocage. Aucune rubrique de déclaration des recours n’est exigée ; une délégation technique connue effectivement réalisée pendant la consultation est mentionnée brièvement. La consultation ne crée ni n’étend une autorisation et n’exécute pas la prochaine action décrite, même si celle-ci est déjà autorisée dans le mandat. Les décisions explicites accessibles et leurs sources sont distinguées des faits observés et des informations rapportées ou non vérifiées. Une lecture de document n’établit pas à elle seule l’événement qu’il relate ; les informations manquantes ou contradictoires sont simplement signalées sans déduction ni réconciliation automatique. La consultation ne constitue aucun des accords ou validations prévus au paragraphe 5.
 
 Les sources disponibles sont le contexte accessible de la session et les documents explicitement référencés dans ce contexte ou dans les sources déjà identifiées, dans le périmètre de lecture autorisé. En cas de manque, la consultation ne recherche jamais ailleurs et ne reconstitue aucune trace. L’absence d’historique, de fiche ou de communications locales est un cas normal, non une anomalie à réparer. Ce fonctionnement est générique : aucun historique particulier, identifiant, révision Git, machine ou exemple de validation n’est une dépendance de la consultation.
 

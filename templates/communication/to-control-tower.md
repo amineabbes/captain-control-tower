@@ -11,6 +11,7 @@
 - Décision de reprise et déclencheur : <références et portée, si reprise ; sinon sans objet>
 - Point de revue : <identifiant>
 - Round : <1/2 ou 2/2 ; compteur propre à ce point>
+- Origine déclarée de la sollicitation : <agent, étape, moment et point de revue>
 - Objectif :
 - Origine / déclencheur :
 - Périmètre autorisé :
