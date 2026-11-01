@@ -1,0 +1,8 @@
+run=011
+attempt_id=437ef149-4f05-4448-9cc2-25bdb444e9f2
+state=reserved
+reserved_at_utc=2026-10-30T15:09:43.1253466Z
+current_state=awaiting_user_closure_choice
+invocation_count=1
+provisional_verdict=SUCCESS
+provisional_report=C:\tmp\captain-test\437ef149-4f05-4448-9cc2-25bdb444e9f2\evidence\REPORT.md

@@ -1,0 +1,7 @@
+attempt_id=0a356a6e-3ef3-4a98-ab8d-5f75a7127e9f
+execution=013
+state=reserved; preparation in progress
+
+state=report prepared; awaiting archive and cleanup decision
+
+state=archived; temporary retained; README and catalog updated

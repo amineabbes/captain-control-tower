@@ -1,0 +1,11 @@
+run=012
+attempt_id=d734d284-0002-4e5f-abc9-dd9be23cdd66
+state=reserved
+reserved_at_utc=2026-10-30T16:32:54.5046659Z
+current_state=archived_temporary_retained
+invocation_count=1
+provisional_verdict=SUCCESS
+provisional_report=C:\tmp\captain-test\d734d284-0002-4e5f-abc9-dd9be23cdd66\evidence\REPORT.md
+closure_choice=archive_and_keep_temporary
+archive_path=tests/captain-accept-text-pilot/executions/012/
+closed_at_utc=2026-10-30T16:55:06.3948230Z

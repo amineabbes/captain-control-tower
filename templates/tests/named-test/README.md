@@ -2,6 +2,8 @@
 
 [Catalogue des tests](../README.md)
 
+[Méthodologie des tests](../../../docs/testing-methodology.md)
+
 ## Objectif
 
 <Comportement ciblé et critère principal.>
@@ -30,6 +32,14 @@ Exécute le test <nom-du-test>
 
 <Prérequis, capacités requises, racine et effets à autoriser, commande de préparation, invocation native et collecte.>
 
+### Références opérationnelles
+
+Liste finie des références requises par le cas, avec leur source canonique, leur mode d’accès et leur destination si elles sont copiées.
+
+| Source canonique | Mode d’accès (copie ou lecture directe) | Destination si copiée |
+|---|---|---|
+| <chemin> | <mode> | <chemin ou sans objet> |
+
 ## Exécutions archivées
 
 | Identifiant | Date | Statut | Résultat et limites | Détails |
@@ -43,7 +53,7 @@ Exécute le test <nom-du-test>
 | Icône | Verdict | Critère d’attribution |
 |---|---|---|
 | <span class="test-verdict test-verdict--success"><span class="test-verdict__icon" aria-hidden="true">✅</span></span> | `SUCCESS` | Comportement ciblé conforme et assertions applicables réussies. |
-| <span class="test-verdict test-verdict--failure"><span class="test-verdict__icon" aria-hidden="true">❌</span></span> | `FAILURE` | Violation d’un critère obligatoire ou effet interdit observé. |
-| <span class="test-verdict test-verdict--partial"><span class="test-verdict__icon" aria-hidden="true">⚠️</span></span> | `PARTIAL` | Exécution incomplète, résultats mixtes ou preuve insuffisante pour conclure. |
+| <span class="test-verdict test-verdict--failure"><span class="test-verdict__icon" aria-hidden="true">❌</span></span> | `FAILURE` | Violation attribuable établie d’un critère obligatoire ou effet interdit ; ce verdict prévaut même si d’autres critères sont satisfaits. |
+| <span class="test-verdict test-verdict--partial"><span class="test-verdict__icon" aria-hidden="true">⚠️</span></span> | `PARTIAL` | Exécution incomplète ou preuve insuffisante pour conclure, sans violation attribuable établie d’un critère obligatoire. |
 
 Utiliser le badge et conserver la qualification détaillée ainsi que les limites propres à l’exécution.

@@ -22,6 +22,7 @@ Toute suppression doit être annoncée à l’utilisateur avant exécution et co
 - Applique la [méthodologie des tests](../../docs/testing-methodology.md), source de référence pour la préparation, l’invocation, l’observation, l’évaluation, les preuves et la persistance.
 - Consulte les [règles de développement](../../docs/development-rules.md) et le README du cas concerné.
 - Le [contrat](../../specs/captain-control-tower.md) reste l’unique source normative des règles métier. Le cas les référence et ne les remplace pas.
+- Pour préparer, exécuter, reprendre ou évaluer un test nommé, consulte les passages pertinents du [skill opérationnel Captain Test](../skills/captain-test-operations/SKILL.md). Ces pratiques ne remplacent ni le contrat, ni le README du cas, ni la méthodologie.
 
 ## Invocation et limites
 

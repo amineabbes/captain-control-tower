@@ -1,0 +1,11 @@
+attempt_id=8af72970-f6c2-41b5-8e0d-3b60d328d288
+execution=019
+state=reserved
+test=captain-accept-text-pilot
+result=FAILURE
+state=awaiting-archive-decision
+closure_decision=option-3-no-archive-keep-temporary
+closure_decision_date=2026-10-31
+state=not-archived-temporary-kept
+temporary=C:\tmp\captain-test\8af72970-f6c2-41b5-8e0d-3b60d328d288
+report_supplement=incidents-and-chronology-requested-by-user

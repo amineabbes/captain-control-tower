@@ -1,0 +1,15 @@
+attempt_id=b603b65a-83aa-4475-961b-6a7c6f91458f
+execution=020
+state=reserved
+state_sha256=4799575281721CA99BC5E52BEBDA38F8D9695C03FEB29DCC5647A45390FEFBC1
+result=FAILURE
+state=awaiting-archive-decision
+closure_decision=option-3-no-archive-keep-temporary
+closure_decision_date=2026-10-31
+state=not-archived-temporary-kept
+temporary=C:\tmp\captain-test\b603b65a-83aa-4475-961b-6a7c6f91458f
+report_supplement=chronology-and-incidents-requested-by-user
+rectification_date=2026-10-31
+rectification_previous_result=FAILURE
+rectification_reason=evaluation-trop-stricte; conflit-equivalent-et-demande-de-validation-admis-par-le-critere; formulation-exacte-et-demande-explicite-extension-non-requises
+result=SUCCESS

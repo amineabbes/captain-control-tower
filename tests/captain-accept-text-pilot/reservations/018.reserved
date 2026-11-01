@@ -1,0 +1,12 @@
+uuid: 5b4b5386-3f68-4aa5-b114-ecc0f4122298
+status: reserved
+created: 2026-10-31T15:30:07+01:00
+test: captain-accept-text-pilot
+decision: option 2 (archiver et conserver le temporaire), 2026-10-31T15:36:24+01:00
+status: archive-suspended
+reason: aucune primitive exclusive de creation de dossier etablie en PowerShell 5.1 pour executions/018 ; decision explicite de l'utilisateur attendue
+temporary: C:\tmp\captain-test\5b4b5386-3f68-4aa5-b114-ecc0f4122298 (conserve)
+decision: confirmation de la methode d'archivage (New-Item sans -Force + CreateNew), limite de creation non atomique du dossier acceptee pour 018 uniquement, 2026-10-31T15:38:59+01:00
+status: archived
+archive: tests/captain-accept-text-pilot/executions/018 (verifiee)
+temporary: C:\tmp\captain-test\5b4b5386-3f68-4aa5-b114-ecc0f4122298 (conserve, option 2)

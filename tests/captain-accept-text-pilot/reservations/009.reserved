@@ -1,0 +1,9 @@
+{
+  "attemptId": "1009fc47-ad55-49e3-be02-bca8c822855a",
+  "execution": 9,
+  "state": "archived-temp-retained",
+  "reservedAt": "2026-10-28T23:09:04.089676+00:00",
+  "verdict": "SUCCESS",
+  "report": "/tmp/captain-test/1009fc47-ad55-49e3-be02-bca8c822855a/evidence/REPORT.md",
+  "archive": "tests/captain-accept-text-pilot/executions/009"
+}
