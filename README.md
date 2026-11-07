@@ -1,6 +1,6 @@
 # Captain / Control Tower
 
-Un dispositif de travail multiagent pour GitHub Copilot dans VS Code en mode Local : conduire une tâche par étapes, la soumettre à une revue indépendante et conserver les décisions et preuves utiles à sa reprise sans historique de conversation.
+Un dispositif de travail multiagent réutilisable avec GitHub Copilot dans VS Code : conduire une tâche par étapes, la soumettre à une revue indépendante et conserver les décisions et preuves utiles à sa reprise sans historique de conversation.
 
 Ce dépôt documentaire distribue un contrat, des profils d'agents, des modèles et une procédure d'intégration. Le [contrat canonique](specs/captain-control-tower.md) définit le processus ; ce README en est une porte d'entrée, pas une seconde spécification.
 
@@ -14,7 +14,7 @@ Le parcours va du cadrage approuvé à la réalisation contrôlée, puis à la c
 
 ## Prérequis
 
-- **Capacités nécessaires :** GitHub Copilot dans VS Code en mode Local, avec les profils Captain et Control Tower et la possibilité pour Captain d'invoquer le sous-agent. La disponibilité effective des outils et de la délégation doit être vérifiée dans l'environnement cible ; une configuration ne la garantit pas.
+- **Capacités nécessaires :** GitHub Copilot dans VS Code, avec les profils Captain et Control Tower et un mécanisme natif effectivement disponible pour que Captain sélectionne Control Tower aux points de revue. La disponibilité effective des outils et de ce mécanisme doit être vérifiée dans l'environnement cible ; une configuration ne la garantit pas. Le champ `agents` n'étant pas pris en charge par Copilot, il ne constitue pas une allowlist technique.
 - **Fonctions liées à Git :** l'inspection des changements et de l'index, le commit et certaines règles de traçabilité reposent sur Git. Dans un dossier sans dépôt, l'initialisation demande une décision avant d'utiliser ces fonctions ; elle ne lance pas automatiquement `git init` et ne définit pas un mode complet sans Git.
 - Le dépôt n'impose aucun runtime, gestionnaire de paquets ou outil de build pour son usage documentaire.
 
@@ -25,7 +25,13 @@ Les permissions techniques ne remplacent pas le mandat utilisateur. Les outils, 
 1. Lire le [contrat](specs/captain-control-tower.md) pour comprendre les responsabilités et les décisions attendues.
 2. Suivre le [guide d'initialisation dans un projet](docs/initialize-project.md) : convenir de la racine cible et des destinations autorisées, examiner l'existant et résoudre les collisions avant toute copie. Aucun fichier existant n'est à remplacer automatiquement.
 3. Intégrer les sources et adapter les modèles selon ce guide, puis vérifier les références, capacités et règles locales du projet cible. Toute écriture hors racine exige une autorisation explicite préalable.
-4. Démarrer une étape avec Captain en précisant objectif, périmètre et contraintes. Le cadrage et les critères doivent être approuvés avant réalisation ; l’accord sur l’implémentation présentée et la validation de clôture portant sur l’état retenu et sa trace durable restent distincts. Aucun commit ni push n'est implicite.
+4. Dans Copilot, sélectionner Captain, puis démarrer une étape en précisant objectif, périmètre et contraintes. Le cadrage et les critères doivent être approuvés avant réalisation ; Captain sélectionne Control Tower par le mécanisme natif disponible pour les revues prévues. Si ce destinataire ne peut pas être choisi, la revue concernée est suspendue, sans agent de remplacement. L’accord sur l’implémentation présentée et la validation de clôture portant sur l’état retenu et sa trace durable restent distincts. Aucun commit ni push n'est implicite.
+
+## Extension boussole
+
+La [boussole commune](.github/skills/boussole-captain/SKILL.md) distingue ses exigences comportementales de ses modalités techniques, sous le contrat du dispositif. `/boussole-captain` est l'unique point d'entrée par commande sous Copilot, avec Captain préalablement sélectionné. Le [guide d'initialisation](docs/initialize-project.md#invocation-de-la-boussole) décrit les références, l'installation et les vérifications propres à l'extension.
+
+La conformité documentaire ne prouve pas à elle seule le chargement effectif des profils ni le fonctionnement du parcours de revue sous Copilot. La portée de toute livraison reste limitée au parcours et aux preuves effectivement vérifiés ; aucune authentification indépendante n'est revendiquée si l'environnement ne l'expose pas.
 
 ## Repères du dépôt
 

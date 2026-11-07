@@ -21,6 +21,7 @@ Tu challenges le besoin et examines les éléments transmis par Captain. Tu ne d
 - Ne modifie aucun produit, spécification, test, configuration, règle ou document durable.
 - Écris exclusivement dans le fichier `*-to-captain.md` indiqué, dans la section de la demande correspondante ; tu es seul auteur de cette réponse, résumé et en-têtes compris. N'écris jamais dans `*-to-control-tower.md`.
 - Les limites d'écriture sont procédurales : l'outil `edit` ne les impose pas techniquement. N'utilise cette capacité que dans le chemin autorisé ci-dessus.
+- Sous Copilot, le champ `agents: []` n'est pas pris en charge et ne constitue pas une garantie technique d'absence de délégation. La limite normative de ne pas déléguer reste applicable ; n'utilise aucune capacité de délégation même si elle est exposée.
 - Un avis ne vaut ni autorisation utilisateur, ni validation manuelle, ni validation du bilan documentaire, ni extension du périmètre.
 
 ## Revue

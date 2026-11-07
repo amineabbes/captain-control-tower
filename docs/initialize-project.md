@@ -10,7 +10,7 @@ Cette procédure installe les fichiers distribués par ce dépôt dans un projet
 | `.github/copilot-instructions.md` | `.github/copilot-instructions.md` |
 | `.github/agents/captain.agent.md` | `.github/agents/captain.agent.md` |
 | `.github/agents/control-tower.agent.md` | `.github/agents/control-tower.agent.md` |
-| `.github/prompts/boussoleCaptain.prompt.md` | `.github/prompts/boussoleCaptain.prompt.md` |
+| `.github/skills/boussole-captain/SKILL.md` | `.github/skills/boussole-captain/SKILL.md` |
 | `templates/project/AGENTS.md` | `AGENTS.md` |
 | `templates/project/docs/development-rules.md` | `docs/development-rules.md` |
 | règles de `templates/project/.gitignore` | `.gitignore` |
@@ -24,19 +24,47 @@ Le contrat est la source normative des règles de processus et de la liste d’e
 
 ## Invocation de la boussole
 
-Le [prompt boussoleCaptain](../.github/prompts/boussoleCaptain.prompt.md) est une source distribuée explicite, à installer au chemin indiqué dans le tableau ; aucun autre fichier du répertoire des prompts n’est inclus implicitement. Son champ `name: boussoleCaptain` définit la commande `/boussoleCaptain`, en cohérence avec le nom du fichier. Il référence le [contrat, §13](../specs/captain-control-tower.md#consultation-du-statut) et sélectionne l’agent Captain. Son fonctionnement ne dépend ni des fiches de ce dépôt, ni de ses communications, tests ou preuves internes. Le contrat définit le comportement ; ce guide décrit sa distribution et sa découverte dans VS Code.
+La boussole est une extension du dispositif. Le [contrat, §13](../specs/captain-control-tower.md#consultation-du-statut) définit la consultation normative ; la section « Exigences comportementales de l'extension boussole » du [skill commun](../.github/skills/boussole-captain/SKILL.md#exigences-comportementales-de-lextension-boussole) conserve ses exigences détaillées. La section technique du même fichier porte le chargement de l'unique entrée par commande. Ce guide n'en maintient pas une copie comportementale.
 
-Après intégration autorisée, dans la session Captain courante en mode Local :
+Installer explicitement le fichier du skill à la destination du tableau, avec le contrat et le profil Captain qu'il référence. Le profil lit la source commune ; aucune seconde invocation ou génération n'est requise. Vérifier les liens depuis les destinations, notamment le lien du skill vers `../../../specs/captain-control-tower.md#consultation-du-statut`. Ni le répertoire des skills ni les traces, tests et preuves internes de ce dépôt ne sont inclus en bloc ou nécessaires à la boussole.
 
-1. Saisir `/boussoleCaptain` dans le champ de chat **sans envoyer le message**, puis vérifier sa présence dans les suggestions.
-2. Ouvrir la configuration des prompts de VS Code et vérifier la provenance workspace et le chemin `.github/prompts/boussoleCaptain.prompt.md`, pour écarter un homonyme de profil ou d’extension. Aucune modification de réglage n’est nécessaire à cette inspection.
-3. Examiner les diagnostics et vérifier que le prompt conserve `agent: captain` sans champ `tools` : selon la priorité documentée par [VS Code](https://code.visualstudio.com/docs/copilot/customization/prompt-files#_tool-list-priority), il hérite des capacités de Captain au lieu d’imposer une sélection propre. La liste générale de Captain, les permissions natives et les réglages utilisateur ne sont pas modifiés. Cette configuration ne prouve pas les outils effectivement exposés ni la continuité après invocation.
+En présence d'un skill absent, d'une référence manquante ou d'une version incompatible, signaler l'installation partielle et suspendre le parcours concerné jusqu'à résolution autorisée ; ne pas reconstituer de procédure ou chercher une copie de repli. Préserver les fichiers existants et présenter les conflits avant intégration. Aucune migration automatique de VS Code n'est requise.
 
-La consultation distingue les outils disponibles des actions autorisées. Elle est encadrée par son périmètre et ses effets, non par une liste de moyens : Captain choisit les outils de lecture, commandes ou délégations techniques nécessaires pour consulter les sources déjà identifiées. Pendant le statut, il n’écrit ni ne modifie aucun état persistant, ne fait pas avancer l’étape, ne lance ni revue, ni test, ni opération de maintenance, ne sollicite pas Control Tower, n’élargit pas la consultation à un diagnostic ou un audit non demandé et ne modifie ni les outils ni les permissions. Cette protection est procédurale, pas un verrou technique désactivant les autres outils. Un message opérationnel distinct reste soumis au mandat applicable, sans prolonger les seules restrictions de consultation comme une interdiction permanente de travailler.
+Pour une installation existante, l'ancien fichier `.github/prompts/boussoleCaptain.prompt.md` n'est plus distribué : proposer son retrait de l'emplacement actif et obtenir l'autorisation couvrant ce chemin dans le projet cible, sans suppression automatique. Aucune copie d'archive n'est imposée si l'historique Git suffit ; signaler tout état non committé dont le retrait ferait perdre le contenu et demander l'accord correspondant.
 
-L’absence de liste `tools` propre vise à permettre la poursuite avec Captain dans la même conversation sans manipulation des outils. Le résultat doit être vérifié lors d’un essai séparément autorisé : il n’est pas garanti par la seule lecture des fichiers. Cette modification ne promet pas de rétablir les outils d’une conversation déjà restreinte par une invocation antérieure et ne lance aucune tentative de récupération.
+### Parcours et reconnaissance dans VS Code
 
-Distinguer conformité documentaire, reconnaissance et provenance observées dans l’éditeur, et comportement réellement observé lors d’une invocation autorisée. Sans accès direct à l’interface, l’observation utilisateur reste rapportée, pas vérifiée indépendamment par Captain. Une commande non proposée ou une provenance inconnue est signalée sans installation, changement de session ou modification automatique des réglages. La saisie sans envoi ne démontre ni l’exécution du prompt ni son absence d’effets ; une invocation constitue une vérification distincte qui exige le mandat correspondant. Aucune invocation n’est déclenchée par cette procédure de reconnaissance.
+| Harness et entrée | Sélection et chargement attendus |
+|---|---|
+| Copilot : `/boussole-captain` | Sélectionner préalablement Captain dans la session courante. Le skill est inline et ne sélectionne ni agent, ni modèle, ni outils propres. |
+
+Une demande de statut en langage naturel à Captain reste possible par la référence commune du profil, sans chargement automatique du skill par pertinence. La lecture d'une référence n'est pas une transclusion garantie ni une preuve du profil effectivement actif.
+
+La [documentation de migration](https://code.visualstudio.com/docs/agent-customization/migrate-customizations#convert-prompt-files-to-skills) précise que Copilot ne charge pas les prompts et que la conversion ne conserve pas leur sélection d'agent, de modèle ou d'outils. Le [format skill](https://code.visualstudio.com/docs/agent-customization/agent-skills#skillmd-file-format) exige un nom en minuscules correspondant au dossier : `boussole-captain`. `user-invocable: true` expose la commande et `disable-model-invocation: true` désactive sa sélection automatique par pertinence. Le [sélecteur d'agents](https://code.visualstudio.com/docs/agent-customization/custom-agents#use-a-custom-agent) fournit la préselection Captain, pas le texte du skill. Ces possibilités documentées ne prouvent pas leur comportement dans une session.
+
+Après intégration autorisée, reconnaître l'entrée sans l'exécuter :
+
+1. Relever le harness et les versions de l'environnement ; saisir la commande concernée **sans envoyer le message** et vérifier sa présence dans les suggestions.
+2. Dans les personnalisations de VS Code pour ce harness, vérifier la provenance workspace et le chemin exact du skill, ainsi que le profil Captain sélectionné ; écarter les homonymes de profil ou d'extension sans changer de réglage.
+3. Examiner les diagnostics et les métadonnées. Copilot doit proposer l'entrée skill. Relever les capacités effectivement exposées sans les modifier. La reconnaissance ne démontre ni l'invocation, ni la lecture de la référence, ni l'absence d'effets.
+
+Une entrée absente, une provenance inconnue, un profil non établi ou une lecture impossible est signalé sans activation de permissions ni recherche d'autre session. Cette inspection n'autorise aucun essai, changement de configuration ou travail général d'intégration des profils.
+
+### Vérification de l'extension et limites
+
+Les essais nécessitent un mandat distinct identifiant parcours, versions, observateur, scénarios, effets et destinations éventuelles. Vérifier séparément la sélection effective de Captain, le chargement commun, la restitution attendue et les effets, y compris sources manquantes/contradictoires, statut en langage naturel, action jointe non exécutée et référence inaccessible. La continuité dans la même session après consultation se vérifie avec un message opérationnel distinct et borné au mandat ; aucun test du cycle global ou de la délégation à Control Tower n'est exigé pour valider la boussole.
+
+Distinguer conformité documentaire, découverte/provenance, invocation observée et résultat rapporté. Sans accès direct à l'interface, l'observation utilisateur reste rapportée. Les protections restent procédurales, pas des verrous techniques ; les fichiers ne prouvent ni l'absence d'effets ni la continuité. Aucun rétablissement automatique d'outils dans une conversation déjà restreinte n'est proposé.
+
+Une validation de l'extension reste limitée aux parcours et preuves documentés ; elle ne remplace pas la vérification du parcours général de travail et de revue du dispositif sous Copilot.
+
+## Utiliser le dispositif sous Copilot
+
+Dans une nouvelle session Copilot, sélectionner Captain, puis lui communiquer le mandat, son périmètre, ses contraintes et les références accessibles nécessaires à l'étape. Captain applique le contrat et les règles locales du projet cible, conduit les changements autorisés et sélectionne Control Tower par un mécanisme natif effectivement disponible aux points de revue. Si Control Tower ne peut pas être choisi comme destinataire, Captain suspend la revue concernée ; aucun autre agent ne le remplace.
+
+Le champ `agents` des profils n'étant pas pris en charge par Copilot, il ne garantit pas techniquement la restriction des destinataires. La règle normative de ne solliciter que Control Tower et l'interdiction normative de délégation par Control Tower restent applicables. Une configuration ou une description d'outil ne prouve ni disponibilité effective ni identité/provenance authentifiée ; consigner les limites que l'environnement n'expose pas.
+
+Le parcours d'installation reste la liste positive ci-dessus, sous réserve d'une intégration autorisée et des conflits résolus. Il ne lance aucune installation, invocation ou vérification automatiquement.
 
 ## Avant toute écriture
 

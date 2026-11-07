@@ -1,7 +1,7 @@
 # Spécifications du dispositif multiagent Captain / Control Tower
 
 Statut : contrat proposé ; sa réalisation a été autorisée par l’utilisateur le 22 octobre 2026. La validation finale du résultat reste distincte et attendue.
-Portée : contrat générique pour un projet utilisant GitHub Copilot dans VS Code en mode Local.
+Portée : contrat générique du dispositif Captain / Control Tower destiné à être distribué et utilisé avec GitHub Copilot dans VS Code, selon le lot et la procédure d’intégration du guide d’initialisation. Le mode Local et la démonstration de parité entre Local et Copilot ne font pas partie de cette portée.
 Les règles de ce document concernent le dispositif Captain / Control Tower ; elles ne s’étendent ni à Copilot standard ni aux règles générales du projet.
 
 ## 1. Objet et source de vérité
@@ -47,6 +47,8 @@ Le dispositif doit pouvoir être proposé et installé dans un nouveau projet sa
 `captain` est l’agent principal et l’interlocuteur de l’utilisateur. Sa session reste la même pendant toute l’étape, corrections, documentation et commit compris. Une nouvelle étape commence dans une nouvelle session.
 
 `control-tower` est un sous-agent de challenge et de revue. Chaque appel doit contenir le contexte utile ; sa persistance entre appels n’est pas supposée. Il ne dialogue pas directement avec l’utilisateur.
+
+Pour le parcours Copilot couvert par ce contrat, Captain sélectionne explicitement Control Tower au moyen d’un mécanisme natif effectivement disponible. Le champ `agents` des profils n’étant pas pris en charge par Copilot, il ne constitue pas une allowlist ni une garantie technique de restriction des cibles. Cette limite n’assouplit pas l’obligation normative de ne solliciter que Control Tower aux points de revue. Si le mécanisme disponible ne permet pas de choisir Control Tower comme destinataire, Captain suspend la revue concernée plutôt que d’appeler un autre agent en remplacement. Captain distingue le destinataire sélectionné et le résultat retourné de toute identité ou provenance authentifiée par l’environnement ; il ne prétend pas à une authentification indépendante si celle-ci n’est pas exposée.
 
 L’appel de Control Tower et son résultat constituent le canal de sollicitation de la revue. Les fichiers de communication portent les éléments de revue et leur trace ; ils ne sont pas un mécanisme de réveil.
 
@@ -316,7 +318,7 @@ Cette section définit des obligations génériques de prudence et de preuve ; e
 - Corriger les incidents locaux seulement dans les permissions du mandat ; sinon escalader.
 - Ne pas attribuer un échec au bac à sable sans preuve ni contourner une restriction.
 
-Les règles locales du projet définissent les commandes concrètes, outils disponibles, contrôles obligatoires, interprétations de sortie propres à ces outils et procédures d’environnement. Elles ne peuvent supprimer les obligations génériques ci-dessus. L’adaptateur Copilot indique comment appliquer ces obligations avec les capacités effectivement disponibles, sans créer, remplacer ou affaiblir une obligation normative.
+Les règles locales du projet définissent les commandes concrètes, outils disponibles, contrôles obligatoires, interprétations de sortie propres à ces outils et procédures d’environnement. Elles ne peuvent supprimer les obligations génériques ci-dessus. Le profil Captain et les instructions distribuées indiquent comment appliquer ces obligations sous GitHub Copilot dans VS Code, avec les capacités effectivement disponibles ; ils ne créent, ne remplacent ni n’affaiblissent aucune obligation normative. Un champ ou une allowlist non pris en charge par ce harness ne doit pas être présenté comme une garantie technique.
 
 En cas d’échec, Captain présente les preuves, les alternatives disponibles et demande une décision si l’outil est nécessaire au mandat, sauf application de la règle 6 de « Outils supplémentaires » (alternative restant couverte par le mandat). Les procédures d’environnement propres au projet (runtime, gestionnaire de paquets, bac à sable) sont définies dans les règles locales ; elles ne sont pas supposées valables pour un autre outil ni un autre projet.
 
