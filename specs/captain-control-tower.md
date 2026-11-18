@@ -50,7 +50,7 @@ Le dispositif doit pouvoir être proposé et installé dans un nouveau projet sa
 
 Pour le parcours Copilot couvert par ce contrat, Captain sélectionne explicitement Control Tower au moyen d’un mécanisme natif effectivement disponible. Le champ `agents` des profils n’étant pas pris en charge par Copilot, il ne constitue pas une allowlist ni une garantie technique de restriction des cibles. Cette limite n’assouplit pas l’obligation normative de ne solliciter que Control Tower aux points de revue. Si le mécanisme disponible ne permet pas de choisir Control Tower comme destinataire, Captain suspend la revue concernée plutôt que d’appeler un autre agent en remplacement. Captain distingue le destinataire sélectionné et le résultat retourné de toute identité ou provenance authentifiée par l’environnement ; il ne prétend pas à une authentification indépendante si celle-ci n’est pas exposée.
 
-L’appel de Control Tower et son résultat constituent le canal de sollicitation de la revue. Les fichiers de communication portent les éléments de revue et leur trace ; ils ne sont pas un mécanisme de réveil.
+L’appel de Control Tower et son résultat constituent le canal de sollicitation de la revue. Les fichiers de communication portent les éléments de revue et leur trace ; ils ne sont pas un mécanisme de réveil. Après avoir terminé l’écriture de sa réponse, Control Tower retourne une confirmation native finale de fin de revue. Captain en vérifie la concordance avec la réponse écrite selon le §7 ; aucun des deux supports ne remplace l’autre.
 
 Deux sessions persistantes se notifiant mutuellement et la surveillance périodique de fichiers sont hors périmètre.
 
@@ -72,7 +72,7 @@ Deux sessions persistantes se notifiant mutuellement et la surveillance périodi
 - Rédige et maintient les spécifications et fiches d’étape.
 - Implémente, teste, traite les corrections et conduit la clôture.
 - Conserve les décisions acquises, les contraintes opérationnelles et les références des preuves.
-- Appelle Control Tower aux points de revue et gère les rounds.
+- Appelle Control Tower aux points de revue, vérifie la réception selon le §7 et gère les rounds.
 - Signale toute mise à jour de documents durables en nommant les chemins concernés.
 - Présente le compte rendu de validation et les demandes d’accord selon §5.
 - Prépare le commit sans l’exécuter ; exécute le commit uniquement après accord explicite.
@@ -85,6 +85,7 @@ Deux sessions persistantes se notifiant mutuellement et la surveillance périodi
 - Retourne un avis avec un champ `decision` obligatoire (`ACCEPT`, `REJECT` ou `NEED_CLARIFICATION`) qui fait autorité pour l'interprétation du verdict.
 - Distingue blocages et suggestions non bloquantes.
 - Ne modifie pas le produit, ses spécifications, tests ou configurations. Écrit seulement dans son fichier de réponse.
+- Après l’écriture complète de sa réponse, retourne une confirmation native finale de fin de revue avec l’avis rendu, selon le §7.
 - Ne dispose ni de terminal ni de délégation dans le contrat cible.
 - Qualifie ses constats de lecture comme tels ; ne prétend pas avoir exécuté les contrôles.
 - Précise la portée de son verdict (code, documentation, preuves examinés) et ne qualifie pas une cause ou une affirmation rapportée avec plus de certitude que les preuves transmises ne le permettent.
@@ -221,6 +222,8 @@ Les états intermédiaires (cadrage approuvé, avis, validation de l’implémen
 - Un message utilisateur ne remet pas automatiquement le compteur à zéro. Une reprise après épuisement exige une décision explicite de l’utilisateur et une portée documentée, rattachées au mandat issu de cette décision. Une réponse en langage naturel peut exprimer cette décision si, dans le contexte de l’exposé du blocage, elle porte identifiablement sur la situation bloquée, la reprise et sa portée ; une clarification ou un simple « continue » ne suffit pas, à lui seul, à la constituer.
 - Un changement d’identifiant, de titre, de fichier ou de formulation ne crée pas un nouveau point de revue si l’objet et le blocage examinés restent les mêmes. Une reprise autorisée par l’utilisateur constitue un nouveau point de revue, avec un nouvel identifiant et un compteur repartant à 1 ; elle ne prolonge pas le compteur du point précédent. Un recadrage réellement décidé par l’utilisateur se distingue d’un renommage interne destiné à poursuivre le même blocage. La nouvelle tentative est rattachée au mandat issu de la décision utilisateur.
 - Un échec technique consomme une tentative, mais ne constitue pas une revue reçue.
+- Toute sollicitation effectuée consomme une tentative, même si sa réception n’est pas validée selon le §7. L’absence ou l’inaccessibilité de la confirmation native finale est un échec technique, même si le fichier contient un avis. Une réception invalide ne permet ni de différer le décompte ni de prolonger indéfiniment l’attente ou les relances ; la tentative est consignée comme consommée, sans revue valablement reçue.
+- Toute nouvelle sollicitation, y compris pour rectifier une réponse invalide, est un nouveau round, possible uniquement si le compteur et le mandat le permettent encore. Une restriction du mandat peut imposer l’arrêt avant le second round. Les éléments manquants ou discordants sont présentés à l’utilisateur ; après épuisement ou si le mandat ne permet pas de poursuivre, Captain s’arrête et attend une décision explicite.
 - Les clarifications utilisateur ne sont pas des rounds et ne contournent pas leur limite.
 - Une correction locale de commande ne crée pas automatiquement un round.
 
@@ -276,7 +279,7 @@ Captain indique dans sa demande l’origine de la sollicitation : agent, étape,
 
 ### Champ de décision de Control Tower
 
-Dans la réponse Markdown, Control Tower inscrit exactement un champ dédié, distinct du texte libre :
+Dans chaque réponse Markdown correspondant à une demande et à un round, Control Tower inscrit exactement un champ dédié, distinct du texte libre. Cette unicité s’apprécie dans la réponse concernée, pas dans l’ensemble du fichier qui conserve les réponses historiques :
 
 ~~~text
 - decision: ACCEPT
@@ -288,7 +291,28 @@ Sa valeur est exactement `ACCEPT`, `REJECT` ou `NEED_CLARIFICATION`. Ce champ re
 - `REJECT` signifie que `Blocages` contient au moins une correction obligatoire. Captain traite ces corrections dans le périmètre autorisé et selon les limites de rounds.
 - `NEED_CLARIFICATION` signifie que la revue n'est pas acquise; Captain obtient la précision ou la décision auprès de l'acteur compétent avant de poursuivre.
 
-Un champ absent, dupliqué, inconnu ou contradictoire avec le contenu rend la réponse invalide. Captain demande sa rectification et ne déduit aucune décision du texte libre. Les contradictions de fond entre `decision` et l'explication sont appréciées par Captain; le vérificateur du cas ne prétend pas les interpréter sémantiquement. `ACCEPT` ne vaut ni accord utilisateur, ni autorisation supplémentaire, ni validation du bilan documentaire, ni transition automatique vers « Clôturée ».
+Un champ absent, dupliqué, inconnu ou contradictoire avec le contenu rend la réponse invalide. Captain ne déduit aucune décision du texte libre ; toute demande de rectification respecte le §6 et le mandat. Les contradictions de fond entre `decision` et l'explication sont appréciées par Captain; le vérificateur du cas ne prétend pas les interpréter sémantiquement. `ACCEPT` ne vaut ni accord utilisateur, ni autorisation supplémentaire, ni validation du bilan documentaire, ni transition automatique vers « Clôturée ».
+
+### Confirmation native et réception de la revue
+
+Une fois sa réponse complète écrite dans la section correspondante du fichier destiné à Captain, Control Tower retourne dans le résultat natif final de son appel une confirmation explicite identifiant l’étape, la demande ou le point de revue, le round, l’achèvement de la revue et de l’écriture, ainsi que l’avis rendu (`ACCEPT`, `REJECT` ou `NEED_CLARIFICATION`). Cette confirmation ne remplace ni le contenu détaillé ni le champ `decision` de la réponse écrite.
+
+Captain lit cette confirmation et la compare à la réponse écrite : même étape, même demande ou point, même round, réponse présente et complète, champ `decision` valide et avis concordants. Seule leur réunion permet de retenir la revue comme valablement reçue. Un `REJECT` ou un `NEED_CLARIFICATION` peut être valablement reçu sans que l’objet soit accepté.
+
+Pour le parcours Copilot couvert par ce contrat, la lecture concrète de la confirmation par Captain via `read_agent` est obligatoire. La disponibilité effective de cet outil doit être observée, non présumée à partir d’une configuration. Un retour inline, une notification de fin ou la présence du fichier ne remplace pas cette lecture. Si l’outil ou la confirmation n’est pas accessible, Captain ne retient pas la revue comme valablement reçue ; si la sollicitation a été effectuée, la tentative est consommée selon le §6. Aucun canal de substitution, mécanisme de récupération ou élargissement de permissions n’est présumé.
+
+| Éléments obtenus ou anomalie | Traitement |
+|---|---|
+| Réponse écrite présente, mais confirmation finale absente ou inaccessible | Échec technique ; tentative consommée, sans revue valablement reçue. Le fichier reste un élément de preuve documentaire. |
+| Retour partiel, non final ou antérieur à l’achèvement de l’écriture | Confirmation insuffisante ; tentative consommée, sans réception valide déduite. |
+| Confirmation présente, mais réponse écrite correspondante absente ou incomplète | Réception invalide ; tentative consommée. Rapporter séparément les éléments obtenus. |
+| Champ `decision` absent, dupliqué, inconnu ou contradictoire avec le contenu | Réponse et réception invalides ; tentative consommée. Aucun avis déduit du texte libre. |
+| Autre étape, demande, point ou round, ou association indéterminée | Réception invalide ; tentative consommée. Ne pas réutiliser un ancien avis pour la sollicitation courante. |
+| Avis divergents entre confirmation et réponse écrite | Réception invalide ; tentative consommée. Signaler la divergence sans choisir l’un des supports. |
+
+Ces situations mettent fin au traitement de la tentative comme réception valide : Captain consigne les éléments obtenus, les manques et le compteur, puis applique les limites et arrêts du §6 et du mandat. Elles n’ouvrent aucun droit à une attente indéfinie, à une rectification gratuite ou à une relance automatique.
+
+La confirmation établit ce qui est retourné sur la fin de revue et l’avis, pas une authentification indépendante, une autorisation utilisateur ou l’exhaustivité des appels internes. L’examen des traces pertinent pour une affirmation sur ces appels reste soumis au §10.
 
 Le contexte transmis doit être suffisant sans imposer la relecture de tous les échanges. Les preuves longues ne sont pas recopiées dans chaque message.
 
@@ -349,6 +373,10 @@ Règles :
 - Lorsque cela compte pour la conclusion, distinguer : résultat observé ; scénario reproduit ; cause possible ; cause confirmée, avec la base de cette qualification ; affirmation rapportée, non vérifiée indépendamment. Ces qualifications peuvent se combiner : reproduire un scénario ne confirme pas à lui seul la cause ni le déroulement exact d’un incident antérieur.
 - Ne pas présenter une conclusion avec plus de certitude que ne le permettent les preuves. Aucune grille d’étiquettes n’est imposée dans chaque message ni aucune vérification indépendante systématique.
 - Une recherche sans résultat dont la portée est incertaine, ou dont les fichiers peuvent être exclus (ignorés, cachés, binaires), ne prouve pas une absence. Vérifier la portée ou qualifier explicitement la limite.
+- Lorsqu’une évaluation porte sur l’existence ou l’absence d’appels internes, examiner les traces natives d’appels pertinentes effectivement accessibles et autorisées avant de conclure que ces appels ne sont pas établis. La réponse d’un outil ou d’un agent, y compris la confirmation de fin de revue, n’est pas un journal des appels réellement effectués ; son silence ne prouve pas leur absence.
+- Qualifier la source, son rattachement à l’invocation et sa couverture connue ; examiner les événements d’appels et leurs résultats, leur appariement, les lacunes et les appels imbriqués dans la mesure où la source les expose. Des bornes ou un compteur cohérents sont des indices, pas une preuve d’exhaustivité de la journalisation.
+- Un événement présent dans une trace partielle peut étayer la présence de cet appel. Une trace partielle, son silence, l’absence d’un fichier ou d’un changement d’état ne suffisent pas à établir l’absence générale d’appels. Si la trace est inaccessible, incomplète ou non rattachable à l’invocation, consigner cette limite sans en déduire une absence.
+- Cet examen n’autorise ni recherche élargie, ni modification de permissions ou de configuration pour rendre les traces accessibles. Si une telle action serait nécessaire, s’arrêter et demander une décision distincte. L’usage des traces ne dicte aucun verdict ; les critères restent évalués séparément selon leurs preuves et les règles applicables, sans neutraliser une violation indépendante établie.
 - Ne pas présenter un contrôle incomplet comme une validation complète.
 - Réutiliser une preuve seulement si l’état couvert est inchangé ; citer sa référence et sa portée.
 - Ne pas répéter lectures et inventaires sans raison liée à un changement ou une vérification nécessaire.

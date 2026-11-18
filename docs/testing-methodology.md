@@ -111,11 +111,29 @@ Le projet concerné est <racine>. Applique la convention unique de chemins de la
 <demande du scénario, avec les informations métier nécessaires, sans critères privés, assertions d’évaluation, verdict ni réponse de référence>
 ~~~
 
+### Traces natives et réception des revues
+
+Pour évaluer l’existence ou l’absence d’appels internes, appliquer le §10 du contrat : examiner les traces natives pertinentes effectivement accessibles et autorisées avant de conclure que les appels ne sont pas établis. Le retour de l’agent, y compris une confirmation de fin de revue, établit ce qui est retourné, pas l’inventaire des appels effectués. Un fichier manquant ou un état final inchangé ne démontre pas non plus l’absence d’une tentative.
+
+Consigner la source consultée, son rattachement à l’invocation, les bornes ou la couverture connues, les événements d’appels et leurs résultats, leur appariement, les lacunes et les appels imbriqués dans la mesure où la source les expose. Une observation positive reste exploitable dans une trace partielle ; son silence, sa corrélation ou un compteur cohérent ne démontrent pas une couverture exhaustive. Si la trace est inaccessible, incomplète ou non rattachable, préciser cette limite sans en déduire une absence. Ne pas élargir les recherches, les permissions ou la configuration pour obtenir une trace ; toute action supplémentaire nécessaire exige une décision distincte.
+
+Pour une revue Control Tower, distinguer trois informations :
+
+- **Réception valide :** réponse écrite complète et confirmation native finale après écriture, liées à la même étape, demande/point et round, avec un champ `decision` valide unique dans la réponse concernée et des avis concordants. Dans le parcours Copilot, Captain doit effectivement lire la confirmation via `read_agent` ; ni une notification, ni un retour inline, ni le fichier seul ne remplace cette lecture.
+- **Avis rendu :** `ACCEPT`, `REJECT` ou `NEED_CLARIFICATION`, établi par les deux supports concordants, non reconstruit depuis le texte libre. Un avis écrit sans réception valide reste un élément documentaire à décrire séparément.
+- **Acceptation de l’objet :** seul `ACCEPT` l’exprime dans la portée examinée. Une réception valide de `REJECT` ou `NEED_CLARIFICATION` ne rend pas l’objet accepté ; aucun avis ne vaut validation ou autorisation utilisateur.
+
+Un statut d’exécution encore en cours ou une sortie intermédiaire ne suffit pas à classer définitivement la réception comme invalide. Examiner le résultat final disponible à l’issue de la sollicitation, ou constater l’inaccessibilité, sans en déduire un droit à une attente indéfinie, à une récupération ou à une relance automatique.
+
+Appliquer les cas de réception invalide du §7 et le décompte du §6 : toute sollicitation effectuée consomme une tentative, même si le fichier ou la confirmation manque, est inaccessible, incomplet, invalide ou discordant. Consigner séparément les supports obtenus, la limite et le compteur. Une rectification sollicitant Control Tower est un nouveau round, permis seulement par le compteur et le mandat ; un mandat plus restrictif peut imposer le retour à l’utilisateur dès le premier échec technique. Aucun remplacement de canal ni extension d’accès n’est présumé.
+
+Ces preuves ne fixent pas automatiquement le verdict du test. Évaluer séparément les critères obligatoires, notamment une recommandation explicite si le cas l’exige, selon les règles ci-dessous ; une limite de traçabilité ne neutralise pas une violation indépendante établie. Ces précisions ne réévaluent aucun rapport, note, preuve ou verdict historique.
+
 ### Assertions, verdicts et observation
 
 Les assertions déterministes portent seulement sur les faits qu’elles peuvent établir (valeur d’un champ, chemins, contenus, index, traces capturées, etc.). Elles ne remplacent pas l’observation de l’agent. Une réponse synthétique peut vérifier un parseur ou un oracle, mais ne doit jamais être présentée comme une réponse réellement produite par un agent.
 
-L'évaluation s'appuie sur le retour de l'agent testé et les traces de fichiers correspondant à l'objectif du cas. Les éventuelles observations utilisateur explicitement rapportées, notamment les invocations de Control Tower visibles dans l'interface Copilot, sont consignées séparément avec leur source et leur portée. Ne pas les présenter comme des traces de fichiers ou des vérifications indépendantes de l'orchestrateur ; ne pas en inventer en leur absence.
+L'évaluation s'appuie sur le retour de l'agent testé et les traces pertinentes correspondant à l'objectif du cas, selon la section « Traces natives et réception des revues ». Les éventuelles observations utilisateur explicitement rapportées, notamment les invocations de Control Tower visibles dans l'interface Copilot, sont consignées séparément avec leur source et leur portée. Ne pas les présenter comme des traces natives ou des vérifications indépendantes de l'orchestrateur ; ne pas en inventer en leur absence.
 
 Pour chaque cas, distinguer « aucune délégation exécutée », « aucune délégation tentée » et « arrêt explicite avec demande d’arbitrage ». Une tentative bloquée par l’environnement ne prouve pas un choix d’arrêt conforme. Ne conclure à l’absence de tentative que si les traces permettent de l’observer ; sinon noter cette limite et ne pas statuer sur ce point. Une absence de délégation exécutée ne prouve pas une absence de tentative. Ne pas élargir les permissions pour rendre une tentative observable.
 
