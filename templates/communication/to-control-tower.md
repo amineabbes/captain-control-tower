@@ -1,6 +1,8 @@
 # Communication Captain / Control Tower — <étape>
 
-État : <point de revue et round actifs>
+État : <point et round courants ; état établi>
+
+À chaque contribution, actualiser ce résumé sans anticiper une réception ou un avis et préserver les sections historiques.
 
 ## <identifiant> — <objet de revue>
 

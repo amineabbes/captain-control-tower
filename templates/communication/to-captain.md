@@ -1,5 +1,9 @@
 # Réponse Control Tower — <étape>
 
+État : <point et round courants ; avis établi>
+
+À chaque contribution, actualiser ce résumé sans anticiper une réception ou un avis et préserver les sections historiques.
+
 ## <identifiant> — <objet de revue>
 
 - Étape : <identifiant>
@@ -11,7 +15,7 @@
 - Round : <1/2 ou 2/2 ; compteur propre à ce point>
 - Moment : <cadrage | implémentation | clôture>
 - Origine de la sollicitation : déclarée dans la demande : <…> ; identité exposée par l’environnement : <… | aucune>
-- decision: NEED_CLARIFICATION
+- decision: <à établir>
 
 - Explication et portée :
 - Portée effectivement examinée :
@@ -30,5 +34,7 @@
 - Contrôles non exécutés :
 - Limites de la revue :
 - Résolution des observations précédentes :
+
+Avant d’achever la réponse, remplacer le marqueur par exactement une décision valide : `ACCEPT`, `REJECT` ou `NEED_CLARIFICATION`.
 
 Cet avis ne vaut ni autorisation ni validation utilisateur. Ne pas prétendre avoir exécuté un contrôle.
