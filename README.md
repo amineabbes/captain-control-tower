@@ -4,6 +4,14 @@ Un dispositif de travail multiagent réutilisable avec GitHub Copilot dans VS Co
 
 Ce dépôt documentaire distribue un contrat, des profils d'agents, des modèles et une procédure d'intégration. Le [contrat canonique](.captain/specs/captain-control-tower.md) définit le processus ; ce README en est une porte d'entrée, pas une seconde spécification.
 
+## Version, installation et mise à jour
+
+- **Version annoncée :** consulter le [marqueur](.captain/version.md) et le [guide des versions](.captain/guides/versions.md). La présence du marqueur ne prouve pas qu'un projet est intégralement à jour.
+- **Nouvelle installation :** suivre le [guide d'initialisation et de mise à jour](specs-captain/initialize-project.md).
+- **Projet utilisant déjà Captain :** consulter la section [Mise à jour d'une installation existante](specs-captain/initialize-project.md#mise-à-jour-dune-installation-existante). Ouvrir la [note de migration](.captain/guides/migration.md) depuis une source choisie et la fournir à Captain avant toute écriture : elle décrit le trajet et chaque passage documenté, y compris en présence d'une ancienne arborescence.
+
+L'historique installé dans un projet peut être plus ancien que celui de la source consultée. Rien ici ne lance une recherche de version, une installation ou une migration automatiquement.
+
 ## Rôles et fonctionnement
 
 - **Captain** est l'interlocuteur de l'utilisateur. Il conserve la session principale pendant l'étape, clarifie et spécifie le besoin, réalise les changements autorisés, contrôle le résultat et conduit la documentation et la clôture.

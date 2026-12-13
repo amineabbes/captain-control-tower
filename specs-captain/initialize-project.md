@@ -1,12 +1,15 @@
-# Initialiser Captain / Control Tower dans un projet
+# Initialisation et mise à jour de Captain / Control Tower dans un projet
 
-Cette procédure installe les fichiers distribués par ce dépôt dans un projet cible. Elle ne vaut pas autorisation d’écriture dans ce projet : l’utilisateur doit autoriser le mandat, la racine et les chemins concernés. Le contrat de `.captain/specs/captain-control-tower.md` est la source normative du processus.
+Ce guide distingue une nouvelle installation de la mise à jour d'une installation existante. Il ne vaut pas autorisation d’écriture dans le projet cible : l’utilisateur doit autoriser le mandat, la racine et les chemins concernés. Le contrat de `.captain/specs/captain-control-tower.md` est la source normative du processus.
 
 ## Destinations
 
 | Source distribuée | Destination dans le projet cible |
 |---|---|
 | `.captain/specs/captain-control-tower.md` | `.captain/specs/captain-control-tower.md` |
+| `.captain/version.md` | `.captain/version.md` |
+| `.captain/guides/versions.md` | `.captain/guides/versions.md` |
+| `.captain/guides/migration.md` | `.captain/guides/migration.md` |
 | `.github/copilot-instructions.md` | `.github/copilot-instructions.md` |
 | `.github/agents/captain.agent.md` | `.github/agents/captain.agent.md` |
 | `.github/agents/control-tower.agent.md` | `.github/agents/control-tower.agent.md` |
@@ -23,6 +26,24 @@ Le tableau ci-dessus est la liste positive exhaustive des sources installées : 
 Les modèles de communication installés sont adaptés pour chaque étape sous `.captain/.collab/<identifiant>-<nom-etape>-to-control-tower.md` et `.captain/.collab/<identifiant>-<nom-etape>-to-captain.md`. Le modèle de fiche est copié ou adapté dans l'emplacement durable choisi pour le projet.
 
 Le contrat est la source normative des règles de processus et de la liste d’exclusions Git. Les lignes de `.gitignore` à la racine et dans `.captain/templates/project/.gitignore` sont des copies concrètes de ces exclusions ; les maintenir alignées et les vérifier en revue, sans génération automatique ni dépendance de build.
+
+Le marqueur de version source identifie le lot annoncé, pas l'intégrité du projet cible. N'actualiser le marqueur de la cible qu'après intégration complète et vérifiée du périmètre présenté et accords applicables ; une installation partielle reste signalée comme telle.
+
+## Mise à jour d'une installation existante
+
+L'utilisateur choisit une source identifiable du dispositif et rend ses instructions lisibles à Captain avant toute écriture. Dans son projet, `.captain/version.md` indique la version déclarée ; en son absence et sans autre déclaration, l'installation est considérée comme `0.1.0`, sans présumer son contenu ni sa date. Une déclaration illisible, contradictoire ou inconnue suspend l'opération concernée. Le [guide des versions](../.captain/guides/versions.md) de la source choisie indique les passages documentés ; celui installé localement peut être plus ancien. Aucun accès réseau ou recherche de repli n'est implicite.
+
+Après avoir rendu la source et ses instructions accessibles, l'utilisateur peut demander à Captain :
+
+> Je souhaite mettre à jour le dispositif Captain / Control Tower de ce projet. Identifie la version et l'état réels de l'installation, consulte la note de migration et l'historique fournis, puis présente-moi le trajet complet des passages nécessaires, leurs opérations, chemins, conflits et permissions. Ne modifie rien avant mon accord et arrête-toi si un passage manque ou si l'état est incertain.
+
+Captain inventorie les fichiers du dispositif et les adaptations locales, identifie le trajet complet des passages documentés et propose les opérations exactes avant le premier passage. Une installation partielle, une destination divergente, une source inaccessible, un trajet ambigu ou un passage non documenté suspend la partie concernée. Ne remplacer aucun profil, règle ou donnée locale automatiquement. Une autorisation de consulter une source ne vaut pas autorisation de l'installer.
+
+L'utilisateur consulte la [note de migration](../.captain/guides/migration.md) dans la source choisie et la fournit à Captain **avant migration**. Elle comprend une rubrique par passage, notamment `0.1.0 → 1.0.0`, et précise le prompt, l'inventaire, la comparaison et la revue avant adaptation, la présentation à l'utilisateur et la demande distincte relative aux anciens fichiers. La migration des communications actives reste suspendue lorsqu'une transition conforme n'est pas établie.
+
+## Nouvelle installation
+
+Pour une nouvelle installation, convenir d'abord du mandat et de la racine, puis suivre les étapes « Avant toute écriture », « Intégration et collisions » et « Vérification et reprise » ci-dessous. Les sections sur la boussole et l'utilisation sous Copilot précisent les éléments de ce parcours.
 
 ## Invocation de la boussole
 
