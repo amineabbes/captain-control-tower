@@ -1,5 +1,12 @@
 # Fiche d’étape — <identifiant / nom>
 
+## Résumé du travail
+
+- Objectif : <finalité de l’étape, en termes clairs>
+- Travail réalisé / résultat : <résultats effectivement obtenus à ce jour et limites utiles ; si rien n’est encore réalisé, le dire explicitement>
+
+Garder ce résumé factuel et cumulatif au fil des cycles, en distinguant le réalisé du travail restant ou seulement prévu. Refléter fidèlement les résultats abandonnés ou remplacés. Le résumé ne vaut ni validation ni statut de clôture ; renvoyer aux sections ci-dessous pour les accords, preuves et détails plutôt que les répéter.
+
 ## État synthétique
 
 - Statut : <En cours | À valider | Clôturée>
