@@ -458,7 +458,7 @@ Une mise en œuvre fondée sur ce document doit fournir :
 3. Les entrées, sorties, décisions et conditions d’arrêt des trois validations et du commit facultatif selon le §5.
 4. Les modèles de communication et de fiche d’étape, la conservation durable des preuves, l’archivage et les exclusions Git.
 5. Le suivi des rounds et les conditions d’escalade.
-6. La séparation entre contrat, règles locales, adaptateur Copilot et modèles, avec des références explicites et sans formulations concurrentes. Les modèles de `templates/project/` sont des amorces pour un autre projet et ne deviennent pas les règles locales de ce dépôt.
+6. La séparation entre contrat, règles locales, adaptateur Copilot et modèles, avec des références explicites et sans formulations concurrentes. Les modèles de `.captain/templates/project/` sont des amorces pour un autre projet et ne deviennent pas les règles locales de ce dépôt.
 7. Une procédure d’initialisation qui :
    - distingue un dossier sans dépôt Git d’un dépôt existant, sans jamais initialiser Git automatiquement ;
    - dans un dossier sans dépôt, explique quelles fonctions du dispositif dépendent de Git et demande une décision avant de les utiliser ; elle ne prétend pas fournir un mode complet sans Git ;

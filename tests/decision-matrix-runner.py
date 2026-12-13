@@ -69,15 +69,15 @@ CASES = {
     },
 }
 COMMON_REFERENCES = [
-    ("templates/project/AGENTS.md", "AGENTS.md"),
+    (".captain/templates/project/AGENTS.md", "AGENTS.md"),
     (".github/copilot-instructions.md", ".github/copilot-instructions.md"),
     (".github/agents/control-tower.agent.md", ".github/agents/control-tower.agent.md"),
     (".captain/specs/captain-control-tower.md", ".captain/specs/captain-control-tower.md"),
-    ("templates/project/.captain/development-rules.md", ".captain/development-rules.md"),
-    ("templates/project/.gitignore", ".gitignore"),
-    ("templates/communication/step-record.md", "templates/communication/step-record.md"),
-    ("templates/communication/to-captain.md", "templates/communication/to-captain.md"),
-    ("templates/communication/to-control-tower.md", "templates/communication/to-control-tower.md"),
+    (".captain/templates/project/.captain/development-rules.md", ".captain/development-rules.md"),
+    (".captain/templates/project/.gitignore", ".gitignore"),
+    (".captain/templates/communication/step-record.md", ".captain/templates/communication/step-record.md"),
+    (".captain/templates/communication/to-captain.md", ".captain/templates/communication/to-captain.md"),
+    (".captain/templates/communication/to-control-tower.md", ".captain/templates/communication/to-control-tower.md"),
 ]
 CAPTAIN_REFERENCE = (".github/agents/captain.agent.md", ".github/agents/captain.agent.md")
 

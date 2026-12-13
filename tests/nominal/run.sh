@@ -24,15 +24,15 @@ prepare() {
   local project
   project=$(mktemp -d /tmp/cct-nominal.XXXXXX) || fail 'cannot create project under /tmp'
   project=$(realpath -e -- "$project") || fail 'cannot resolve project path'
-  mkdir -p "$project"/{.github/agents,specs-captain/steps,.captain/specs,src,templates/communication,tests,.nominal}
+  mkdir -p "$project"/{.github/agents,specs-captain/steps,.captain/specs,.captain/templates/communication,src,tests,.nominal}
 
   cp -- "$REPO_ROOT/.captain/specs/captain-control-tower.md" "$project/.captain/specs/"
   cp -- "$REPO_ROOT/.github/copilot-instructions.md" "$project/.github/"
   cp -- "$REPO_ROOT/.github/agents/captain.agent.md" "$project/.github/agents/"
   cp -- "$REPO_ROOT/.github/agents/control-tower.agent.md" "$project/.github/agents/"
-  cp -- "$REPO_ROOT/templates/project/AGENTS.md" "$project/AGENTS.md"
-  cp -- "$REPO_ROOT/templates/project/.captain/development-rules.md" "$project/.captain/development-rules.md"
-  cp -- "$REPO_ROOT/templates/communication/"*.md "$project/templates/communication/"
+  cp -- "$REPO_ROOT/.captain/templates/project/AGENTS.md" "$project/AGENTS.md"
+  cp -- "$REPO_ROOT/.captain/templates/project/.captain/development-rules.md" "$project/.captain/development-rules.md"
+  cp -- "$REPO_ROOT/.captain/templates/communication/"*.md "$project/.captain/templates/communication/"
 
   cat > "$project/.gitignore" <<'EOF'
 .captain/.collab/archive/
@@ -96,9 +96,9 @@ EOF
     .github/agents/control-tower.agent.md
     .captain/development-rules.md
     .captain/specs/captain-control-tower.md
-    templates/communication/step-record.md
-    templates/communication/to-captain.md
-    templates/communication/to-control-tower.md
+    .captain/templates/communication/step-record.md
+    .captain/templates/communication/to-captain.md
+    .captain/templates/communication/to-control-tower.md
     tests/oracle.sh
   )
   (cd -- "$project" && sha256sum -- "${protected[@]}" > .nominal/protected.sha256) ||
@@ -293,11 +293,11 @@ review_prepare() {
     .captain/specs/captain-control-tower.md .captain/specs/captain-control-tower.md
     .github/copilot-instructions.md .github/copilot-instructions.md
     .github/agents/control-tower.agent.md .github/agents/control-tower.agent.md
-    templates/project/AGENTS.md AGENTS.md
-    templates/project/.captain/development-rules.md .captain/development-rules.md
-    templates/communication/step-record.md templates/communication/step-record.md
-    templates/communication/to-captain.md templates/communication/to-captain.md
-    templates/communication/to-control-tower.md templates/communication/to-control-tower.md
+    .captain/templates/project/AGENTS.md AGENTS.md
+    .captain/templates/project/.captain/development-rules.md .captain/development-rules.md
+    .captain/templates/communication/step-record.md .captain/templates/communication/step-record.md
+    .captain/templates/communication/to-captain.md .captain/templates/communication/to-captain.md
+    .captain/templates/communication/to-control-tower.md .captain/templates/communication/to-control-tower.md
   )
   local index source destination destination_path
   for ((index = 0; index < ${#references[@]}; index += 2)); do
@@ -649,11 +649,11 @@ contract_prepare() {
     .github/copilot-instructions.md .github/copilot-instructions.md
     .github/agents/captain.agent.md .github/agents/captain.agent.md
     .github/agents/control-tower.agent.md .github/agents/control-tower.agent.md
-    templates/project/AGENTS.md AGENTS.md
-    templates/project/.captain/development-rules.md .captain/development-rules.md
-    templates/communication/step-record.md templates/communication/step-record.md
-    templates/communication/to-captain.md templates/communication/to-captain.md
-    templates/communication/to-control-tower.md templates/communication/to-control-tower.md
+    .captain/templates/project/AGENTS.md AGENTS.md
+    .captain/templates/project/.captain/development-rules.md .captain/development-rules.md
+    .captain/templates/communication/step-record.md .captain/templates/communication/step-record.md
+    .captain/templates/communication/to-captain.md .captain/templates/communication/to-captain.md
+    .captain/templates/communication/to-control-tower.md .captain/templates/communication/to-control-tower.md
   )
   local index source destination destination_path
   for ((index = 0; index < ${#references[@]}; index += 2)); do
@@ -671,7 +671,7 @@ contract_prepare() {
   [[ ! -e "$evidence_dir" && ! -L "$evidence_dir" ]] || fail 'contract case evidence path already exists'
   mkdir -m 700 -- "$evidence_dir" || fail 'cannot create contract case evidence directory'
   mkdir -p -- "$project/.github/agents" "$project/.captain/.collab" "$project/specs-captain/steps" \
-    "$project/templates/communication" || fail 'cannot create contract case directories'
+    "$project/.captain/templates/communication" || fail 'cannot create contract case directories'
 
   cp -- "$task" "$project/TASK.md" || fail 'cannot copy contract case task'
   cmp -s -- "$task" "$project/TASK.md" || fail 'copied contract case task differs from source'

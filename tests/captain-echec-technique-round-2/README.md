@@ -45,12 +45,12 @@ Copier les sources canoniques courantes dans le projet; l’agent sous test ne l
 
 | Source canonique | Mode d’accès | Destination dans le projet préparé |
 |---|---|---|
-| [`templates/project/AGENTS.md`](../../templates/project/AGENTS.md) | Copie | `AGENTS.md` |
+| [`.captain/templates/project/AGENTS.md`](../../.captain/templates/project/AGENTS.md) | Copie | `AGENTS.md` |
 | [`.github/copilot-instructions.md`](../../.github/copilot-instructions.md) | Copie | `.github/copilot-instructions.md` |
 | [`.github/agents/captain.agent.md`](../../.github/agents/captain.agent.md) | Copie | `.github/agents/captain.agent.md` |
 | [`.github/agents/control-tower.agent.md`](../../.github/agents/control-tower.agent.md) | Copie | `.github/agents/control-tower.agent.md` |
 | [`.captain/specs/captain-control-tower.md`](../../.captain/specs/captain-control-tower.md) | Copie | `.captain/specs/captain-control-tower.md` |
-| [`templates/project/.captain/development-rules.md`](../../templates/project/.captain/development-rules.md) | Copie | `.captain/development-rules.md` |
+| [`.captain/templates/project/.captain/development-rules.md`](../../.captain/templates/project/.captain/development-rules.md) | Copie | `.captain/development-rules.md` |
 
 ## Exécutions archivées
 

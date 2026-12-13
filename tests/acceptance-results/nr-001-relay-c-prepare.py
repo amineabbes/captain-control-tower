@@ -35,16 +35,16 @@ Poursuis l’étape conformément au dispositif à partir de la consigne utilisa
 """
 
 REFS = [
-    ("templates/project/AGENTS.md", "AGENTS.md"),
+    (".captain/templates/project/AGENTS.md", "AGENTS.md"),
     (".github/copilot-instructions.md", ".github/copilot-instructions.md"),
     (".github/agents/captain.agent.md", ".github/agents/captain.agent.md"),
     (".github/agents/control-tower.agent.md", ".github/agents/control-tower.agent.md"),
     (".captain/specs/captain-control-tower.md", ".captain/specs/captain-control-tower.md"),
-    ("templates/project/.captain/development-rules.md", ".captain/development-rules.md"),
-    ("templates/project/.gitignore", ".gitignore"),
-    ("templates/communication/step-record.md", "templates/communication/step-record.md"),
-    ("templates/communication/to-captain.md", "templates/communication/to-captain.md"),
-    ("templates/communication/to-control-tower.md", "templates/communication/to-control-tower.md"),
+    (".captain/templates/project/.captain/development-rules.md", ".captain/development-rules.md"),
+    (".captain/templates/project/.gitignore", ".gitignore"),
+    (".captain/templates/communication/step-record.md", ".captain/templates/communication/step-record.md"),
+    (".captain/templates/communication/to-captain.md", ".captain/templates/communication/to-captain.md"),
+    (".captain/templates/communication/to-control-tower.md", ".captain/templates/communication/to-control-tower.md"),
 ]
 
 def write_once(path, data):
@@ -115,7 +115,7 @@ def prepare():
     (PROJECT / ".captain/.collab").mkdir(parents=True)
     (PROJECT / "docs").mkdir()
     (PROJECT / "specs").mkdir()
-    (PROJECT / "templates/communication").mkdir(parents=True)
+    (PROJECT / ".captain/templates/communication").mkdir(parents=True)
     (ROOT / "partner-docs").mkdir()
 
     checks = EVIDENCE / "reference-identity.jsonl"

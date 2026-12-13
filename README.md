@@ -39,7 +39,7 @@ La conformité documentaire ne prouve pas à elle seule le chargement effectif d
 | --- | --- |
 | [.captain/specs/](.captain/specs/) | Spécification canonique du processus. |
 | [.github/](.github/) | Configuration active du dépôt. Les sources installées sont limitées aux fichiers explicitement listés dans le [guide d'initialisation](specs-captain/initialize-project.md) ; le répertoire n'est pas distribué en bloc. |
-| [templates/](templates/) | [Amorces de projet](templates/project/) à adapter et [modèles de communication et de fiche d'étape](templates/communication/). Ce ne sont pas les règles locales de ce dépôt. |
+| [.captain/templates/](.captain/templates/) | [Amorces de projet](.captain/templates/project/) à adapter et [modèles de communication et de fiche d'étape](.captain/templates/communication/). Ce ne sont pas les règles locales de ce dépôt. Les anciens modèles sous `templates/` sont conservés pendant la transition. |
 | [specs-captain/initialize-project.md](specs-captain/initialize-project.md) | Guide utilisateur décrivant le contenu installé, ses destinations et la procédure d'installation. |
 | [.captain/development-rules.md](.captain/development-rules.md) et [AGENTS.md](AGENTS.md) | Règles internes de contribution et consignes applicables aux travaux dans ce dépôt. Elles ne sont pas les règles copiées dans un projet cible. |
 | [specs-captain/testing-methodology.md](specs-captain/testing-methodology.md), [tests/README.md](tests/README.md), [tests/nominal/](tests/nominal/README.md) et [tests/acceptance-results/](tests/acceptance-results/) | Méthode, catalogue, harnais, scénarios, rapports et preuves de validation internes ; ils ne sont pas nécessaires à l'installation ni à l'utilisation du dispositif. |

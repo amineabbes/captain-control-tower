@@ -11,18 +11,18 @@ Cette procédure installe les fichiers distribués par ce dépôt dans un projet
 | `.github/agents/captain.agent.md` | `.github/agents/captain.agent.md` |
 | `.github/agents/control-tower.agent.md` | `.github/agents/control-tower.agent.md` |
 | `.github/skills/boussole-captain/SKILL.md` | `.github/skills/boussole-captain/SKILL.md` |
-| `templates/project/AGENTS.md` | `AGENTS.md` |
-| `templates/project/.captain/development-rules.md` | `.captain/development-rules.md` |
-| règles de `templates/project/.gitignore` | `.gitignore` |
-| `templates/communication/to-control-tower.md` | `templates/communication/to-control-tower.md` |
-| `templates/communication/to-captain.md` | `templates/communication/to-captain.md` |
-| `templates/communication/step-record.md` | `templates/communication/step-record.md` |
+| `.captain/templates/project/AGENTS.md` | `AGENTS.md` |
+| `.captain/templates/project/.captain/development-rules.md` | `.captain/development-rules.md` |
+| règles de `.captain/templates/project/.gitignore` | `.gitignore` |
+| `.captain/templates/communication/to-control-tower.md` | `.captain/templates/communication/to-control-tower.md` |
+| `.captain/templates/communication/to-captain.md` | `.captain/templates/communication/to-captain.md` |
+| `.captain/templates/communication/step-record.md` | `.captain/templates/communication/step-record.md` |
 
-Le tableau ci-dessus est la liste positive exhaustive des sources installées : aucun répertoire n’est copié en bloc et la présence d’un fichier dans un répertoire listé ne l’ajoute pas à l’installation. Les fichiers sous `templates/project/` sont des amorces à adapter ; ils ne remplacent pas les règles propres au projet cible. En particulier, `.captain/development-rules.md` dans le projet cible provient de `templates/project/.captain/development-rules.md` et ne correspond pas aux règles internes de ce dépôt.
+Le tableau ci-dessus est la liste positive exhaustive des sources installées : aucun répertoire n’est copié en bloc et la présence d’un fichier dans un répertoire listé ne l’ajoute pas à l’installation. Les fichiers sous `.captain/templates/project/` sont des amorces à adapter ; ils ne remplacent pas les règles propres au projet cible. En particulier, `.captain/development-rules.md` dans le projet cible provient de `.captain/templates/project/.captain/development-rules.md` et ne correspond pas aux règles internes de ce dépôt.
 
 Les modèles de communication installés sont adaptés pour chaque étape sous `.captain/.collab/<identifiant>-<nom-etape>-to-control-tower.md` et `.captain/.collab/<identifiant>-<nom-etape>-to-captain.md`. Le modèle de fiche est copié ou adapté dans l'emplacement durable choisi pour le projet.
 
-Le contrat est la source normative des règles de processus et de la liste d’exclusions Git. Les lignes de `.gitignore` à la racine et dans `templates/project/.gitignore` sont des copies concrètes de ces exclusions ; les maintenir alignées et les vérifier en revue, sans génération automatique ni dépendance de build.
+Le contrat est la source normative des règles de processus et de la liste d’exclusions Git. Les lignes de `.gitignore` à la racine et dans `.captain/templates/project/.gitignore` sont des copies concrètes de ces exclusions ; les maintenir alignées et les vérifier en revue, sans génération automatique ni dépendance de build.
 
 ## Invocation de la boussole
 
@@ -84,6 +84,7 @@ Le parcours d'installation reste la liste positive ci-dessus, sous réserve d'un
 - Si une installation est partielle, incompatible ou interrompue, dresser l’inventaire des fichiers installés, manquants et en conflit. Suspendre les opérations concernées jusqu’à validation utilisateur de la résolution. Ne pas nettoyer ni revenir en arrière automatiquement.
 - Pour `AGENTS.md`, `.github/copilot-instructions.md`, les agents, le contrat et les règles locales existants, proposer une intégration qui conserve les règles et changements du projet. Aucune source n’a de priorité implicite permettant d’effacer l’autre ; appliquer le contrat sans affaiblir les règles plus restrictives.
 - Pour une installation utilisant les anciens chemins `specs/`, `docs/development-rules.md` ou `.collab/`, inventorier les fichiers du dispositif, les communications, les archives et leur suivi Git, puis proposer les opérations et chemins exacts avant toute migration. Préserver les preuves historiques et les données du projet ; ne pas déplacer en bloc ses propres répertoires `specs/` ou `docs/`. En cas de collision, d'installation partielle ou de référence de session incompatible, suspendre l'opération concernée jusqu'à résolution autorisée.
+- Pour des modèles de communication installés sous l'ancien chemin `templates/communication/`, inventorier les anciens fichiers et les destinations `.captain/templates/communication/`, leurs modifications et références actives. Comparer les contenus, signaler toute collision ou installation partielle et proposer une intégration précise pour chaque destination ; suspendre l'opération concernée jusqu'à accord. Préserver les anciens fichiers et les données existantes : aucune suppression, archive ou migration automatique n'est autorisée par cette procédure.
 - Pour un `.gitignore` existant, conserver son contenu et ajouter uniquement les exclusions approuvées qui manquent. Ne jamais remplacer ou réécrire ce fichier. Signaler toute règle existante (y compris règle plus profonde ou négation) qui empêche le comportement attendu ; suspendre l’ajout concerné jusqu’à décision utilisateur. Une exclusion ne retire pas du suivi les fichiers déjà suivis.
 - Les exclusions proposées par défaut sont ciblées :
 

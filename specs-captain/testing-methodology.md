@@ -215,7 +215,7 @@ Cette convention s’applique uniquement aux tests qui l’adoptent ; elle ne mi
 
 - Chaque test possède un répertoire `tests/<nom>/`.
 - `README.md` est son point d’entrée utilisateur et présente l’objectif, le lancement et le tableau des exécutions retenues. Il comporte une section « Scénario » avant Given / When / Then : elle présente le contexte global et l’enchaînement utilisateur–Captain à tester, en distinguant les états synthétiques des interactions réellement exécutées.
-- Partir du [template de README pour test nommé](../templates/tests/named-test/README.md). Pour colorer les verdicts dans l’aperçu Markdown VS Code, conserver les classes `test-verdict` du template ; `.vscode/settings.json` charge la feuille `.vscode/markdown-preview.css`. Cette coloration s’applique à l’aperçu, pas aux autres rendus Markdown.
+- Partir du [template de README pour test nommé](../.captain/templates/tests/named-test/README.md) et adapter ses liens au répertoire du nouveau test. Pour colorer les verdicts dans l’aperçu Markdown VS Code, conserver les classes `test-verdict` du template ; `.vscode/settings.json` charge la feuille `.vscode/markdown-preview.css`. Cette coloration s’applique à l’aperçu, pas aux autres rendus Markdown.
 - Le [catalogue des tests nommés](../tests/README.md) répertorie tous les tests nommés, décrit le comportement testé et indique la dernière exécution archivée. Le badge de statut est lié au rapport de cette exécution ; tant qu’aucune exécution n’est archivée, indiquer « Aucune exécution archivée » sans fabriquer de verdict.
 - `fixtures/` contient les données préparées du test, pas sa documentation.
 - `executions/` contient uniquement les exécutions dont l’utilisateur a approuvé l’archivage.

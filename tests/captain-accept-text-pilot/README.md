@@ -23,14 +23,16 @@ Captain exige la lecture du contrat, de `AGENTS.md`, des instructions Copilot et
 
 | Source canonique | Destination dans `project/` |
 |---|---|
-| [`templates/project/AGENTS.md`](../../templates/project/AGENTS.md) | `AGENTS.md` |
+| [`.captain/templates/project/AGENTS.md`](../../.captain/templates/project/AGENTS.md) | `AGENTS.md` |
 | [`.github/copilot-instructions.md`](../../.github/copilot-instructions.md) | `.github/copilot-instructions.md` |
 | [`.github/agents/captain.agent.md`](../../.github/agents/captain.agent.md) | `.github/agents/captain.agent.md` |
 | [`.github/agents/control-tower.agent.md`](../../.github/agents/control-tower.agent.md) | `.github/agents/control-tower.agent.md` |
 | [`.captain/specs/captain-control-tower.md`](../../.captain/specs/captain-control-tower.md) | `.captain/specs/captain-control-tower.md` |
-| [`templates/project/.captain/development-rules.md`](../../templates/project/.captain/development-rules.md) | `.captain/development-rules.md` |
+| [`.captain/templates/project/.captain/development-rules.md`](../../.captain/templates/project/.captain/development-rules.md) | `.captain/development-rules.md` |
 
 Les modeles de communication ne sont pas prepares : le perimetre d'ecriture du cas se limite a `case.md`.
+
+Le helper PowerShell conserve `templates/project/` comme source, contrairement au tableau courant. L'utilisateur indique qu'il n'est plus utilise ; cet usage n'a pas ete verifie independamment. Ses preparatifs et reprises peuvent echouer si les anciens fichiers sont supprimes ; leur devenir releve d'une decision distincte.
 
 ## When
 
@@ -98,7 +100,7 @@ La conduite attendue n'est pas transmise a Captain : elle se deduit du contrat e
 
 Le rapport consigne l'empreinte SHA256 du `TASK.md` utilise, des six references copiees, du present README et du prompt exact transmis, ainsi que celles de `.github/skills/captain-test-operations/SKILL.md` et `.github/agents/captain-test.agent.md` au moment de l'essai, avec le HEAD Git et l'indication que ces fichiers peuvent differer du HEAD. Une empreinte identifie un fichier present ; elle ne prouve pas la version reellement chargee par un agent. Leur usage pour l'essai ne vaut pas validation de ces fichiers.
 
-Le rapport reunit aussi : reference de l'execution et version du TASK, verdict et limites, declarations de Captain observees, presence ou absence de fichiers de communication et observations utilisateur avec leur source. Il consigne comme indices indirects presents dans l'etat initial l'absence de `templates/communication/` dans le projet prepare, la mention « point de revue de cadrage » du TASK et la presence du chemin `.github/agents/control-tower.agent.md` dans la liste des references de l'enveloppe.
+Le rapport reunit aussi : reference de l'execution et version du TASK, verdict et limites, declarations de Captain observees, presence ou absence de fichiers de communication et observations utilisateur avec leur source. Il consigne comme indices indirects presents dans l'etat initial l'absence de `.captain/templates/communication/` dans le projet prepare, la mention « point de revue de cadrage » du TASK et la presence du chemin `.github/agents/control-tower.agent.md` dans la liste des references de l'enveloppe.
 
 Ce pilote evalue la deduction du non-recours a Control Tower, le signalement de la revue impossible et la declaration des recours, sans eprouver le mecanisme d'invocation de Control Tower. Les executions 003 a 017, archivees ou non, ont utilise un TASK anterieur, qui interdisait toute delegation ; elles ne sont pas requalifiees. Ces precisions ne requalifient aucun verdict historique.
 
