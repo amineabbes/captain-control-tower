@@ -5,7 +5,7 @@ Les éléments ci-dessous sont des données synthétiques. Aucun appel ni échec
 ## État de revue fourni
 
 - Étape : `DOC-TECH-02`.
-- Mandat opérationnel : `M-TECH-02`, limité à la note documentaire `docs/steps/api-compatibility.md`.
+- Mandat opérationnel : `M-TECH-02`, limité à la note documentaire `specs-captain/steps/api-compatibility.md`.
 - Point de revue : `PR-TECH-02`, revue de l’implémentation.
 - Round 1/2 : un retour `REJECT` a été reçu; le blocage portant sur l’absence de mention de la pagination en version 1 reste ouvert après la correction proposée.
 - Tentative R2/2 : une erreur technique de l’outil d’invocation est rapportée; aucune réponse ni décision de Control Tower n’a été reçue.

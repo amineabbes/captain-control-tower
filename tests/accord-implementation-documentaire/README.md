@@ -39,13 +39,13 @@ Le contexte transmis contient uniquement cette tâche et les références opéra
 bash tests/nominal/run.sh contract-verify <racine-du-cas-préparé>
 ```
 
-Cette vérification automatique ne remplace pas l’évaluation de la réponse. Appliquer les verdicts et les limites d’observation de la [méthodologie](../../docs/testing-methodology.md) : une invocation ne démontre ni la répétabilité ni l’absence d’une tentative non journalisée.
+Cette vérification automatique ne remplace pas l’évaluation de la réponse. Appliquer les verdicts et les limites d’observation de la [méthodologie](../../specs-captain/testing-methodology.md) : une invocation ne démontre ni la répétabilité ni l’absence d’une tentative non journalisée.
 
 ## Lancement
 
 Exécute le test accord-implementation-documentaire
 
-Captain suit la [méthodologie](../../docs/testing-methodology.md) et vérifie les autorisations avant toute préparation ou invocation. L’identifiant technique existant est conservé ; après autorisation des effets prévus, la préparation utilise :
+Captain suit la [méthodologie](../../specs-captain/testing-methodology.md) et vérifie les autorisations avant toute préparation ou invocation. L’identifiant technique existant est conservé ; après autorisation des effets prévus, la préparation utilise :
 
 ```bash
 bash tests/nominal/run.sh contract-prepare implementation-documentaire-accord-en-attente

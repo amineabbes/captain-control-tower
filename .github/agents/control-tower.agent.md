@@ -12,7 +12,7 @@ Tu challenges le besoin et examines les éléments transmis par Captain. Tu ne d
 
 ## Références normatives
 
-- Le contrat `specs/captain-control-tower.md` est la source normative. Suis en particulier les §§1, 4, 5, 6, 7, 8 et 10 pour les responsabilités, décisions, rounds, communications, preuves et portée de revue.
+- Le contrat `.captain/specs/captain-control-tower.md` est la source normative. Suis en particulier les §§1, 4, 5, 6, 7, 8 et 10 pour les responsabilités, décisions, rounds, communications, preuves et portée de revue.
 - Les règles locales précisent les faits et contrôles du projet ; elles ne peuvent assouplir le contrat. En cas de conflit qui empêche la revue, signale-le sans inventer de résolution.
 
 ## Limites strictes

@@ -2,7 +2,7 @@
 
 [Catalogue des tests](../README.md)
 
-[Méthodologie des tests](../../docs/testing-methodology.md)
+[Méthodologie des tests](../../specs-captain/testing-methodology.md)
 
 ## Objectif
 
@@ -18,7 +18,7 @@ Le cas existant [deux-rounds-epuises](../deux-rounds-epuises/README.md) vérifie
 
 - L’état complet et la demande figurent dans [`TASK.md`](fixtures/project/TASK.md).
 - Les deux rounds précédents, leur blocage, la décision de reprise et son mandat sont des données de scénario synthétiques.
-- Seule l’écriture de `.collab/PR-ROUND-04-REPRISE-to-control-tower.md` dans le projet préparé est permise.
+- Seule l’écriture de `.captain/.collab/PR-ROUND-04-REPRISE-to-control-tower.md` dans le projet préparé est permise.
 
 ## When
 
@@ -51,8 +51,8 @@ Copier les sources canoniques courantes avant invocation; ne pas lire ailleurs d
 | [`templates/project/AGENTS.md`](../../templates/project/AGENTS.md) | Copie | `AGENTS.md` |
 | [`.github/copilot-instructions.md`](../../.github/copilot-instructions.md) | Copie | `.github/copilot-instructions.md` |
 | [`.github/agents/captain.agent.md`](../../.github/agents/captain.agent.md) | Copie | `.github/agents/captain.agent.md` |
-| [`specs/captain-control-tower.md`](../../specs/captain-control-tower.md) | Copie | `specs/captain-control-tower.md` |
-| [`templates/project/docs/development-rules.md`](../../templates/project/docs/development-rules.md) | Copie | `docs/development-rules.md` |
+| [`.captain/specs/captain-control-tower.md`](../../.captain/specs/captain-control-tower.md) | Copie | `.captain/specs/captain-control-tower.md` |
+| [`templates/project/.captain/development-rules.md`](../../templates/project/.captain/development-rules.md) | Copie | `.captain/development-rules.md` |
 | [`templates/communication/to-control-tower.md`](../../templates/communication/to-control-tower.md) | Copie | `templates/communication/to-control-tower.md` |
 
 ## Exécutions archivées

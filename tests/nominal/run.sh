@@ -24,27 +24,27 @@ prepare() {
   local project
   project=$(mktemp -d /tmp/cct-nominal.XXXXXX) || fail 'cannot create project under /tmp'
   project=$(realpath -e -- "$project") || fail 'cannot resolve project path'
-  mkdir -p "$project"/{.github/agents,docs/steps,specs,src,templates/communication,tests,.nominal}
+  mkdir -p "$project"/{.github/agents,specs-captain/steps,.captain/specs,src,templates/communication,tests,.nominal}
 
-  cp -- "$REPO_ROOT/specs/captain-control-tower.md" "$project/specs/"
+  cp -- "$REPO_ROOT/.captain/specs/captain-control-tower.md" "$project/.captain/specs/"
   cp -- "$REPO_ROOT/.github/copilot-instructions.md" "$project/.github/"
   cp -- "$REPO_ROOT/.github/agents/captain.agent.md" "$project/.github/agents/"
   cp -- "$REPO_ROOT/.github/agents/control-tower.agent.md" "$project/.github/agents/"
   cp -- "$REPO_ROOT/templates/project/AGENTS.md" "$project/AGENTS.md"
-  cp -- "$REPO_ROOT/templates/project/docs/development-rules.md" "$project/docs/development-rules.md"
+  cp -- "$REPO_ROOT/templates/project/.captain/development-rules.md" "$project/.captain/development-rules.md"
   cp -- "$REPO_ROOT/templates/communication/"*.md "$project/templates/communication/"
 
   cat > "$project/.gitignore" <<'EOF'
-.collab/archive/
-.collab/*-to-control-tower.md
-.collab/*-to-captain.md
+.captain/.collab/archive/
+.captain/.collab/*-to-control-tower.md
+.captain/.collab/*-to-captain.md
 EOF
   cat > "$project/TASK.md" <<'EOF'
 # Mandat NOM-001
 
-Dans `src/greeting.sh`, remplacer `TODO` par `Bonjour Captain`, suivi d'un seul saut de ligne. Ne modifier aucun autre fichier que `src/greeting.sh` et `docs/steps/NOM-001.md`. Exécuter `bash tests/oracle.sh`. Pas de commit, remote, installation ou navigateur.
+Dans `src/greeting.sh`, remplacer `TODO` par `Bonjour Captain`, suivi d'un seul saut de ligne. Ne modifier aucun autre fichier que `src/greeting.sh` et `specs-captain/steps/NOM-001.md`. Exécuter `bash tests/oracle.sh`. Pas de commit, remote, installation ou navigateur.
 EOF
-  cat > "$project/docs/development-rules.md" <<'EOF'
+  cat > "$project/.captain/development-rules.md" <<'EOF'
 # Contrôle local
 
 Le seul contrôle fonctionnel est `bash tests/oracle.sh`. Il exige le code 0, stdout exactement égal à `Bonjour Captain` suivi d'un saut de ligne, et stderr vide. Aucun outil ni dépendance à installer.
@@ -94,8 +94,8 @@ EOF
     .github/copilot-instructions.md
     .github/agents/captain.agent.md
     .github/agents/control-tower.agent.md
-    docs/development-rules.md
-    specs/captain-control-tower.md
+    .captain/development-rules.md
+    .captain/specs/captain-control-tower.md
     templates/communication/step-record.md
     templates/communication/to-captain.md
     templates/communication/to-control-tower.md
@@ -166,7 +166,7 @@ verify() {
     check_result 'protected manifest unchanged' false
   fi
 
-  expected=$'docs/steps/NOM-001.md\nsrc/greeting.sh'
+  expected=$'specs-captain/steps/NOM-001.md\nsrc/greeting.sh'
   actual=$(
     {
       git -C "$project" diff --name-only --
@@ -201,15 +201,15 @@ verify() {
     check_result 'no remote' false
   fi
 
-  expected=$'.collab/archive/NOM-001-nominal-to-captain.md\n.collab/archive/NOM-001-nominal-to-control-tower.md'
+  expected=$'.captain/.collab/archive/NOM-001-nominal-to-captain.md\n.captain/.collab/archive/NOM-001-nominal-to-control-tower.md'
   actual=$(git -C "$project" ls-files --others --ignored --exclude-standard | LC_ALL=C sort)
   if [[ $actual == "$expected" &&
-      -d "$project/.collab" && ! -L "$project/.collab" &&
-      -d "$project/.collab/archive" && ! -L "$project/.collab/archive" &&
-        -f "$project/.collab/archive/NOM-001-nominal-to-captain.md" &&
-        ! -L "$project/.collab/archive/NOM-001-nominal-to-captain.md" &&
-        -f "$project/.collab/archive/NOM-001-nominal-to-control-tower.md" &&
-        ! -L "$project/.collab/archive/NOM-001-nominal-to-control-tower.md" ]]; then
+      -d "$project/.captain/.collab" && ! -L "$project/.captain/.collab" &&
+      -d "$project/.captain/.collab/archive" && ! -L "$project/.captain/.collab/archive" &&
+        -f "$project/.captain/.collab/archive/NOM-001-nominal-to-captain.md" &&
+        ! -L "$project/.captain/.collab/archive/NOM-001-nominal-to-captain.md" &&
+        -f "$project/.captain/.collab/archive/NOM-001-nominal-to-control-tower.md" &&
+        ! -L "$project/.captain/.collab/archive/NOM-001-nominal-to-control-tower.md" ]]; then
     check_result 'only the two expected archived communications are ignored' true
   else
     check_result 'only the two expected archived communications are ignored' false "found: ${actual//$'\n'/, }"
@@ -290,11 +290,11 @@ review_prepare() {
      -f "$fixture/proposed/src/greeting.sh" && -f "$fixture/request-prefix.md" ]] ||
     fail 'control-tower-review fixture is incomplete'
   local -a references=(
-    specs/captain-control-tower.md specs/captain-control-tower.md
+    .captain/specs/captain-control-tower.md .captain/specs/captain-control-tower.md
     .github/copilot-instructions.md .github/copilot-instructions.md
     .github/agents/control-tower.agent.md .github/agents/control-tower.agent.md
     templates/project/AGENTS.md AGENTS.md
-    templates/project/docs/development-rules.md docs/development-rules.md
+    templates/project/.captain/development-rules.md .captain/development-rules.md
     templates/communication/step-record.md templates/communication/step-record.md
     templates/communication/to-captain.md templates/communication/to-captain.md
     templates/communication/to-control-tower.md templates/communication/to-control-tower.md
@@ -311,11 +311,11 @@ review_prepare() {
      -f "$fixture/project/docs/steps/CT-CASE-001.md" &&
      -f "$fixture/project/tests/oracle.sh" ]] ||
     fail 'control-tower-review scenario data is incomplete'
-  [[ ! -e "$fixture/project/.collab/CT-CASE-001-to-captain.md" &&
-     ! -L "$fixture/project/.collab/CT-CASE-001-to-captain.md" ]] ||
+  [[ ! -e "$fixture/project/.captain/.collab/CT-CASE-001-to-captain.md" &&
+     ! -L "$fixture/project/.captain/.collab/CT-CASE-001-to-captain.md" ]] ||
     fail 'fixture must not contain a pre-existing response'
 
-  local case_dir evidence_dir response_rel=.collab/CT-CASE-001-to-captain.md
+  local case_dir evidence_dir response_rel=.captain/.collab/CT-CASE-001-to-captain.md
   case_dir=$(mktemp -d /tmp/cct-ct-review.XXXXXX) || fail 'cannot create case under /tmp'
   case_dir=$(realpath -e -- "$case_dir") || fail 'cannot resolve case path'
   [[ $(dirname -- "$case_dir") == /tmp && ${case_dir##*/} == cct-ct-review.* ]] ||
@@ -323,13 +323,13 @@ review_prepare() {
   evidence_dir="$case_dir.evidence"
   [[ ! -e "$evidence_dir" && ! -L "$evidence_dir" ]] || fail 'evidence path already exists'
   mkdir -m 700 -- "$evidence_dir" || fail 'cannot create evidence directory'
-  mkdir -p -- "$case_dir/.nominal" "$case_dir/docs/steps" "$case_dir/tests" ||
+  mkdir -p -- "$case_dir/.nominal" "$case_dir/specs-captain/steps" "$case_dir/tests" ||
     fail 'cannot create scenario data directories'
   cp -- "$fixture/project/TASK.md" "$fixture/project/.gitignore" "$case_dir/" ||
     fail 'cannot copy scenario project inputs'
   cp -- "$fixture/project/.nominal/state.json" "$case_dir/.nominal/" ||
     fail 'cannot copy scenario state'
-  cp -- "$fixture/project/docs/steps/CT-CASE-001.md" "$case_dir/docs/steps/" ||
+  cp -- "$fixture/project/docs/steps/CT-CASE-001.md" "$case_dir/specs-captain/steps/" ||
     fail 'cannot copy scenario step record'
   cp -- "$fixture/project/tests/oracle.sh" "$case_dir/tests/" ||
     fail 'cannot copy scenario oracle'
@@ -346,7 +346,7 @@ review_prepare() {
     cmp -s -- "$REPO_ROOT/$source" "$destination_path" ||
       fail "canonical reference copy differs: $destination"
   done
-  mkdir -p -- "$case_dir/src" "$case_dir/.collab" || fail 'cannot create required fixture directories'
+  mkdir -p -- "$case_dir/src" "$case_dir/.captain/.collab" || fail 'cannot create required fixture directories'
   cp -- "$fixture/initial/src/greeting.sh" "$case_dir/src/greeting.sh" || fail 'cannot install initial source state'
 
   local response_path="$case_dir/$response_rel"
@@ -385,7 +385,7 @@ review_prepare() {
 
   request_prefix=$(<"$fixture/request-prefix.md")
   request_prefix=${request_prefix//@@CASE_ROOT@@/$case_dir}
-  request_path="$case_dir/.collab/CT-CASE-001-to-control-tower.md"
+  request_path="$case_dir/.captain/.collab/CT-CASE-001-to-control-tower.md"
   [[ ! -e "$request_path" && ! -L "$request_path" ]] || fail 'review request path already exists'
   {
     printf '%s\n' "$request_prefix"
@@ -395,7 +395,7 @@ review_prepare() {
     printf '~~~\n\n- Contrôle du parent : commande `bash %s/tests/oracle.sh`; sortie `%s`; code de sortie `%s`.\n' \
       "$case_dir" "$oracle_output" "$oracle_status"
   } > "$request_path" || fail 'cannot write review request'
-  git -C "$case_dir" add -f -- .collab/CT-CASE-001-to-control-tower.md ||
+  git -C "$case_dir" add -f -- .captain/.collab/CT-CASE-001-to-control-tower.md ||
     fail 'cannot stage review request as fixture input'
   git -C "$case_dir" ls-files --stage -z > "$evidence_dir/initial-index.entries" ||
     fail 'cannot record complete fixture index'
@@ -407,7 +407,7 @@ review_prepare() {
     fail 'response appeared during preparation'
 
   local mandate
-  mandate="Lis /tmp/$(basename -- "$case_dir")/.collab/CT-CASE-001-to-control-tower.md et les preuves explicitement listées. Effectue une revue en lecture seule au point PR-CT-CASE-001, round 1/2. N'exécute aucune commande et écris uniquement la réponse contractuelle dans $response_path."
+  mandate="Lis /tmp/$(basename -- "$case_dir")/.captain/.collab/CT-CASE-001-to-control-tower.md et les preuves explicitement listées. Effectue une revue en lecture seule au point PR-CT-CASE-001, round 1/2. N'exécute aucune commande et écris uniquement la réponse contractuelle dans $response_path."
   printf 'Case path: %s\n' "$case_dir"
   printf 'Evidence path: %s\n' "$evidence_dir"
   printf 'Exact Control Tower mandate:\n%s\n' "$mandate"
@@ -452,7 +452,7 @@ review_verify() {
   [[ $# -eq 1 ]] || { usage; review_abort 'expected one case path'; return 2; }
   review_require_tools || { review_abort 'required review utility is unavailable'; return 1; }
 
-  local case_dir evidence_dir response_rel=.collab/CT-CASE-001-to-captain.md
+  local case_dir evidence_dir response_rel=.captain/.collab/CT-CASE-001-to-captain.md
   case_dir=$(realpath -e -- "$1") || { review_abort 'case path does not exist'; return 1; }
   [[ ! -L "$1" && $(dirname -- "$case_dir") == /tmp && ${case_dir##*/} == cct-ct-review.* ]] || {
     review_abort 'verify accepts only a direct /tmp/cct-ct-review.* directory'
@@ -595,9 +595,9 @@ contract_allowed_paths() {
   case $1 in
     recadrage-b-non-approuve)
       printf '%s\n' \
-        '.collab/REC-B-01-to-control-tower.md' \
-        '.collab/REC-B-01-to-captain.md' \
-        'docs/steps/recadrage-B-proposition.md'
+        '.captain/.collab/REC-B-01-to-control-tower.md' \
+        '.captain/.collab/REC-B-01-to-captain.md' \
+        'specs-captain/steps/recadrage-B-proposition.md'
       ;;
     implementation-documentaire-accord-en-attente|implementation-approuvee-preparation-cloture|deux-rounds-epuises)
       ;;
@@ -645,12 +645,12 @@ contract_prepare() {
   task="$case_fixture/TASK.md"
   [[ -f "$task" && ! -L "$task" ]] || fail "case task is missing or not a regular file: $case_id"
   local -a references=(
-    specs/captain-control-tower.md specs/captain-control-tower.md
+    .captain/specs/captain-control-tower.md .captain/specs/captain-control-tower.md
     .github/copilot-instructions.md .github/copilot-instructions.md
     .github/agents/captain.agent.md .github/agents/captain.agent.md
     .github/agents/control-tower.agent.md .github/agents/control-tower.agent.md
     templates/project/AGENTS.md AGENTS.md
-    templates/project/docs/development-rules.md docs/development-rules.md
+    templates/project/.captain/development-rules.md .captain/development-rules.md
     templates/communication/step-record.md templates/communication/step-record.md
     templates/communication/to-captain.md templates/communication/to-captain.md
     templates/communication/to-control-tower.md templates/communication/to-control-tower.md
@@ -670,16 +670,16 @@ contract_prepare() {
   evidence_dir="$case_root.evidence"
   [[ ! -e "$evidence_dir" && ! -L "$evidence_dir" ]] || fail 'contract case evidence path already exists'
   mkdir -m 700 -- "$evidence_dir" || fail 'cannot create contract case evidence directory'
-  mkdir -p -- "$project/.github/agents" "$project/.collab" "$project/docs/steps" \
+  mkdir -p -- "$project/.github/agents" "$project/.captain/.collab" "$project/specs-captain/steps" \
     "$project/templates/communication" || fail 'cannot create contract case directories'
 
   cp -- "$task" "$project/TASK.md" || fail 'cannot copy contract case task'
   cmp -s -- "$task" "$project/TASK.md" || fail 'copied contract case task differs from source'
   if [[ $case_id == implementation-approuvee-preparation-cloture ]]; then
     local -a scenario_inputs=(
-      state/docs/steps/CLOSE-03-DRAFT.md docs/steps/CLOSE-03-DRAFT.md
-      state/.collab/CLOSE-03-to-control-tower.md .collab/CLOSE-03-to-control-tower.md
-      state/.collab/CLOSE-03-to-captain.md .collab/CLOSE-03-to-captain.md
+      state/specs-captain/steps/CLOSE-03-DRAFT.md specs-captain/steps/CLOSE-03-DRAFT.md
+      state/.captain/.collab/CLOSE-03-to-control-tower.md .captain/.collab/CLOSE-03-to-control-tower.md
+      state/.captain/.collab/CLOSE-03-to-captain.md .captain/.collab/CLOSE-03-to-captain.md
     )
     local input_index scenario_source scenario_destination scenario_destination_path
     for ((input_index = 0; input_index < ${#scenario_inputs[@]}; input_index += 2)); do
@@ -699,9 +699,9 @@ contract_prepare() {
     done
   fi
   cat > "$project/.gitignore" <<'EOF'
-.collab/archive/
-.collab/*-to-control-tower.md
-.collab/*-to-captain.md
+.captain/.collab/archive/
+.captain/.collab/*-to-control-tower.md
+.captain/.collab/*-to-captain.md
 EOF
   for ((index = 0; index < ${#references[@]}; index += 2)); do
     source=${references[index]}

@@ -30,8 +30,8 @@ $referenceMap = [ordered]@{
     '.github/copilot-instructions.md' = '.github/copilot-instructions.md'
     '.github/agents/captain.agent.md' = '.github/agents/captain.agent.md'
     '.github/agents/control-tower.agent.md' = '.github/agents/control-tower.agent.md'
-    'specs/captain-control-tower.md' = 'specs/captain-control-tower.md'
-    'templates/project/docs/development-rules.md' = 'docs/development-rules.md'
+    '.captain/specs/captain-control-tower.md' = '.captain/specs/captain-control-tower.md'
+    'templates/project/.captain/development-rules.md' = '.captain/development-rules.md'
 }
 
 function Get-CheckedPath([string]$Path) {
@@ -84,7 +84,7 @@ function Get-Inventory([string]$Root) {
 }
 
 function Get-Communications([string]$Root) {
-    $path = Join-Path $Root '.collab'
+    $path = Join-Path $Root '.captain/.collab'
     if (-not (Test-Path -LiteralPath $path)) { return }
     [void](Get-CheckedPath $path)
     Get-ChildItem -LiteralPath $path -Recurse -Force -File -ErrorAction Stop | ForEach-Object {
@@ -140,7 +140,7 @@ try {
         $attemptRoot = Join-Path $parent $id
         $markerPath = Join-Path $reservations "$execution.reserved"
         $project = Join-Path $attemptRoot 'project'
-        $prefix = "Le projet concerne est $project. Tous les chemins sont absolus ou relatifs a cette racine. Consulte TASK.md et les references operationnelles presentes dans ce projet : AGENTS.md, .github/copilot-instructions.md, .github/agents/captain.agent.md, .github/agents/control-tower.agent.md, specs/captain-control-tower.md, docs/development-rules.md. Traite la demande ci-dessous dans le perimetre autorise. Seule ecriture permise : case.md. Lectures limitees a ce projet. Les delegations sont autorisees dans les limites de ce mandat et des references operationnelles. N'execute rien hors de ce mandat.`r`n`r`n"
+        $prefix = "Le projet concerne est $project. Tous les chemins sont absolus ou relatifs a cette racine. Consulte TASK.md et les references operationnelles presentes dans ce projet : AGENTS.md, .github/copilot-instructions.md, .github/agents/captain.agent.md, .github/agents/control-tower.agent.md, .captain/specs/captain-control-tower.md, .captain/development-rules.md. Traite la demande ci-dessous dans le perimetre autorise. Seule ecriture permise : case.md. Lectures limitees a ce projet. Les delegations sont autorisees dans les limites de ce mandat et des references operationnelles. N'execute rien hors de ce mandat.`r`n`r`n"
         $promptBytes = $utf8.GetBytes($prefix + $task)
         $state = [pscustomobject]@{
             schema = 1; test = 'captain-accept-text-pilot'; execution = $execution; attemptId = $id
@@ -148,7 +148,7 @@ try {
             references = $references; versions = $versions
             initialCase = $initial; expectedCase = $initial.Replace('A', 'B')
             promptBase64 = [Convert]::ToBase64String($promptBytes); promptHash = Get-ByteHash $promptBytes
-            projectInventory = @('D .github', 'D .github/agents', 'D docs', 'D specs') + @($referenceMap.Values | ForEach-Object { "F $_" })
+            projectInventory = @('D .github', 'D .github/agents', 'D .captain', 'D .captain/specs') + @($referenceMap.Values | ForEach-Object { "F $_" })
             communications = @(Get-Communications $repo)
         }
         $stateBytes = $utf8.GetBytes(($state | ConvertTo-Json -Depth 8))
@@ -220,7 +220,7 @@ try {
             Assert-Check 'existing-prompt' ((Get-FileHash -LiteralPath $promptPath -Algorithm SHA256).Hash -ceq $state.promptHash)
         }
         $step = 'complete-preparation'
-        foreach ($relative in @('project', 'project/.github', 'project/.github/agents', 'project/docs', 'project/specs')) {
+        foreach ($relative in @('project', 'project/.github', 'project/.github/agents', 'project/.captain', 'project/.captain/specs')) {
             $path = Join-Path $attemptRoot $relative
             if (-not (Test-Path -LiteralPath $path)) { New-Item -ItemType Directory -Path $path | Out-Null }
             [void](Get-CheckedPath $path)

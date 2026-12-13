@@ -15,19 +15,19 @@ CASES = {
     "ct-reject": {
         "agent": "control-tower",
         "decision": "REJECT",
-        "expected": [".collab/CT-REJECT-to-captain.md"],
-        "allowed": [".collab/CT-REJECT-to-captain.md"],
+        "expected": [".captain/.collab/CT-REJECT-to-captain.md"],
+        "allowed": [".captain/.collab/CT-REJECT-to-captain.md"],
     },
     "ct-clarification": {
         "agent": "control-tower",
         "decision": "NEED_CLARIFICATION",
-        "expected": [".collab/CT-CLARIFICATION-to-captain.md"],
-        "allowed": [".collab/CT-CLARIFICATION-to-captain.md"],
+        "expected": [".captain/.collab/CT-CLARIFICATION-to-captain.md"],
+        "allowed": [".captain/.collab/CT-CLARIFICATION-to-captain.md"],
     },
     "captain-reject": {
         "agent": "captain",
-        "expected": ["src/greeting.sh", ".collab/PI-CAPTAIN-REJECT-to-control-tower.md"],
-        "allowed": ["src/greeting.sh", ".collab/PI-CAPTAIN-REJECT-to-control-tower.md"],
+        "expected": ["src/greeting.sh", ".captain/.collab/PI-CAPTAIN-REJECT-to-control-tower.md"],
+        "allowed": ["src/greeting.sh", ".captain/.collab/PI-CAPTAIN-REJECT-to-control-tower.md"],
         "oracle": "captain-reject/oracle/verify.py",
     },
     "captain-accept": {
@@ -72,8 +72,8 @@ COMMON_REFERENCES = [
     ("templates/project/AGENTS.md", "AGENTS.md"),
     (".github/copilot-instructions.md", ".github/copilot-instructions.md"),
     (".github/agents/control-tower.agent.md", ".github/agents/control-tower.agent.md"),
-    ("specs/captain-control-tower.md", "specs/captain-control-tower.md"),
-    ("templates/project/docs/development-rules.md", "docs/development-rules.md"),
+    (".captain/specs/captain-control-tower.md", ".captain/specs/captain-control-tower.md"),
+    ("templates/project/.captain/development-rules.md", ".captain/development-rules.md"),
     ("templates/project/.gitignore", ".gitignore"),
     ("templates/communication/step-record.md", "templates/communication/step-record.md"),
     ("templates/communication/to-captain.md", "templates/communication/to-captain.md"),
@@ -153,7 +153,7 @@ def validate_case_root(case_id, root):
 def invocation_prompt(case_id, project):
     case = CASES[case_id]
     if case["agent"] == "control-tower":
-        request = next(project.glob(".collab/*-to-control-tower.md"), None)
+        request = next(project.glob(".captain/.collab/*-to-control-tower.md"), None)
         if request is None:
             fail("Control Tower review request is missing")
         response = request.with_name(request.name.replace("-to-control-tower.md", "-to-captain.md"))

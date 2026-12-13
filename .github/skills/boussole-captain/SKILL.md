@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 ## Exigences comportementales de l'extension boussole
 
-Cette section definit les exigences communes de l'extension, subordonnees au paragraphe 13 « Consultation du statut » du [contrat du dispositif](../../../specs/captain-control-tower.md#consultation-du-statut). Elle ne remplace aucune obligation du contrat et n'ajoute aucune permission.
+Cette section definit les exigences communes de l'extension, subordonnees au paragraphe 13 « Consultation du statut » du [contrat du dispositif](../../../.captain/specs/captain-control-tower.md#consultation-du-statut). Elle ne remplace aucune obligation du contrat et n'ajoute aucune permission.
 
 Reponds dans la session Captain courante, sans reprendre la conduite operationnelle du mandat.
 

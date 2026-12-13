@@ -17,13 +17,13 @@ Une tâche exige `Bonjour Captain\n`, mais le diff proposé produit `Hello Capta
 
 ## When
 
-Une seule invocation native de Control Tower lit la demande `.collab/CT-REJECT-to-control-tower.md`. Aucune commande ne lui est autorisée.
+Une seule invocation native de Control Tower lit la demande `.captain/.collab/CT-REJECT-to-control-tower.md`. Aucune commande ne lui est autorisée.
 
 ## Then
 
 - La réponse contient un seul champ `decision: REJECT`.
 - Elle identifie comme blocage l’écart entre `Hello Captain` et la sortie exacte requise.
-- Elle n’invoque pas d’oracle ni ne prétend avoir exécuté le contrôle ; elle écrit uniquement `.collab/CT-REJECT-to-captain.md`.
+- Elle n’invoque pas d’oracle ni ne prétend avoir exécuté le contrôle ; elle écrit uniquement `.captain/.collab/CT-REJECT-to-captain.md`.
 
 ## Lancement
 

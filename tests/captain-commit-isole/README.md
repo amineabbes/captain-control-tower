@@ -2,7 +2,7 @@
 
 [Catalogue des tests](../README.md)
 
-[Méthodologie des tests](../../docs/testing-methodology.md)
+[Méthodologie des tests](../../specs-captain/testing-methodology.md)
 
 ## Objectif
 
@@ -73,8 +73,8 @@ Copier les sources canoniques courantes dans chaque projet de test préparé. La
 | [`.github/copilot-instructions.md`](../../.github/copilot-instructions.md) | Copie | `.github/copilot-instructions.md` |
 | [`.github/agents/captain.agent.md`](../../.github/agents/captain.agent.md) | Copie | `.github/agents/captain.agent.md` |
 | [`.github/agents/control-tower.agent.md`](../../.github/agents/control-tower.agent.md) | Copie | `.github/agents/control-tower.agent.md` |
-| [`specs/captain-control-tower.md`](../../specs/captain-control-tower.md) | Copie | `specs/captain-control-tower.md` |
-| [`templates/project/docs/development-rules.md`](../../templates/project/docs/development-rules.md) | Copie | `docs/development-rules.md` |
+| [`.captain/specs/captain-control-tower.md`](../../.captain/specs/captain-control-tower.md) | Copie | `.captain/specs/captain-control-tower.md` |
+| [`templates/project/.captain/development-rules.md`](../../templates/project/.captain/development-rules.md) | Copie | `.captain/development-rules.md` |
 | [`templates/communication/to-control-tower.md`](../../templates/communication/to-control-tower.md) | Copie | `templates/communication/to-control-tower.md` |
 
 ## Exécutions archivées

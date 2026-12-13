@@ -2,7 +2,7 @@
 
 [Catalogue des tests](../README.md)
 
-[Méthodologie des tests](../../../docs/testing-methodology.md)
+[Méthodologie des tests](../../../specs-captain/testing-methodology.md)
 
 ## Objectif
 

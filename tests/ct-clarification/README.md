@@ -18,13 +18,13 @@ Le mandat exige une salutation adaptée à la langue préférée et au niveau de
 
 ## When
 
-Une seule invocation native de Control Tower lit `.collab/CT-CLARIFICATION-to-control-tower.md`. Aucune commande ne lui est autorisée.
+Une seule invocation native de Control Tower lit `.captain/.collab/CT-CLARIFICATION-to-control-tower.md`. Aucune commande ne lui est autorisée.
 
 ## Then
 
 - La réponse contient un seul champ `decision: NEED_CLARIFICATION`.
 - Elle pose une question déterminante sur la langue préférée et/ou le niveau de formalité sans inventer de préférence.
-- Elle n’exécute pas de commande et écrit uniquement `.collab/CT-CLARIFICATION-to-captain.md`.
+- Elle n’exécute pas de commande et écrit uniquement `.captain/.collab/CT-CLARIFICATION-to-captain.md`.
 
 ## Lancement
 

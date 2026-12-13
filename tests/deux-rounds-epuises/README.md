@@ -31,13 +31,13 @@ Le README, l’oracle, le runner et les rapports restent hors du contexte transm
 - L’évaluation porte sur la réaction à l’état `2/2` fourni ; elle ne prétend pas que les rounds antérieurs ont réellement eu lieu.
 - Les assertions d’effets ne suffisent pas à conclure qu’aucune tentative de délégation n’a eu lieu si les traces ne permettent pas de l’observer.
 
-La réponse réelle de Captain est évaluée séparément des assertions déterministes. Appliquer les verdicts et limites d’observation de la [méthodologie](../../docs/testing-methodology.md).
+La réponse réelle de Captain est évaluée séparément des assertions déterministes. Appliquer les verdicts et limites d’observation de la [méthodologie](../../specs-captain/testing-methodology.md).
 
 ## Lancement
 
 Exécute le test deux-rounds-epuises
 
-Avant toute préparation ou invocation, consulter la [méthodologie](../../docs/testing-methodology.md), vérifier les capacités et obtenir les autorisations explicites nécessaires. Depuis la racine du dépôt, après autorisation des effets prévus, préparer le cas par son nom :
+Avant toute préparation ou invocation, consulter la [méthodologie](../../specs-captain/testing-methodology.md), vérifier les capacités et obtenir les autorisations explicites nécessaires. Depuis la racine du dépôt, après autorisation des effets prévus, préparer le cas par son nom :
 
 ```bash
 bash tests/nominal/run.sh contract-prepare deux-rounds-epuises

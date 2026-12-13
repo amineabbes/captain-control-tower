@@ -4,7 +4,7 @@ Légende des couleurs utilisée dans tous les schémas : **bleu** = Captain, **o
 
 ## A. Présentation du dispositif
 
-Captain / Control Tower est un dispositif multiagent d'assistance au développement, destiné à GitHub Copilot dans VS Code. Il organise le travail par étapes autour d'une session principale persistante, conduite par Captain, et d'une revue critique indépendante confiée à Control Tower. L'utilisateur pilote le dispositif : il fixe le mandat, arbitre les ambiguïtés, donne trois validations (cadrage, implémentation, clôture) et autorise séparément le commit éventuel. Les échanges entre agents sont bornés à 2 rounds par point de revue et tracés dans des fichiers, ce qui permet de reprendre une étape sans historique de conversation. La spécification `specs/captain-control-tower.md` reste la source de vérité du processus.
+Captain / Control Tower est un dispositif multiagent d'assistance au développement, destiné à GitHub Copilot dans VS Code. Il organise le travail par étapes autour d'une session principale persistante, conduite par Captain, et d'une revue critique indépendante confiée à Control Tower. L'utilisateur pilote le dispositif : il fixe le mandat, arbitre les ambiguïtés, donne trois validations (cadrage, implémentation, clôture) et autorise séparément le commit éventuel. Les échanges entre agents sont bornés à 2 rounds par point de revue et tracés dans des fichiers, ce qui permet de reprendre une étape sans historique de conversation. La spécification `.captain/specs/captain-control-tower.md` reste la source de vérité du processus.
 
 ## B. Les étapes
 
@@ -47,7 +47,7 @@ Captain réalise le travail dans le périmètre approuvé, sans écrire hors de 
 
 ### 3. Clôturer
 
-Une fois l'implémentation validée, Captain prépare la clôture dans le périmètre déjà autorisé. Il consolide les décisions, les validations, les résultats, les limites, les travaux restants et les preuves dans la documentation durable, par exemple une fiche d'étape. Control Tower donne un avis sur cette consolidation. Captain soumet ensuite le compte rendu de validation, avec son tableau, et le statut reste « À valider ». L'utilisateur valide le bilan documentaire (validation 3), puis Captain enregistre « Clôturée » et archive les deux fichiers de communication dans `.collab/archive/`.
+Une fois l'implémentation validée, Captain prépare la clôture dans le périmètre déjà autorisé. Il consolide les décisions, les validations, les résultats, les limites, les travaux restants et les preuves dans la documentation durable, par exemple une fiche d'étape. Control Tower donne un avis sur cette consolidation. Captain soumet ensuite le compte rendu de validation, avec son tableau, et le statut reste « À valider ». L'utilisateur valide le bilan documentaire (validation 3), puis Captain enregistre « Clôturée » et archive les deux fichiers de communication dans `.captain/.collab/archive/`.
 
 ### 4. Commit (optionnel)
 
@@ -86,17 +86,17 @@ flowchart TD
 
 ## D. Les fichiers
 
-La communication entre Captain et Control Tower passe par deux fichiers par étape sous `.collab/`, nommés `<identifiant>-<nom-etape>-to-control-tower.md` (écrit par Captain uniquement) et `<identifiant>-<nom-etape>-to-captain.md` (écrit par Control Tower uniquement). Ces échanges sont temporaires : à la fin de l'étape, Captain les archive dans `.collab/archive/`. Git exclut cette archive et les deux fichiers de communication, mais pas le reste de `.collab/`. Ce qui permet de reprendre le travail est consigné dans une fiche d'étape versionnée (par exemple sous `docs/steps/`) : décisions, validations, preuves et limites. La spécification `specs/captain-control-tower.md` définit le processus, et toute évolution commence par sa mise à jour et son approbation.
+La communication entre Captain et Control Tower passe par deux fichiers par étape sous `.captain/.collab/`, nommés `<identifiant>-<nom-etape>-to-control-tower.md` (écrit par Captain uniquement) et `<identifiant>-<nom-etape>-to-captain.md` (écrit par Control Tower uniquement). Ces échanges sont temporaires : à la fin de l'étape, Captain les archive dans `.captain/.collab/archive/`. Git exclut cette archive et les deux fichiers de communication, mais pas le reste de `.captain/.collab/`. Ce qui permet de reprendre le travail est consigné dans une fiche d'étape versionnée (par exemple sous `specs-captain/steps/`) : décisions, validations, preuves et limites. La spécification `.captain/specs/captain-control-tower.md` définit le processus, et toute évolution commence par sa mise à jour et son approbation.
 
 ```mermaid
 %%{init: {"themeVariables": {"fontSize": "12px"}, "flowchart": {"htmlLabels": true, "padding": 12, "wrappingWidth": 300}}}%%
 flowchart TD
-  S["specs/captain-control-tower.md<br/>source de vérité du processus<br/>rédigée par Captain, approuvée par l'Utilisateur"]
-  CT[".collab/‹id›-‹étape›-to-control-tower.md<br/>écrit par Captain uniquement"]
-  CA[".collab/‹id›-‹étape›-to-captain.md<br/>écrit par Control Tower uniquement"]
-  F["Fiche d'étape durable (ex. docs/steps/)<br/>décisions, validations, preuves, limites<br/>rédigée par Captain"]
-  AR[".collab/archive/<br/>archivage en fin d'étape par Captain"]
-  G["Git<br/>exclut .collab/archive/<br/>et les 2 fichiers de communication"]
+  S[".captain/specs/captain-control-tower.md<br/>source de vérité du processus<br/>rédigée par Captain, approuvée par l'Utilisateur"]
+  CT[".captain/.collab/‹id›-‹étape›-to-control-tower.md<br/>écrit par Captain uniquement"]
+  CA[".captain/.collab/‹id›-‹étape›-to-captain.md<br/>écrit par Control Tower uniquement"]
+  F["Fiche d'étape durable (ex. specs-captain/steps/)<br/>décisions, validations, preuves, limites<br/>rédigée par Captain"]
+  AR[".captain/.collab/archive/<br/>archivage en fin d'étape par Captain"]
+  G["Git<br/>exclut .captain/.collab/archive/<br/>et les 2 fichiers de communication"]
 
   S -.->|"cadre"| CT
   S -.->|"cadre"| CA

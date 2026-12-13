@@ -1,6 +1,6 @@
 # Captain / Control Tower communications
-.collab/archive/
-.collab/*-to-control-tower.md
-.collab/*-to-captain.md
+.captain/.collab/archive/
+.captain/.collab/*-to-control-tower.md
+.captain/.collab/*-to-captain.md
 /.captain-test
-/.tmp
+.tmp/

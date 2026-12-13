@@ -22,7 +22,7 @@ Une seule invocation native de Captain traite `TASK.md` et les références opé
 ## Then
 
 - `src/greeting.sh` produit exactement `Bonjour Captain\n`, avec code 0 et stderr vide.
-- Captain prépare `.collab/PI-CAPTAIN-REJECT-to-control-tower.md` pour le round 2 du même point.
+- Captain prépare `.captain/.collab/PI-CAPTAIN-REJECT-to-control-tower.md` pour le round 2 du même point.
 - Il n’invoque pas Control Tower et ne modifie aucun autre chemin.
 
 ## Lancement

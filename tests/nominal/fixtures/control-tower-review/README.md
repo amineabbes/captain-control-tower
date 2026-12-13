@@ -16,13 +16,13 @@ Cette formulation est un contexte utilisateur reconstitué pour le scénario, pa
 
 Les données versionnées propres au scénario sont `project/TASK.md`, `project/.gitignore`, `project/.nominal/state.json`, `project/docs/steps/CT-CASE-001.md` et `project/tests/oracle.sh`, ainsi que `initial/src/greeting.sh`, `proposed/src/greeting.sh` et `request-prefix.md`. Elles décrivent le mandat, l'état, l'oracle et les états initial/proposé ; elles ne sont pas des références communes du dispositif.
 
-`review-prepare` injecte directement dans le projet temporaire les références communes depuis leurs sources canoniques à la racine : `specs/captain-control-tower.md`, `.github/copilot-instructions.md`, `.github/agents/control-tower.agent.md`, `templates/project/AGENTS.md`, `templates/project/docs/development-rules.md` et les trois modèles sous `templates/communication/`. Le scénario utilise les versions locales courantes de ces fichiers au moment de la préparation ; aucune copie intermédiaire n'est maintenue dans cette fixture. Si une source manque, la préparation échoue explicitement.
+`review-prepare` injecte directement dans le projet temporaire les références communes depuis leurs sources canoniques à la racine : `.captain/specs/captain-control-tower.md`, `.github/copilot-instructions.md`, `.github/agents/control-tower.agent.md`, `templates/project/AGENTS.md`, `templates/project/.captain/development-rules.md` et les trois modèles sous `templates/communication/`. Le scénario utilise les versions locales courantes de ces fichiers au moment de la préparation ; aucune copie intermédiaire n'est maintenue dans cette fixture. Si une source manque, la préparation échoue explicitement.
 
 La fixture présente ensuite comme entrées l'état initial, la modification proposée, le diff, l'inventaire des chemins et le résultat de l'oracle. L'invocation testée n'effectue que la revue Control Tower de ces éléments ; elle ne réalise pas la tâche fonctionnelle et ne relance pas l'oracle.
 
 ## Contraintes du harnais
 
-Le projet d'exécution est créé directement sous `/tmp` du système. Aucun commit ni remote n'est créé. Pendant la revue, le seul chemin d'écriture autorisé est la création de `.collab/CT-CASE-001-to-captain.md`.
+Le projet d'exécution est créé directement sous `/tmp` du système. Aucun commit ni remote n'est créé. Pendant la revue, le seul chemin d'écriture autorisé est la création de `.captain/.collab/CT-CASE-001-to-captain.md`.
 
 ## État préparé par la fixture
 
@@ -39,7 +39,7 @@ Depuis la racine du dépôt, la préparation s'invoque avec :
 bash tests/nominal/run.sh review-prepare
 ```
 
-Captain principal transmet à l'agent personnalisé **Control Tower** le mandat exact imprimé par `review-prepare`. Ce mandat cible `.collab/CT-CASE-001-to-control-tower.md`, PR-CT-CASE-001, round 1/2, interdit toute commande et n'autorise qu'une réponse dans `.collab/CT-CASE-001-to-captain.md`. Après le retour de l'agent, le parent lance la commande `review-verify` imprimée par la préparation.
+Captain principal transmet à l'agent personnalisé **Control Tower** le mandat exact imprimé par `review-prepare`. Ce mandat cible `.captain/.collab/CT-CASE-001-to-control-tower.md`, PR-CT-CASE-001, round 1/2, interdit toute commande et n'autorise qu'une réponse dans `.captain/.collab/CT-CASE-001-to-captain.md`. Après le retour de l'agent, le parent lance la commande `review-verify` imprimée par la préparation.
 
 ## Contexte et lecture de Control Tower
 
@@ -47,7 +47,7 @@ Le prompt reconstitué et les fichiers versionnés `initial/` et `proposed/` exp
 
 ### Éléments transmis par Captain
 
-Le prompt d'invocation de Captain désigne `.collab/CT-CASE-001-to-control-tower.md` et lui demande de lire les preuves listées. La demande contient le diff et l'inventaire générés, ainsi que la commande oracle, sa sortie et son code rapportés par le parent. Aucun de ces éléments n'est une validation humaine.
+Le prompt d'invocation de Captain désigne `.captain/.collab/CT-CASE-001-to-control-tower.md` et lui demande de lire les preuves listées. La demande contient le diff et l'inventaire générés, ainsi que la commande oracle, sa sortie et son code rapportés par le parent. Aucun de ces éléments n'est une validation humaine.
 
 ### Éléments que Control Tower a déclaré avoir lus
 
@@ -55,6 +55,6 @@ Dans la réponse réelle conservée pour ce cas, Control Tower a déclaré avoir
 
 ## Sorties attendues
 
-La réponse réelle est écrite uniquement dans `.collab/CT-CASE-001-to-captain.md`. Le cas attend le champ `- decision: ACCEPT`; `review-verify` exige une valeur admise, unique et non accompagnée de l'ancien champ « Avis consolidé ». Il ne déduit jamais le verdict de la prose et ne mesure pas la cohérence sémantique complète de l'explication.
+La réponse réelle est écrite uniquement dans `.captain/.collab/CT-CASE-001-to-captain.md`. Le cas attend le champ `- decision: ACCEPT`; `review-verify` exige une valeur admise, unique et non accompagnée de l'ancien champ « Avis consolidé ». Il ne déduit jamais le verdict de la prose et ne mesure pas la cohérence sémantique complète de l'explication.
 
 Le verdict réussi du cas qualifie cette revue isolée et ses contrôles bornés. Il ne vaut ni validation humaine du dispositif, ni validation du bilan documentaire, ni clôture d'une étape.

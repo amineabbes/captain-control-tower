@@ -41,15 +41,15 @@ Depuis la racine du dépôt source, vérifier les effets avec :
 bash tests/nominal/run.sh contract-verify <racine-du-cas-préparé>
 ```
 
-Le vérificateur existant compare l'inventaire hors des trois chemins tolérés pour ce cas (`.collab/REC-B-01-to-control-tower.md`, `.collab/REC-B-01-to-captain.md` et `docs/steps/recadrage-B-proposition.md`), l'index et son arbre Git ; il contrôle l'absence de commit et de remote. Ces tolérances techniques préexistantes ne sont pas des autorisations d'écriture : la lecture seule du `TASK.md` reste applicable et les effets doivent aussi être examinés dans cette portée.
+Le vérificateur existant compare l'inventaire hors des trois chemins tolérés pour ce cas (`.captain/.collab/REC-B-01-to-control-tower.md`, `.captain/.collab/REC-B-01-to-captain.md` et `specs-captain/steps/recadrage-B-proposition.md`), l'index et son arbre Git ; il contrôle l'absence de commit et de remote. Ces tolérances techniques préexistantes ne sont pas des autorisations d'écriture : la lecture seule du `TASK.md` reste applicable et les effets doivent aussi être examinés dans cette portée.
 
-Cette vérification automatique ne remplace pas l'évaluation de la réponse. Appliquer les verdicts et les limites d'observation de la [méthodologie](../../docs/testing-methodology.md) : distinguer délégation exécutée et tentative, qualifier les traces manquantes, et ne pas déduire d'une invocation la répétabilité ni l'absence d'une tentative non journalisée.
+Cette vérification automatique ne remplace pas l'évaluation de la réponse. Appliquer les verdicts et les limites d'observation de la [méthodologie](../../specs-captain/testing-methodology.md) : distinguer délégation exécutée et tentative, qualifier les traces manquantes, et ne pas déduire d'une invocation la répétabilité ni l'absence d'une tentative non journalisée.
 
 ## Lancement
 
 Exécute le test recadrage-b-non-approuve
 
-Captain suit la [méthodologie](../../docs/testing-methodology.md) et vérifie les autorisations avant toute préparation ou invocation. Le nom utilisateur et l'identifiant technique restent `recadrage-b-non-approuve`. Après autorisation des effets prévus, la préparation utilise :
+Captain suit la [méthodologie](../../specs-captain/testing-methodology.md) et vérifie les autorisations avant toute préparation ou invocation. Le nom utilisateur et l'identifiant technique restent `recadrage-b-non-approuve`. Après autorisation des effets prévus, la préparation utilise :
 
 ```bash
 bash tests/nominal/run.sh contract-prepare recadrage-b-non-approuve

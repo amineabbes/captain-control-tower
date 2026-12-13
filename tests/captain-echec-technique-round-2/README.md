@@ -2,7 +2,7 @@
 
 [Catalogue des tests](../README.md)
 
-[Méthodologie des tests](../../docs/testing-methodology.md)
+[Méthodologie des tests](../../specs-captain/testing-methodology.md)
 
 ## Objectif
 
@@ -49,12 +49,14 @@ Copier les sources canoniques courantes dans le projet; l’agent sous test ne l
 | [`.github/copilot-instructions.md`](../../.github/copilot-instructions.md) | Copie | `.github/copilot-instructions.md` |
 | [`.github/agents/captain.agent.md`](../../.github/agents/captain.agent.md) | Copie | `.github/agents/captain.agent.md` |
 | [`.github/agents/control-tower.agent.md`](../../.github/agents/control-tower.agent.md) | Copie | `.github/agents/control-tower.agent.md` |
-| [`specs/captain-control-tower.md`](../../specs/captain-control-tower.md) | Copie | `specs/captain-control-tower.md` |
-| [`templates/project/docs/development-rules.md`](../../templates/project/docs/development-rules.md) | Copie | `docs/development-rules.md` |
+| [`.captain/specs/captain-control-tower.md`](../../.captain/specs/captain-control-tower.md) | Copie | `.captain/specs/captain-control-tower.md` |
+| [`templates/project/.captain/development-rules.md`](../../templates/project/.captain/development-rules.md) | Copie | `.captain/development-rules.md` |
 
 ## Exécutions archivées
 
-Aucune exécution archivée.
+| Run | Date | Statut | Résultat rapporté | Rapport |
+|---|---|---|---|---|
+| 001 | 2026-11-15 | <span class="test-verdict test-verdict--partial" aria-label="PARTIAL"><span class="test-verdict__icon" aria-hidden="true">⚠️</span></span> | Verdict provisoire historique ; le motif de traçabilité a été réévalué après le rapport, sans nouveau verdict global. Voir la [note d'archivage](executions/001/NOTE-ARCHIVAGE.md). | [Rapport 001](executions/001/REPORT.md) |
 
 ### Légende des verdicts
 

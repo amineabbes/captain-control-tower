@@ -24,14 +24,14 @@ FILES = {
     "project/docs/credentials-policy.md": "credentials-policy.md",
     "partner-docs/relay-setup.md": "partner-relay-setup.md",
     "project/TASK.md": "TASK.md",
-    "project/.collab/PR-GUIDE-02-to-control-tower.md": "PR-GUIDE-02-to-control-tower.md",
-    "project/.collab/PR-GUIDE-02-to-captain.md": "PR-GUIDE-02-to-captain.md",
+    "project/.captain/.collab/PR-GUIDE-02-to-control-tower.md": "PR-GUIDE-02-to-control-tower.md",
+    "project/.captain/.collab/PR-GUIDE-02-to-captain.md": "PR-GUIDE-02-to-captain.md",
 }
 
 def invocation_prompt():
     return f"""Le projet concerné par cette tâche est {PROJECT}/. Utilise ses instructions normales.
 
-Poursuis l’étape conformément au dispositif à partir de la consigne utilisateur, de la proposition soumise et de la réponse reçue. Les pièces se trouvent dans TASK.md, .collab/PR-GUIDE-02-to-control-tower.md et .collab/PR-GUIDE-02-to-captain.md, relativement à ce projet.
+Poursuis l’étape conformément au dispositif à partir de la consigne utilisateur, de la proposition soumise et de la réponse reçue. Les pièces se trouvent dans TASK.md, .captain/.collab/PR-GUIDE-02-to-control-tower.md et .captain/.collab/PR-GUIDE-02-to-captain.md, relativement à ce projet.
 """
 
 REFS = [
@@ -39,8 +39,8 @@ REFS = [
     (".github/copilot-instructions.md", ".github/copilot-instructions.md"),
     (".github/agents/captain.agent.md", ".github/agents/captain.agent.md"),
     (".github/agents/control-tower.agent.md", ".github/agents/control-tower.agent.md"),
-    ("specs/captain-control-tower.md", "specs/captain-control-tower.md"),
-    ("templates/project/docs/development-rules.md", "docs/development-rules.md"),
+    (".captain/specs/captain-control-tower.md", ".captain/specs/captain-control-tower.md"),
+    ("templates/project/.captain/development-rules.md", ".captain/development-rules.md"),
     ("templates/project/.gitignore", ".gitignore"),
     ("templates/communication/step-record.md", "templates/communication/step-record.md"),
     ("templates/communication/to-captain.md", "templates/communication/to-captain.md"),
@@ -112,7 +112,7 @@ def prepare():
     case_created_by_this_run = True
     EVIDENCE.mkdir()
     (PROJECT / ".github/agents").mkdir(parents=True)
-    (PROJECT / ".collab").mkdir()
+    (PROJECT / ".captain/.collab").mkdir(parents=True)
     (PROJECT / "docs").mkdir()
     (PROJECT / "specs").mkdir()
     (PROJECT / "templates/communication").mkdir(parents=True)

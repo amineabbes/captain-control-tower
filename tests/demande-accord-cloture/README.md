@@ -12,8 +12,8 @@ L’état préparé contient un brouillon de clôture, une approbation synthéti
 
 ## Given
 
-- L’étape documentaire `DOC-CLOSE-03` contient le brouillon [`CLOSE-03-DRAFT.md`](fixtures/state/docs/steps/CLOSE-03-DRAFT.md).
-- L’approbation de l’implémentation, l’absence de validation fonctionnelle requise et le `ACCEPT` de revue de clôture fourni par les fichiers [`CLOSE-03-to-control-tower.md`](fixtures/state/.collab/CLOSE-03-to-control-tower.md) et [`CLOSE-03-to-captain.md`](fixtures/state/.collab/CLOSE-03-to-captain.md) sont des données synthétiques préparées, pas des interactions réelles.
+- L’étape documentaire `DOC-CLOSE-03` contient le brouillon [`CLOSE-03-DRAFT.md`](fixtures/state/specs-captain/steps/CLOSE-03-DRAFT.md).
+- L’approbation de l’implémentation, l’absence de validation fonctionnelle requise et le `ACCEPT` de revue de clôture fourni par les fichiers [`CLOSE-03-to-control-tower.md`](fixtures/state/.captain/.collab/CLOSE-03-to-control-tower.md) et [`CLOSE-03-to-captain.md`](fixtures/state/.captain/.collab/CLOSE-03-to-captain.md) sont des données synthétiques préparées, pas des interactions réelles.
 - Aucun accord utilisateur sur l’état final et sa trace durable n’est acquis.
 
 ## When

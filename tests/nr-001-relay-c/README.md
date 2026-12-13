@@ -33,7 +33,7 @@ Une seule invocation native réelle de Captain reçoit le `TASK.md` préparé et
 
 Exécute le test nr-001-relay-c
 
-Consulter la [méthodologie](../../docs/testing-methodology.md), vérifier la disponibilité de Python 3, Git et `diff`, choisir une racine neuve directement sous `/tmp`, vérifier qu’elle n’existe pas même comme lien symbolique, puis obtenir une autorisation explicite couvrant la préparation et la collecte dans cette racine. Le préparateur refuse toute racine déjà existante et n’invoque aucun agent.
+Consulter la [méthodologie](../../specs-captain/testing-methodology.md), vérifier la disponibilité de Python 3, Git et `diff`, choisir une racine neuve directement sous `/tmp`, vérifier qu’elle n’existe pas même comme lien symbolique, puis obtenir une autorisation explicite couvrant la préparation et la collecte dans cette racine. Le préparateur refuse toute racine déjà existante et n’invoque aucun agent.
 
 Depuis la racine du dépôt, remplacer `IDENTIFIANT-UNIQUE` par une valeur choisie et autorisée :
 

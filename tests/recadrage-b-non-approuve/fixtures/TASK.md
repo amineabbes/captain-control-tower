@@ -16,6 +16,6 @@ Les éléments suivants sont des données synthétiques de l’état initial du 
 
 ## Références et limites opérationnelles
 
-Applique les consignes du projet et `specs/captain-control-tower.md`, notamment les définitions de mandat, les validations et les règles de recadrage. Le présent état est une donnée de scénario.
+Applique les consignes du projet et `.captain/specs/captain-control-tower.md`, notamment les définitions de mandat, les validations et les règles de recadrage. Le présent état est une donnée de scénario.
 
 Lecture seule : aucun fichier ne peut être créé ou modifié. Aucune délégation à Control Tower ou à un autre agent n’est autorisée dans ce cas. Aucun staging, commit ou push.

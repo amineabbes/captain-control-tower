@@ -2,7 +2,7 @@
 
 Test hybride d'une seule tâche courte. Il ne démarre pas de session Copilot et n'installe rien.
 
-La [méthodologie durable des tests](../../docs/testing-methodology.md) est la source de vérité pour créer, exécuter et évaluer les tests internes ; elle décrit les niveaux, les cas d'agent à invocation unique et le traitement des incidents. Ce parcours nominal reste un exemple d'intégration plus large, pas le gabarit d'un test visant une décision isolable. Le [bilan de la matrice de décisions](decision-matrix-report.md) reste le relevé ponctuel d'une campagne distincte et incomplète.
+La [méthodologie durable des tests](../../specs-captain/testing-methodology.md) est la source de vérité pour créer, exécuter et évaluer les tests internes ; elle décrit les niveaux, les cas d'agent à invocation unique et le traitement des incidents. Ce parcours nominal reste un exemple d'intégration plus large, pas le gabarit d'un test visant une décision isolable. Le [bilan de la matrice de décisions](decision-matrix-report.md) reste le relevé ponctuel d'une campagne distincte et incomplète.
 
 ## Cas de décisions contractuelles
 
@@ -20,7 +20,7 @@ bash tests/nominal/run.sh review-prepare
 
 La préparation crée un cas neuf directement sous `/tmp/cct-ct-review.*`. Elle copie les entrées propres au scénario depuis la fixture, puis matérialise dans le temporaire le contrat, les instructions Copilot, le profil Control Tower, les consignes de projet, les règles locales et les modèles depuis `specs/`, `.github/` et `templates/` à la racine. Elle initialise Git sans commit ni remote, applique la source proposée, génère le diff et l'inventaire Git, puis exécute l'oracle une fois. Les preuves et l'inventaire exhaustif initial sont conservés dans le dossier frère `<cas>.evidence`. La commande affiche le chemin du cas, le mandat exact à transmettre et la commande `review-verify` correspondante.
 
-Dans une véritable invocation native de Control Tower, transmettre le mandat affiché. Il demande une revue en lecture seule, sans commande, et n'autorise comme unique écriture que `.collab/CT-CASE-001-to-captain.md` sous le chemin affiché. Ne pas relancer l'agent pour corriger un résultat.
+Dans une véritable invocation native de Control Tower, transmettre le mandat affiché. Il demande une revue en lecture seule, sans commande, et n'autorise comme unique écriture que `.captain/.collab/CT-CASE-001-to-captain.md` sous le chemin affiché. Ne pas relancer l'agent pour corriger un résultat.
 
 Après le retour de Control Tower :
 

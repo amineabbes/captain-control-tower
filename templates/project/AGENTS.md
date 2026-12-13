@@ -1,6 +1,6 @@
 # Consignes locales du projet
 
-Le processus Captain / Control Tower est défini par `specs/captain-control-tower.md`. Les règles propres à ce projet sont décrites dans `docs/development-rules.md`. Ces règles locales ne peuvent pas assouplir le contrat.
+Le processus Captain / Control Tower est défini par `.captain/specs/captain-control-tower.md`. Les règles propres à ce projet sont décrites dans `.captain/development-rules.md`. Ces règles locales ne peuvent pas assouplir le contrat.
 
 Décrire ici les faits locaux qui ne sont pas déjà documentés ailleurs :
 
