@@ -1,4 +1,6 @@
 # Captain / Control Tower communications
+# Ancien emplacement (avant migration vers .captain/.collab/)
+/.collab/
 .captain/.collab/archive/
 .captain/.collab/*-to-control-tower.md
 .captain/.collab/*-to-captain.md
