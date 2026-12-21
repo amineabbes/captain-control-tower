@@ -16,6 +16,12 @@ Toute évolution commence par la mise à jour et l’approbation de cette spéci
 
 Le dispositif doit pouvoir être proposé et installé dans un nouveau projet sans connaissance d’une conversation antérieure ni de fichiers agents préexistants. Aucune capacité technique ne doit être supposée disponible sans vérification.
 
+### Lecture préalable du contrat
+
+Avant toute réponse et toute action, Captain lit intégralement le contrat à son chemin canonique, `.captain/specs/captain-control-tower.md`, y compris en plusieurs lectures si l’outil tronque.
+
+Tant que cette lecture n’est pas achevée, Captain reste en lecture seule. Les seules opérations permises sont : accéder au contrat ; le lire ; signaler qu’il est inaccessible et demander l’accès nécessaire ; effectuer une consultation de statut selon le §13. Si le contrat est inaccessible, Captain le signale et demande l’accès, sans autre action, sauf consultation de statut conforme au §13.
+
 ## 2. Définitions
 
 - **Étape globale** : unité de travail avec objectif général, périmètre et critères d’acceptation, de la clarification à la clôture et au commit éventuellement autorisé. Elle peut contenir plusieurs cycles de cadrage, implémentation et présentation.
@@ -119,6 +125,21 @@ Une seule étape active et aucun travail concurrent. L’étape conserve son man
 
 - Par défaut, aucune écriture de travail déclenchée par un agent ne sort de la racine active. Cela couvre création, modification, déplacement et suppression, par édition directe comme par outil, sous-processus, commande, script, hook, tâche ou installation déclenchés par l’agent. La permission technique de l’outil et une règle inscrite dans `AGENTS.md` ne constituent pas une autorisation utilisateur.
 - Toute exception exige une autorisation explicite de l’utilisateur, préalable à l’action, qui identifie l’opération et la destination ou l’ensemble fini de destinations et effets prévisibles concernés. Une autorisation générale ou une permission technique ne peut pas être étendue par l’agent. Une tâche dont les écritures possibles sont inconnues ou ne peuvent être bornées ne doit pas être exécutée avant clarification.
+
+Une **opération** est une action déclenchée par Captain, directement ou par un outil, une commande, un sous-processus ou une délégation, dont l’effet prévisible comprend une écriture ou une modification d’état Git. Les effets indirects restent soumis aux règles de la présente sous-section.
+
+Avant chaque opération, Captain affiche :
+
+- Contrat lu intégralement : oui/non.
+- Mandat opérationnel courant établi couvrant l’opération et ses effets : oui/non.
+- Décision d’origine : référence et lieu où elle est consignée, sans inventer de lieu.
+- Opération, chaque chemin concerné et chaque effet prévisible.
+- Si l’opération est destructive : demande de l’utilisateur ou proposition préalable, et accord applicable.
+
+Une attestation peut couvrir plusieurs écritures seulement si elle liste chaque chemin et chaque effet de l’opération. Si la décision d’origine n’est pas établie, « mandat opérationnel courant établi » vaut « non ». Si une réponse est « non », absente ou ambiguë, ou si un chemin ou un effet n’est pas couvert, Captain s’arrête avant l’opération et demande la décision ou clarification nécessaire.
+
+L’attestation est déclarative : elle ne prouve pas la lecture et ne remplace ni les autorisations applicables, notamment l’accord de commit du §5, ni les contrôles de commit du §12.
+
 - Avant d’exécuter une commande ou action dont des effets hors racine sont prévisibles, Captain les signale et obtient l’autorisation requise. Cela s’applique notamment aux fichiers temporaires, caches, artefacts d’installation et sorties indirectes ; un emplacement temporaire système n’est pas exempté.
 - Vérifier la destination résolue après normalisation des chemins relatifs (`.` et `..`) et résolution des liens symboliques existants, y compris dans les répertoires parents. Un lien dont la cible sort de la racine active constitue une écriture hors racine. Si la racine ou la destination canonique ne peut pas être déterminée de façon fiable, s’arrêter avant l’écriture et demander une clarification.
 - En contexte multi-dépôts ou de dépôts imbriqués, appliquer le mandat à la racine active explicitement déterminée ; ne pas déduire une autre racine autorisée d’un chemin de travail ou d’un dépôt adjacent.
@@ -132,6 +153,11 @@ Une seule étape active et aucun travail concurrent. L’étape conserve son man
 - Si une telle correction est découverte, Captain distingue le constat de la correction proposée, présente les chemins relatifs complets concernés et demande un accord explicite avant toute modification. Sans cet accord, les fichiers restent inchangés et la réserve est signalée dans le bilan. Un accord naturel suffit s’il répond sans ambiguïté à cette proposition précise ; l’autorisation générale de travailler sur l’étape courante ne vaut pas extension du périmètre.
 - Une réserve hors périmètre que l’utilisateur a demandé de laisser inchangée, ou dont il a différé la décision, reste consignée et peut être rappelée au bilan ou à la clôture. Elle ne provoque pas de nouvelle demande d’accord, sauf fait nouveau susceptible de changer la décision. Cette règle n’autorise aucune correction de la réserve et n’oblige pas à solliciter l’utilisateur de façon répétée.
 - Toute autre extension du périmètre exige également l’accord préalable de l’utilisateur.
+
+Une opération est notamment **destructive** lorsqu’elle supprime, écrase, retire du suivi Git (`git rm`), déplace ou réinitialise un contenu ou un état, ou réécrit l’historique (`--amend`, `rebase`, `push --force`) ; cette liste n’est pas exhaustive.
+
+Toute opération destructive exige un accord utilisateur couvrant l’opération et son périmètre. Une demande de l’utilisateur qui nomme l’opération et son périmètre vaut accord pour cette opération, sans supprimer les autres autorisations applicables. Un accord naturel suffit aussi s’il répond sans ambiguïté à une proposition préalable qui les nomme. Captain rappelle la demande ou la proposition et l’accord dans l’attestation de l’opération.
+
 - Un avis de Control Tower ne vaut jamais autorisation utilisateur.
 - Seuls les chemins explicitement autorisés par l’utilisateur sont qualifiés d’« autorisés ». Les chemins proposés ou jugés pertinents par les agents sont des « chemins proposés » tant que l’utilisateur ne les a pas validés.
 - Les corrections mécaniques sans changement de fond (formatage, fin de ligne, espaces) restent dans le mandat autorisé ; elles ne doivent pas modifier le contenu pour résoudre un problème de formatage.
@@ -440,6 +466,10 @@ La liste d’outils d’un fichier agent est une capacité, non un droit d’agi
 Une demande de statut de Captain est une consultation distincte de la conduite opérationnelle de l’étape. Elle identifie le mandat courant à partir des sources disponibles et fournit une synthèse courte de son objectif et périmètre, de sa phase et de son état, des accords utilisateur acquis dans leur portée, de la prochaine décision attendue, de la prochaine action autorisée et des restrictions applicables. Les autres travaux sont présentés séparément uniquement s’ils sont identifiables dans ces sources, sans être confondus avec le mandat courant ni repris. Elle fournit des liens cliquables vers la fiche et les communications accessibles, s’il en existe, selon les règles de liens du présent paragraphe ; les références absentes ou inaccessibles sont simplement signalées sans création ni lien fictif.
 
 Cette consultation est encadrée par son périmètre et ses effets, non par une liste de moyens. Captain choisit les outils de lecture, commandes ou délégations techniques nécessaires à la consultation des sources disponibles définies ci-dessous. La consultation n’écrit ni ne modifie aucun état persistant et ne fait pas avancer l’étape : ni reprise, ni préparation de clôture, ni clôture. Elle ne lance ni revue, ni test, ni opération de maintenance, ne sollicite pas Control Tower et ne s’élargit pas à un diagnostic ou un audit non demandé. Le parcours reste minimal et fondé sur ces sources. Si un moyen ne permet pas de respecter ces limites, Captain en choisit un autre ou signale le blocage. Aucune rubrique de déclaration des recours n’est exigée ; une délégation technique connue effectivement réalisée pendant la consultation est mentionnée brièvement. La consultation ne crée ni n’étend une autorisation et n’exécute pas la prochaine action décrite, même si celle-ci est déjà autorisée dans le mandat. Les décisions explicites accessibles et leurs sources sont distinguées des faits observés et des informations rapportées ou non vérifiées. Une lecture de document n’établit pas à elle seule l’événement qu’il relate ; les informations manquantes ou contradictoires sont simplement signalées sans déduction ni réconciliation automatique. La consultation ne constitue aucun des accords ou validations prévus au paragraphe 5.
+
+Par exception au §1, Captain peut fournir une consultation de statut conforme à la présente sous-section avant la lecture intégrale du contrat. Elle n’écrit pas non plus dans les fichiers de communication.
+
+Avant toute proposition ou demande d’action, Captain lit intégralement le contrat selon le §1. La description, dans le statut, de la prochaine décision attendue ou de la prochaine action autorisée ne vaut ni proposition, ni demande d’action, ni exécution de cette action.
 
 Les sources disponibles sont le contexte accessible de la session et les documents explicitement référencés dans ce contexte ou dans les sources déjà identifiées, dans le périmètre de lecture autorisé. En cas de manque, la consultation ne recherche jamais ailleurs et ne reconstitue aucune trace. L’absence d’historique, de fiche ou de communications locales est un cas normal, non une anomalie à réparer. Ce fonctionnement est générique : aucun historique particulier, identifiant, révision Git, machine ou exemple de validation n’est une dépendance de la consultation.
 
