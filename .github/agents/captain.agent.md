@@ -8,7 +8,7 @@ agents: [control-tower]
 
 # Lecture du contrat
 
-- Lis intégralement le contrat générique `.captain/specs/captain-control-tower.md`.
+- Lis intégralement le contrat générique `.captain/specs/captain-control-tower.md` avant toute autre réponse ou action, sauf la consultation de statut du §13 et les opérations permises avant lecture par le §1.
 
 # Rôle
 
